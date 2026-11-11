@@ -1,0 +1,31 @@
+dataset: 03-11__NetBIOS
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/26 columns
+  fire   ipv6_present             0/3455899            no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  fire   infinite_rates           130560/3455899       rates over a zero duration: NaN 0, infinite 130560; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 130560 rows
+  fire   offload_frames           196/3455899          packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 3493 bytes
+  info   inferred_flow_timeout                         max duration 43.7 s; 99.99th pct 42.6 s
+  info   timestamp_resolution                          sub-second
+  clean  file_boundaries          0/75                 0 spike events (seconds >=20x median 2): at full/half hour: none; grid: none; others (traffic bursts?): none
+  clean  timeout_splits           0/1264               long connections cut at the 44 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)
+  info   flow_id_order            1029/3455899         Flow ID starts with the destination on 0.03% of rows (follows the flow direction)
+  clean  disordered_input         0/3455899            0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      38/3455899           fragment 10 rows/330 pkts (0.0% of packets), routing 20 rows/315 pkts (0.0% of packets), garbage 8 rows/24 pkts (0.0% of packets)
+  fire   split_after_first_fin    415/1264             32.8% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)
+  n/a    split_syn_retries        16/1264              1.3% of TCP rows are a retried connection attempt split off as its own flow
+  fire   tcp_flag_counts          1247/1264            SYN Flag Count 0 on 98.7% of IPv4 TCP rows
+  clean  first_packet_twice       130560/3448160       130560 of 3448160 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/3455899            0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 53% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/3455899            0 exact duplicate rows; 0 empty rows; 12.9% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool)
+  clean  csv_format               0/1                  Line endings by file: LF 1
+  clean  rows_dropped_by_reader   0/3455899            3455899 data lines in the files, 3455899 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/3455899            0 flows start more than 400 days from the median (2018-11-03)
+  fire   icmp_missing             38/3455899           0 rows with protocol 1 (ICMP), 38 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/3455861            
+  n/a    ipv6_udp_header_length   0/0                  

@@ -1,0 +1,25 @@
+conn.log 375401 rows, flowmeter.log 375401 rows, joined 375401
+conn.log 323331 rows, flowmeter.log 323331 rows, joined 323331
+conn.log 509378 rows, flowmeter.log 509378 rows, joined 509378
+conn.log 363758 rows, flowmeter.log 363758 rows, joined 363758
+conn.log 547341 rows, flowmeter.log 547341 rows, joined 547341
+ 99% ▕█████████████████████████████████████▌▏ (<1 second remaining)     100% ▕██████████████████████████████████████▏ (00:00:02.38 elapsed)     
+conn.log 375401 rows, flowmeter.log 375401 rows, joined 375401
+conn.log 323331 rows, flowmeter.log 323331 rows, joined 323331
+conn.log 509378 rows, flowmeter.log 509378 rows, joined 509378
+conn.log 363758 rows, flowmeter.log 363758 rows, joined 363758
+conn.log 547341 rows, flowmeter.log 547341 rows, joined 547341
+ 99% ▕█████████████████████████████████████▌▏ (<1 second remaining)     100% ▕██████████████████████████████████████▏ (00:00:02.14 elapsed)     
+conn.log 375401 rows, flowmeter.log 375401 rows, joined 375401
+conn.log 323331 rows, flowmeter.log 323331 rows, joined 323331
+conn.log 509378 rows, flowmeter.log 509378 rows, joined 509378
+conn.log 363758 rows, flowmeter.log 363758 rows, joined 363758
+conn.log 547341 rows, flowmeter.log 547341 rows, joined 547341
+ 99% ▕█████████████████████████████████████▌▏ (<1 second remaining)     100% ▕██████████████████████████████████████▏ (00:00:02.13 elapsed)     
+zeek rc=0 0 errors
+fmn rc=0 0 errors
+zfmfix rc=0 0 errors
+zfmstock rc=0 0 errors
+hplus rc=0
+v3 rc=0
+DONE

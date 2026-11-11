@@ -1,0 +1,16 @@
+day                      tool       rows      tcp      udp   icmp proto0  other   ipv6     1pkt
+Monday-WorkingHours      zeek     375401   139888   235361    152      0      0    598     6690
+Monday-WorkingHours      hplus    373907   147888   224515    158     57   1289    529      727
+Monday-WorkingHours      v3       529918   305424   224178      0    316      0      0        0
+Tuesday-WorkingHours     zeek     323331   113718   209431    182      0      0    655     3610
+Tuesday-WorkingHours     hplus    324238   122270   200362    179     66   1361    588      467
+Tuesday-WorkingHours     v3       445908   245781   199812      0    315      0      0        0
+Wednesday-workingHours   zeek     509378   297774   211554     50      0      0    548    17747
+Wednesday-workingHours   hplus    498601   293813   203351     51     65   1321    495      410
+Wednesday-workingHours   v3       692703   489450   202923      0    330      0      0        0
+Thursday-WorkingHours    zeek     363758   172870   190691    197      0      0    500     5226
+Thursday-WorkingHours    hplus    365205   179487   184199    247     24   1248    475     1499
+Thursday-WorkingHours    v3       458967   274692   183918      0    357      0      0        0
+Friday-WorkingHours      zeek     547341   350464   196697    178      0      2    544     3419
+Friday-WorkingHours      hplus    550137   359075   189445    221     52   1344    498      757
+Friday-WorkingHours      v3       703283   514318   188662      0    303      0      0        0

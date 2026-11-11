@@ -1,0 +1,269 @@
+rows 63,195,145; labels 15: BENIGN 59,659,723, DoS Hulk 1,803,160, DDoS-HOIC 1,082,293, DDoS-LOIC-HTTP 289,328, Botnet Ares 142,921, SSH-BruteForce 94,197, Infiltration - NMAP Portscan 89,374, DoS GoldenEye 22,560, DoS Slowloris 8,490, DDoS-LOIC-UDP 2,527, Infiltration - Communication Victim Attacker 204, Web Attack - Brute Force 131 ...
+reference label for risk ratio and difference: BENIGN
+TCP rows with all flags and windows zero: 0, of them IPv6 0
+
+appendix (over TCP rows): 302,536 of 38,051,598 rows (0.80%); MI 0.0015 bits, U(flag|label) 0.022, U(label|flag) 0.002
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          34,519,827   298,843   0.87%      98.8%   90.7%                                                     8.28 [8.01, 8.55], +0.76 [+0.76, +0.77]
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    4.7%       0.00 [0.00, 0.00], -0.87 [-0.87, -0.86]       0.00 [0.00, 0.00], -0.83 [-0.84, -0.83]
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    2.8%       0.00 [0.00, 0.00], -0.87 [-0.87, -0.86]       0.00 [0.00, 0.00], -0.82 [-0.82, -0.82]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.8%       0.00 [0.00, 0.00], -0.87 [-0.87, -0.86]       0.00 [0.00, 0.00], -0.80 [-0.80, -0.80]
+  Botnet Ares                        142,921         0   0.00%       0.0%    0.4%       0.00 [0.00, 0.01], -0.87 [-0.87, -0.86]       0.00 [0.00, 0.01], -0.80 [-0.80, -0.79]
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.2%       0.00 [0.00, 0.01], -0.87 [-0.87, -0.86]       0.00 [0.00, 0.01], -0.80 [-0.80, -0.79]
+  Infiltration - NMAP Portscan        88,250       448   0.51%       0.1%    0.2%       0.59 [0.53, 0.64], -0.36 [-0.40, -0.31]       0.64 [0.58, 0.70], -0.29 [-0.33, -0.24]
+  DoS GoldenEye                       22,560         1   0.00%       0.0%    0.1%       0.01 [0.00, 0.04], -0.86 [-0.87, -0.84]       0.01 [0.00, 0.04], -0.79 [-0.80, -0.77]
+  DoS Slowloris                        8,490     3,244  38.21%       1.1%    0.0%  44.14 [42.95, 45.36], +37.34 [+36.32, +38.38]  CLEARLY DIFFERS  48.57 [47.26, 49.91], +37.42 [+36.39, +38.46]  CLEARLY DIFFERS
+  Infiltration - Communication V         204         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 1.2%, among unflagged 9.3%
+  starting in minutes :59-:01 of an hour: flagged 4.9%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,282 with >= 1,000 rows; clearly differ: 122 more, 0 less
+    172.31.67.117                 30,089 rows     3,414 flagged ( 11.35%,   1.1% of flagged)  vs rest 14.42 [13.97, 14.89], +10.56 [+10.21, +10.92]  CLEARLY DIFFERS
+    18.217.165.70                 10,770 rows     3,244 flagged ( 30.12%,   1.1% of flagged)  vs rest 38.28 [37.19, 39.41], +29.33 [+28.47, +30.21]  CLEARLY DIFFERS
+    172.31.67.99                  43,182 rows     2,867 flagged (  6.64%,   0.9% of flagged)  vs rest 8.42 [8.13, 8.73], +5.85 [+5.62, +6.09]  CLEARLY DIFFERS
+  by destination host: 1,860 with >= 1,000 rows; clearly differ: 158 more, 0 less
+    52.165.231.192                79,860 rows    24,262 flagged ( 30.38%,   8.0% of flagged)  vs rest 41.46 [41.00, 41.92], +29.65 [+29.33, +29.97]  CLEARLY DIFFERS
+    72.21.91.29                  390,030 rows    24,204 flagged (  6.21%,   8.0% of flagged)  vs rest 8.40 [8.29, 8.50], +5.47 [+5.39, +5.54]  CLEARLY DIFFERS
+    13.89.190.129                 61,892 rows    19,211 flagged ( 31.04%,   6.3% of flagged)  vs rest 41.62 [41.11, 42.13], +30.29 [+29.93, +30.66]  CLEARLY DIFFERS
+  by source network: 783 with >= 1,000 rows; clearly differ: 76 more, 0 less
+    172.31.66.0                4,002,962 rows    70,933 flagged (  1.77%,  23.4% of flagged)  vs rest 2.61 [2.58, 2.63], +1.09 [+1.08, +1.11]  CLEARLY DIFFERS
+    172.31.67.0                3,497,418 rows    65,892 flagged (  1.88%,  21.8% of flagged)  vs rest 2.75 [2.73, 2.77], +1.20 [+1.18, +1.21]  CLEARLY DIFFERS
+    172.31.65.0                3,366,786 rows    41,102 flagged (  1.22%,  13.6% of flagged)  vs rest 1.62 [1.60, 1.64], +0.47 [+0.46, +0.48]
+  by destination network: 968 with >= 1,000 rows; clearly differ: 76 more, 0 less
+    72.21.91.0                   447,209 rows    24,308 flagged (  5.44%,   8.0% of flagged)  vs rest 7.35 [7.25, 7.44], +4.70 [+4.63, +4.76]  CLEARLY DIFFERS
+    52.165.231.0                  79,860 rows    24,262 flagged ( 30.38%,   8.0% of flagged)  vs rest 41.46 [41.00, 41.92], +29.65 [+29.33, +29.97]  CLEARLY DIFFERS
+    13.89.185.0                   87,239 rows    22,960 flagged ( 26.32%,   7.6% of flagged)  vs rest 35.74 [35.32, 36.16], +25.58 [+25.29, +25.88]  CLEARLY DIFFERS
+
+appendix_5s (over TCP rows): 34,945 of 38,051,598 rows (0.09%); MI 0.0001 bits, U(flag|label) 0.013, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          34,519,827    34,497   0.10%      98.7%   90.7%                                                     7.88 [7.18, 8.65], +0.09 [+0.09, +0.09]
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    4.7%       0.00 [0.00, 0.00], -0.10 [-0.10, -0.10]       0.00 [0.00, 0.00], -0.10 [-0.10, -0.10]
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    2.8%       0.00 [0.00, 0.01], -0.10 [-0.10, -0.10]       0.00 [0.00, 0.01], -0.09 [-0.10, -0.09]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.8%       0.00 [0.00, 0.03], -0.10 [-0.10, -0.10]       0.00 [0.00, 0.03], -0.09 [-0.09, -0.09]
+  Botnet Ares                        142,921         0   0.00%       0.0%    0.4%       0.00 [0.00, 0.06], -0.10 [-0.10, -0.10]       0.00 [0.00, 0.06], -0.09 [-0.09, -0.09]
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.2%       0.00 [0.00, 0.08], -0.10 [-0.10, -0.10]       0.00 [0.00, 0.09], -0.09 [-0.09, -0.09]
+  Infiltration - NMAP Portscan        88,250       448   0.51%       1.3%    0.2%       5.08 [4.63, 5.57], +0.41 [+0.36, +0.46]       5.59 [5.09, 6.13], +0.42 [+0.37, +0.47]
+  DoS GoldenEye                       22,560         0   0.00%       0.0%    0.1%       0.00 [0.00, 0.35], -0.10 [-0.10, -0.08]       0.00 [0.00, 0.39], -0.09 [-0.09, -0.07]
+  DoS Slowloris                        8,490         0   0.00%       0.0%    0.0%       0.00 [0.00, 0.94], -0.10 [-0.10, -0.05]       0.00 [0.00, 1.02], -0.09 [-0.09, -0.05]
+  Infiltration - Communication V         204         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 1.3%, among unflagged 9.3%
+  starting in minutes :59-:01 of an hour: flagged 5.5%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,282 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    207.74.3.44                   99,610 rows       575 flagged (  0.58%,   1.6% of flagged)  vs rest 6.37 [5.87, 6.92], +0.49 [+0.44, +0.54]
+    172.31.65.118                 44,571 rows       350 flagged (  0.79%,   1.0% of flagged)  vs rest 8.63 [7.77, 9.58], +0.69 [+0.62, +0.78]
+    172.31.66.56                  41,137 rows       325 flagged (  0.79%,   0.9% of flagged)  vs rest 8.67 [7.78, 9.67], +0.70 [+0.62, +0.79]
+  by destination host: 1,860 with >= 1,000 rows; clearly differ: 61 more, 0 less
+    72.21.91.29                  390,030 rows     6,444 flagged (  1.65%,  18.4% of flagged)  vs rest 21.83 [21.25, 22.43], +1.58 [+1.54, +1.62]  CLEARLY DIFFERS
+    23.52.91.27                  190,473 rows     2,259 flagged (  1.19%,   6.5% of flagged)  vs rest 13.74 [13.17, 14.33], +1.10 [+1.05, +1.15]  CLEARLY DIFFERS
+    216.58.198.78                173,762 rows     1,804 flagged (  1.04%,   5.2% of flagged)  vs rest 11.87 [11.32, 12.44], +0.95 [+0.90, +1.00]
+  by source network: 783 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.66.0                4,002,962 rows     9,401 flagged (  0.23%,  26.9% of flagged)  vs rest 3.13 [3.06, 3.21], +0.16 [+0.16, +0.16]
+    172.31.67.0                3,497,418 rows     7,631 flagged (  0.22%,  21.8% of flagged)  vs rest 2.76 [2.69, 2.83], +0.14 [+0.13, +0.14]
+    172.31.64.0                4,017,275 rows     6,443 flagged (  0.16%,  18.4% of flagged)  vs rest 1.92 [1.86, 1.97], +0.08 [+0.07, +0.08]
+  by destination network: 968 with >= 1,000 rows; clearly differ: 33 more, 0 less
+    72.21.91.0                   447,209 rows     6,453 flagged (  1.44%,  18.5% of flagged)  vs rest 19.04 [18.54, 19.56], +1.37 [+1.33, +1.40]  CLEARLY DIFFERS
+    209.85.202.0                 746,713 rows     2,733 flagged (  0.37%,   7.8% of flagged)  vs rest 4.24 [4.08, 4.41], +0.28 [+0.27, +0.29]
+    23.52.91.0                   190,473 rows     2,259 flagged (  1.19%,   6.5% of flagged)  vs rest 13.74 [13.17, 14.33], +1.10 [+1.05, +1.15]  CLEARLY DIFFERS
+
+continuation (over TCP rows): 127,763 of 38,051,598 rows (0.34%); MI 0.0005 bits, U(flag|label) 0.015, U(label|flag) 0.001
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          34,519,827   127,763   0.37%     100.0%   90.7%                                                inf [1635.14, 417990.09], +0.37 [+0.37, +0.37]
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    4.7%       0.00 [0.00, 0.00], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.00], -0.35 [-0.35, -0.35]
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    2.8%       0.00 [0.00, 0.00], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.00], -0.35 [-0.35, -0.34]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.8%       0.00 [0.00, 0.01], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.01], -0.34 [-0.34, -0.34]
+  Botnet Ares                        142,921         0   0.00%       0.0%    0.4%       0.00 [0.00, 0.02], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.02], -0.34 [-0.34, -0.33]
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.2%       0.00 [0.00, 0.02], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.03], -0.34 [-0.34, -0.33]
+  Infiltration - NMAP Portscan        88,250         0   0.00%       0.0%    0.2%       0.00 [0.00, 0.02], -0.37 [-0.37, -0.37]       0.00 [0.00, 0.03], -0.34 [-0.34, -0.33]
+  DoS GoldenEye                       22,560         0   0.00%       0.0%    0.1%       0.00 [0.00, 0.10], -0.37 [-0.37, -0.35]       0.00 [0.00, 0.11], -0.34 [-0.34, -0.32]
+  DoS Slowloris                        8,490         0   0.00%       0.0%    0.0%       0.00 [0.00, 0.25], -0.37 [-0.37, -0.32]       0.00 [0.00, 0.28], -0.34 [-0.34, -0.29]
+  Infiltration - Communication V         204         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.0%, among unflagged 9.3%
+  starting in minutes :59-:01 of an hour: flagged 5.1%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,282 with >= 1,000 rows; clearly differ: 13 more, 0 less
+    131.202.242.193                2,446 rows     2,262 flagged ( 92.48%,   1.8% of flagged)  vs rest 280.37 [276.87, 283.92], +92.15 [+91.03, +93.13]  CLEARLY DIFFERS
+    207.74.3.44                   99,610 rows     1,142 flagged (  1.15%,   0.9% of flagged)  vs rest 3.44 [3.24, 3.64], +0.81 [+0.75, +0.88]
+    172.31.65.121                 45,453 rows       718 flagged (  1.58%,   0.6% of flagged)  vs rest 4.73 [4.39, 5.08], +1.25 [+1.13, +1.36]  CLEARLY DIFFERS
+  by destination host: 1,860 with >= 1,000 rows; clearly differ: 137 more, 0 less
+    23.218.62.30                 172,786 rows     7,396 flagged (  4.28%,   5.8% of flagged)  vs rest 13.47 [13.16, 13.78], +3.96 [+3.87, +4.06]  CLEARLY DIFFERS
+    74.117.206.68                 58,587 rows     5,762 flagged (  9.83%,   4.5% of flagged)  vs rest 30.63 [29.87, 31.41], +9.51 [+9.28, +9.76]  CLEARLY DIFFERS
+    52.165.231.192                79,860 rows     2,890 flagged (  3.62%,   2.3% of flagged)  vs rest 11.00 [10.61, 11.41], +3.29 [+3.16, +3.42]  CLEARLY DIFFERS
+  by source network: 783 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    172.31.66.0                4,002,962 rows    34,402 flagged (  0.86%,  26.9% of flagged)  vs rest 3.13 [3.10, 3.17], +0.59 [+0.58, +0.59]
+    172.31.64.0                4,017,275 rows    25,985 flagged (  0.65%,  20.3% of flagged)  vs rest 2.16 [2.13, 2.19], +0.35 [+0.34, +0.36]
+    172.31.67.0                3,497,418 rows    25,476 flagged (  0.73%,  19.9% of flagged)  vs rest 2.46 [2.43, 2.49], +0.43 [+0.42, +0.44]
+  by destination network: 968 with >= 1,000 rows; clearly differ: 93 more, 0 less
+    23.218.62.0                  180,494 rows     7,401 flagged (  4.10%,   5.8% of flagged)  vs rest 12.90 [12.61, 13.20], +3.78 [+3.69, +3.88]  CLEARLY DIFFERS
+    74.117.206.0                  65,274 rows     5,762 flagged (  8.83%,   4.5% of flagged)  vs rest 27.49 [26.80, 28.19], +8.51 [+8.29, +8.73]  CLEARLY DIFFERS
+    209.85.202.0                 746,713 rows     4,154 flagged (  0.56%,   3.3% of flagged)  vs rest 1.68 [1.63, 1.73], +0.22 [+0.21, +0.24]
+
+zero_dur_rate: 57 of 63,195,145 rows (0.00%); MI 0.0000 bits, U(flag|label) 0.004, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          59,659,723        57   0.00%     100.0%   94.4%                                                    inf [0.42, 110.28], +0.00 [-0.00, +0.00]
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    2.9%       0.00 [0.02, 4.66], -0.00 [-0.00, +0.00]       0.00 [0.02, 4.79], -0.00 [-0.00, +0.00]
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    1.7%       0.00 [0.03, 7.76], -0.00 [-0.00, +0.00]       0.00 [0.03, 8.08], -0.00 [-0.00, +0.00]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.5%      0.00 [0.11, 29.01], -0.00 [-0.00, +0.00]      0.00 [0.12, 30.59], -0.00 [-0.00, +0.00]
+  Botnet Ares                        142,921         0   0.00%       0.0%    0.2%      0.00 [0.22, 58.74], -0.00 [-0.00, +0.00]      0.00 [0.24, 62.08], -0.00 [-0.00, +0.00]
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.1%      0.00 [0.34, 89.12], -0.00 [-0.00, +0.00]      0.00 [0.36, 94.26], -0.00 [-0.00, +0.00]
+  Infiltration - NMAP Portscan        89,374         0   0.00%       0.0%    0.1%      0.00 [0.36, 93.93], -0.00 [-0.00, +0.00]      0.00 [0.38, 99.35], -0.00 [-0.00, +0.00]
+  DoS GoldenEye                       22,560         0   0.00%       0.0%    0.0%     0.00 [1.42, 372.08], -0.00 [-0.00, +0.02]     0.00 [1.50, 393.99], -0.00 [-0.00, +0.02]
+  DoS Slowloris                        8,490         0   0.00%       0.0%    0.0%     0.00 [3.78, 988.59], -0.00 [-0.00, +0.05]    0.00 [4.00, 1047.03], -0.00 [-0.00, +0.05]
+  DDoS-LOIC-UDP                        2,527         0   0.00%       0.0%    0.0%   0.00 [12.69, 3319.81], -0.00 [-0.00, +0.15]   0.00 [13.44, 3516.40], -0.00 [-0.00, +0.15]
+  Infiltration - Communication V         204         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.0%, among unflagged 5.6%
+  starting in minutes :59-:01 of an hour: flagged 8.8%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,307 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.66.94                 127,478 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 8.83 [1.22, 63.82], +0.00 [+0.00, +0.00]
+    172.31.67.54                  97,750 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 11.53 [1.60, 83.27], +0.00 [+0.00, +0.01]
+    172.31.64.111                 96,402 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 11.69 [1.62, 84.44], +0.00 [+0.00, +0.01]
+  by destination host: 1,884 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.64.124                 48,955 rows         3 flagged (  0.01%,   5.3% of flagged)  vs rest 71.66 [22.41, 229.18], +0.01 [+0.00, +0.02]
+    172.31.67.8                   68,567 rows         2 flagged (  0.00%,   3.5% of flagged)  vs rest 33.48 [8.17, 137.25], +0.00 [+0.00, +0.01]
+    172.31.65.126                 36,227 rows         2 flagged (  0.01%,   3.5% of flagged)  vs rest 63.40 [15.46, 259.90], +0.01 [+0.00, +0.02]
+  by source network: 805 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.66.0               10,573,771 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 0.09 [0.01, 0.64], -0.00 [-0.00, -0.00]
+    172.31.64.0                9,594,202 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 0.10 [0.01, 0.72], -0.00 [-0.00, -0.00]
+    172.31.67.0                8,752,157 rows         1 flagged (  0.00%,   1.8% of flagged)  vs rest 0.11 [0.02, 0.80], -0.00 [-0.00, -0.00]
+  by destination network: 980 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.65.0                4,413,649 rows        17 flagged (  0.00%,  29.8% of flagged)  vs rest 5.66 [3.21, 9.98], +0.00 [+0.00, +0.00]
+    172.31.67.0                3,940,106 rows        17 flagged (  0.00%,  29.8% of flagged)  vs rest 6.39 [3.62, 11.27], +0.00 [+0.00, +0.00]
+    172.31.64.0                4,445,818 rows         8 flagged (  0.00%,  14.0% of flagged)  vs rest 2.16 [1.02, 4.56], +0.00 [+0.00, +0.00]
+
+duplicate: 0 of 63,195,145 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          59,659,723         0   0.00%          -   94.4%                                                     1.00 [0.00, 2.99], +0.00 [-0.00, +0.00]
+  DoS Hulk                         1,803,160         0   0.00%          -    2.9%    1.00 [0.66, 1667.56], +0.00 [-0.00, +0.00]    1.00 [0.68, 1715.98], +0.00 [-0.00, +0.00]
+  DDoS-HOIC                        1,082,293         0   0.00%          -    1.7%    1.00 [1.09, 2778.24], +0.00 [-0.00, +0.00]    1.00 [1.14, 2892.48], +0.00 [-0.00, +0.00]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%          -    0.5%   1.00 [4.09, 10392.57], +0.00 [-0.00, +0.00]   1.00 [4.31, 10958.03], +0.00 [-0.00, +0.00]
+  Botnet Ares                        142,921         0   0.00%          -    0.2%   1.00 [8.28, 21038.51], +0.00 [-0.00, +0.00]   1.00 [8.75, 22234.85], +0.00 [-0.00, +0.00]
+  SSH-BruteForce                      94,197         0   0.00%          -    0.1%  1.00 [12.57, 31920.65], +0.00 [-0.00, +0.00]  1.00 [13.29, 33761.86], +0.00 [-0.00, +0.00]
+  Infiltration - NMAP Portscan        89,374         0   0.00%          -    0.1%  1.00 [13.24, 33643.19], +0.00 [-0.00, +0.00]  1.00 [14.01, 35586.48], +0.00 [-0.00, +0.00]
+  DoS GoldenEye                       22,560         0   0.00%          -    0.0%  1.00 [52.47, 133274.73], +0.00 [-0.00, +0.02]  1.00 [55.56, 141122.17], +0.00 [-0.00, +0.02]
+  DoS Slowloris                        8,490         0   0.00%          -    0.0%  1.00 [139.42, 354104.71], +0.00 [-0.00, +0.05]  1.00 [147.66, 375038.48], +0.00 [-0.00, +0.05]
+  DDoS-LOIC-UDP                        2,527         0   0.00%          -    0.0%  1.00 [468.33, 1189198.51], +0.00 [-0.00, +0.15]  1.00 [496.07, 1259619.77], +0.00 [-0.00, +0.15]
+  Infiltration - Communication V         204         0   0.00%          -    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%          -    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%          -    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%          -    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%          -    0.0%                                                                                            
+
+proto0: 77,810 of 63,195,145 rows (0.12%); MI 0.0001 bits, U(flag|label) 0.007, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          59,659,723    77,810   0.13%     100.0%   94.4%                                                inf [576.80, 147446.68], +0.13 [+0.13, +0.13]
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    2.9%       0.00 [0.00, 0.00], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.00], -0.13 [-0.13, -0.13]
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    1.7%       0.00 [0.00, 0.01], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.01], -0.13 [-0.13, -0.12]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.5%       0.00 [0.00, 0.02], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.02], -0.12 [-0.12, -0.12]
+  Botnet Ares                        142,921         0   0.00%       0.0%    0.2%       0.00 [0.00, 0.04], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.05], -0.12 [-0.12, -0.12]
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.1%       0.00 [0.00, 0.07], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.07], -0.12 [-0.12, -0.12]
+  Infiltration - NMAP Portscan        89,374         0   0.00%       0.0%    0.1%       0.00 [0.00, 0.07], -0.13 [-0.13, -0.13]       0.00 [0.00, 0.07], -0.12 [-0.12, -0.12]
+  DoS GoldenEye                       22,560         0   0.00%       0.0%    0.0%       0.00 [0.00, 0.27], -0.13 [-0.13, -0.11]       0.00 [0.00, 0.29], -0.12 [-0.12, -0.11]
+  DoS Slowloris                        8,490         0   0.00%       0.0%    0.0%       0.00 [0.00, 0.72], -0.13 [-0.13, -0.09]       0.00 [0.00, 0.76], -0.12 [-0.12, -0.08]
+  DDoS-LOIC-UDP                        2,527         0   0.00%       0.0%    0.0%       0.00 [0.01, 2.42], -0.13 [-0.13, +0.02]       0.00 [0.01, 2.57], -0.12 [-0.12, +0.03]
+  Infiltration - Communication V         204         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.0%, among unflagged 5.6%
+  starting in minutes :59-:01 of an hour: flagged 7.6%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,307 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.67.38                 124,914 rows       194 flagged (  0.16%,   0.2% of flagged)  vs rest 1.26 [1.10, 1.45], +0.03 [+0.01, +0.06]
+    172.31.66.28                 120,223 rows       190 flagged (  0.16%,   0.2% of flagged)  vs rest 1.28 [1.11, 1.48], +0.03 [+0.01, +0.06]
+    172.31.67.120                 75,214 rows       190 flagged (  0.25%,   0.2% of flagged)  vs rest 2.05 [1.78, 2.37], +0.13 [+0.10, +0.17]
+  by destination host: 1,884 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    224.0.0.22                    77,518 rows    77,518 flagged (100.00%,  99.6% of flagged)  vs rest 216156.26 [192420.34, 241987.54], +100.00 [+99.99, +100.00]  CLEARLY DIFFERS
+    172.31.0.2                24,440,938 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.20 [-0.20, -0.20]
+    169.254.169.254            2,729,996 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.13 [-0.13, -0.13]
+  by source network: 805 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.31.64.0                9,594,202 rows    18,273 flagged (  0.19%,  23.5% of flagged)  vs rest 1.71 [1.69, 1.74], +0.08 [+0.08, +0.08]
+    172.31.65.0                8,104,058 rows    17,768 flagged (  0.22%,  22.8% of flagged)  vs rest 2.01 [1.98, 2.05], +0.11 [+0.11, +0.11]
+    172.31.66.0               10,573,771 rows    17,385 flagged (  0.16%,  22.3% of flagged)  vs rest 1.43 [1.41, 1.46], +0.05 [+0.05, +0.05]
+  by destination network: 980 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    224.0.0.0                    255,470 rows    77,518 flagged ( 30.34%,  99.6% of flagged)  vs rest 65404.00 [58307.63, 73364.03], +30.34 [+30.16, +30.52]  CLEARLY DIFFERS
+    172.31.0.0                24,440,938 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.20 [-0.20, -0.20]
+    172.31.64.0                4,445,818 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.13 [-0.13, -0.13]
+
+oversized: 1,891,270 of 63,195,145 rows (2.99%); MI 0.0024 bits, U(flag|label) 0.013, U(label|flag) 0.006
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          59,659,723 1,889,380   3.17%      99.9%   94.4%                                                59.24 [56.63, 61.97], +3.11 [+3.11, +3.12]  CLEARLY DIFFERS
+  DoS Hulk                         1,803,160         0   0.00%       0.0%    2.9%  0.00 [0.00, 0.00], -3.17 [-3.17, -3.16]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -3.08 [-3.08, -3.08]  CLEARLY DIFFERS
+  DDoS-HOIC                        1,082,293         0   0.00%       0.0%    1.7%  0.00 [0.00, 0.00], -3.17 [-3.17, -3.16]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -3.04 [-3.05, -3.04]  CLEARLY DIFFERS
+  DDoS-LOIC-HTTP                     289,328         0   0.00%       0.0%    0.5%  0.00 [0.00, 0.00], -3.17 [-3.17, -3.16]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -3.01 [-3.01, -3.00]  CLEARLY DIFFERS
+  Botnet Ares                        142,921       881   0.62%       0.0%    0.2%  0.19 [0.18, 0.21], -2.55 [-2.59, -2.51]  CLEARLY DIFFERS  0.21 [0.19, 0.22], -2.38 [-2.42, -2.34]  CLEARLY DIFFERS
+  SSH-BruteForce                      94,197         0   0.00%       0.0%    0.1%  0.00 [0.00, 0.00], -3.17 [-3.17, -3.16]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -3.00 [-3.00, -2.99]  CLEARLY DIFFERS
+  Infiltration - NMAP Portscan        89,374       860   0.96%       0.0%    0.1%  0.30 [0.28, 0.32], -2.20 [-2.27, -2.14]  CLEARLY DIFFERS  0.32 [0.30, 0.34], -2.03 [-2.10, -1.97]  CLEARLY DIFFERS
+  DoS GoldenEye                       22,560         0   0.00%       0.0%    0.0%  0.00 [0.00, 0.01], -3.17 [-3.17, -3.15]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -2.99 [-3.00, -2.98]  CLEARLY DIFFERS
+  DoS Slowloris                        8,490         0   0.00%       0.0%    0.0%  0.00 [0.00, 0.03], -3.17 [-3.17, -3.12]  CLEARLY DIFFERS  0.00 [0.00, 0.03], -2.99 [-3.00, -2.95]  CLEARLY DIFFERS
+  DDoS-LOIC-UDP                        2,527         0   0.00%       0.0%    0.0%  0.00 [0.00, 0.10], -3.17 [-3.17, -3.02]  CLEARLY DIFFERS  0.00 [0.00, 0.11], -2.99 [-3.00, -2.84]  CLEARLY DIFFERS
+  Infiltration - Communication V         204         1   0.49%       0.0%    0.0%                                                                                            
+  Web Attack - Brute Force               131         3   2.29%       0.0%    0.0%                                                                                            
+  Web Attack - XSS                       113       113 100.00%       0.0%    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         4   4.71%       0.0%    0.0%                                                                                            
+  Web Attack - SQL                        39        28  71.79%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.1%, among unflagged 5.8%
+  starting in minutes :59-:01 of an hour: flagged 4.9%, all rows 4.9% (even spread 5.0%)
+  by source host: 1,307 with >= 1,000 rows; clearly differ: 40 more, 903 less
+    213.202.230.226              156,424 rows    73,007 flagged ( 46.67%,   3.9% of flagged)  vs rest 16.18 [16.09, 16.27], +43.79 [+43.54, +44.04]  CLEARLY DIFFERS
+    193.111.198.69               148,234 rows    68,795 flagged ( 46.41%,   3.6% of flagged)  vs rest 16.06 [15.96, 16.15], +43.52 [+43.27, +43.77]  CLEARLY DIFFERS
+    193.111.198.70               132,271 rows    62,836 flagged ( 47.51%,   3.3% of flagged)  vs rest 16.38 [16.29, 16.48], +44.61 [+44.34, +44.88]  CLEARLY DIFFERS
+  by destination host: 1,884 with >= 1,000 rows; clearly differ: 416 more, 1369 less
+    23.218.62.30                 172,786 rows   111,395 flagged ( 64.47%,   5.9% of flagged)  vs rest 22.83 [22.74, 22.91], +61.65 [+61.42, +61.87]  CLEARLY DIFFERS
+    23.13.157.189                 19,313 rows    18,245 flagged ( 94.47%,   1.0% of flagged)  vs rest 31.86 [31.75, 31.98], +91.51 [+91.17, +91.82]  CLEARLY DIFFERS
+    172.31.65.118                 43,887 rows    16,730 flagged ( 38.12%,   0.9% of flagged)  vs rest 12.84 [12.69, 13.00], +35.15 [+34.70, +35.61]  CLEARLY DIFFERS
+  by source network: 805 with >= 1,000 rows; clearly differ: 19 more, 776 less
+    213.202.230.0              1,599,062 rows   608,059 flagged ( 38.03%,  32.2% of flagged)  vs rest 18.25 [18.21, 18.30], +35.94 [+35.87, +36.02]  CLEARLY DIFFERS
+    193.111.198.0                966,478 rows   419,588 flagged ( 43.41%,  22.2% of flagged)  vs rest 18.36 [18.31, 18.41], +41.05 [+40.95, +41.15]  CLEARLY DIFFERS
+    172.31.66.0               10,573,771 rows   209,910 flagged (  1.99%,  11.1% of flagged)  vs rest 0.62 [0.62, 0.62], -1.21 [-1.22, -1.20]
+  by destination network: 980 with >= 1,000 rows; clearly differ: 208 more, 669 less
+    172.31.66.0                3,817,979 rows   329,199 flagged (  8.62%,  17.4% of flagged)  vs rest 3.28 [3.27, 3.29], +5.99 [+5.96, +6.02]  CLEARLY DIFFERS
+    172.31.64.0                4,445,818 rows   226,297 flagged (  5.09%,  12.0% of flagged)  vs rest 1.80 [1.79, 1.80], +2.26 [+2.24, +2.28]
+    172.31.65.0                4,413,649 rows   199,029 flagged (  4.51%,  10.5% of flagged)  vs rest 1.57 [1.56, 1.57], +1.63 [+1.61, +1.65]
+
+v6_zero_flags (over TCP rows): 0 of 38,051,598 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          34,519,827         0   0.00%          -   90.7%                                                     1.00 [0.00, 5.16], +0.00 [-0.00, +0.00]
+  DoS Hulk                         1,803,160         0   0.00%          -    4.7%     1.00 [0.38, 964.87], +0.00 [-0.00, +0.00]    1.00 [0.40, 1013.19], +0.00 [-0.00, +0.00]
+  DDoS-HOIC                        1,082,293         0   0.00%          -    2.8%    1.00 [0.63, 1607.52], +0.00 [-0.00, +0.00]    1.00 [0.68, 1721.59], +0.00 [-0.00, +0.00]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%          -    0.8%    1.00 [2.37, 6013.26], +0.00 [-0.00, +0.00]    1.00 [2.59, 6578.09], +0.00 [-0.00, +0.00]
+  Botnet Ares                        142,921         0   0.00%          -    0.4%   1.00 [4.79, 12173.13], +0.00 [-0.00, +0.00]   1.00 [5.26, 13368.18], +0.00 [-0.00, +0.00]
+  SSH-BruteForce                      94,197         0   0.00%          -    0.2%   1.00 [7.27, 18469.67], +0.00 [-0.00, +0.00]   1.00 [8.00, 20308.92], +0.00 [-0.00, +0.00]
+  Infiltration - NMAP Portscan        88,250         0   0.00%          -    0.2%   1.00 [7.76, 19714.28], +0.00 [-0.00, +0.00]   1.00 [8.54, 21680.88], +0.00 [-0.00, +0.00]
+  DoS GoldenEye                       22,560         0   0.00%          -    0.1%  1.00 [30.36, 77114.35], +0.00 [-0.00, +0.02]  1.00 [33.45, 84953.63], +0.00 [-0.00, +0.02]
+  DoS Slowloris                        8,490         0   0.00%          -    0.0%  1.00 [80.67, 204889.21], +0.00 [-0.00, +0.05]  1.00 [88.90, 225801.31], +0.00 [-0.00, +0.05]
+  Infiltration - Communication V         204         0   0.00%          -    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%          -    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%          -    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%          -    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%          -    0.0%                                                                                            
+
+iat_ts: 0 of 63,195,145 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                          59,659,723         0   0.00%          -   94.4%                                                     1.00 [0.00, 2.99], +0.00 [-0.00, +0.00]
+  DoS Hulk                         1,803,160         0   0.00%          -    2.9%    1.00 [0.66, 1667.56], +0.00 [-0.00, +0.00]    1.00 [0.68, 1715.98], +0.00 [-0.00, +0.00]
+  DDoS-HOIC                        1,082,293         0   0.00%          -    1.7%    1.00 [1.09, 2778.24], +0.00 [-0.00, +0.00]    1.00 [1.14, 2892.48], +0.00 [-0.00, +0.00]
+  DDoS-LOIC-HTTP                     289,328         0   0.00%          -    0.5%   1.00 [4.09, 10392.57], +0.00 [-0.00, +0.00]   1.00 [4.31, 10958.03], +0.00 [-0.00, +0.00]
+  Botnet Ares                        142,921         0   0.00%          -    0.2%   1.00 [8.28, 21038.51], +0.00 [-0.00, +0.00]   1.00 [8.75, 22234.85], +0.00 [-0.00, +0.00]
+  SSH-BruteForce                      94,197         0   0.00%          -    0.1%  1.00 [12.57, 31920.65], +0.00 [-0.00, +0.00]  1.00 [13.29, 33761.86], +0.00 [-0.00, +0.00]
+  Infiltration - NMAP Portscan        89,374         0   0.00%          -    0.1%  1.00 [13.24, 33643.19], +0.00 [-0.00, +0.00]  1.00 [14.01, 35586.48], +0.00 [-0.00, +0.00]
+  DoS GoldenEye                       22,560         0   0.00%          -    0.0%  1.00 [52.47, 133274.73], +0.00 [-0.00, +0.02]  1.00 [55.56, 141122.17], +0.00 [-0.00, +0.02]
+  DoS Slowloris                        8,490         0   0.00%          -    0.0%  1.00 [139.42, 354104.71], +0.00 [-0.00, +0.05]  1.00 [147.66, 375038.48], +0.00 [-0.00, +0.05]
+  DDoS-LOIC-UDP                        2,527         0   0.00%          -    0.0%  1.00 [468.33, 1189198.51], +0.00 [-0.00, +0.15]  1.00 [496.07, 1259619.77], +0.00 [-0.00, +0.15]
+  Infiltration - Communication V         204         0   0.00%          -    0.0%                                                                                            
+  Web Attack - Brute Force               131         0   0.00%          -    0.0%                                                                                            
+  Web Attack - XSS                       113         0   0.00%          -    0.0%                                                                                            
+  Infiltration - Dropbox Downloa          85         0   0.00%          -    0.0%                                                                                            
+  Web Attack - SQL                        39         0   0.00%          -    0.0%                                                                                            

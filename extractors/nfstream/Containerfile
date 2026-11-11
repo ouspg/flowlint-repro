@@ -1,0 +1,6 @@
+# nfstream 6.6.0 (nDPI 5.x) for the extractor-study pilot.
+FROM docker.io/library/python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends time && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir nfstream==6.6.0
+COPY nfs.py /opt/nfs.py
+ENTRYPOINT ["/usr/bin/time", "-v", "python3", "/opt/nfs.py"]

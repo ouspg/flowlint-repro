@@ -1,0 +1,229 @@
+{
+ "dataset": "InSDN",
+ "lineage": "CICFlowMeter (ahlashkari) or unknown fork",
+ "mapped": {
+  "flow_id": "Flow ID",
+  "src_ip": "Src IP",
+  "dst_ip": "Dst IP",
+  "src_port": "Src Port",
+  "dst_port": "Dst Port",
+  "proto": "Protocol",
+  "ts_raw": "Timestamp",
+  "duration_us": "Flow Duration",
+  "fwd_pkts": "Tot Fwd Pkts",
+  "bwd_pkts": "Tot Bwd Pkts",
+  "syn": "SYN Flag Cnt",
+  "fin": "FIN Flag Cnt",
+  "rst": "RST Flag Cnt",
+  "fwd_init_win": "Init Fwd Win Byts",
+  "bwd_init_win": "Init Bwd Win Byts",
+  "pkt_len_max": "Pkt Len Max",
+  "pkt_len_min": "Pkt Len Min",
+  "fwd_hdr_len": "Fwd Header Len",
+  "flow_iat_mean": "Flow IAT Mean",
+  "flow_iat_max": "Flow IAT Max",
+  "flow_iat_min": "Flow IAT Min",
+  "flow_bytes_s": "Flow Byts/s",
+  "flow_pkts_s": "Flow Pkts/s",
+  "idle_min": "Idle Min",
+  "active_max": "Active Max"
+ },
+ "results": [
+  {
+   "check": "ipv6_present",
+   "verdict": "fire",
+   "affected": 0,
+   "total": 343889,
+   "detail": "no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)"
+  },
+  {
+   "check": "ipv6_zero_flags",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 13.4%"
+  },
+  {
+   "check": "ipv6_protocol_0",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "infinite_rates",
+   "verdict": "fire",
+   "affected": 8,
+   "total": 343889,
+   "detail": "rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 8; duration 0 in 0 rows"
+  },
+  {
+   "check": "offload_frames",
+   "verdict": "fire",
+   "affected": 13578,
+   "total": 343889,
+   "detail": "packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 64239 bytes"
+  },
+  {
+   "check": "inferred_flow_timeout",
+   "verdict": "info",
+   "affected": null,
+   "total": 343889,
+   "detail": "max duration 120.0 s; 99.99th pct 120.0 s"
+  },
+  {
+   "check": "timestamp_resolution",
+   "verdict": "info",
+   "affected": null,
+   "total": 343889,
+   "detail": "whole minutes on 75% of rows (boundary checks impossible)"
+  },
+  {
+   "check": "file_boundaries",
+   "verdict": "n/a",
+   "affected": 26,
+   "total": 766,
+   "detail": "timestamps are whole minutes: boundaries cannot be seen"
+  },
+  {
+   "check": "timeout_splits",
+   "verdict": "fire",
+   "affected": 923,
+   "total": 188024,
+   "detail": "long connections cut at the 120 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)"
+  },
+  {
+   "check": "flow_id_order",
+   "verdict": "info",
+   "affected": 214570,
+   "total": 343889,
+   "detail": "Flow ID starts with the destination on 62.40% of rows (endpoint order fixed, not the flow direction)"
+  },
+  {
+   "check": "disordered_input",
+   "verdict": "info",
+   "affected": 8,
+   "total": 343889,
+   "detail": "8 flows with negative duration (0 of 1 ms or more), most negative -0.154 ms"
+  },
+  {
+   "check": "ipv4_frames_as_ipv6",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "unsupported_traffic",
+   "verdict": "fire",
+   "affected": 121856,
+   "total": 343889,
+   "detail": "garbage 19 rows/910786 pkts (21.57% of packets), other 121496 rows/245640 pkts (5.82% of packets), tunnel 326 rows/22283 pkts (0.53% of packets), fragment 15 rows/1143 pkts (0.03% of packets)"
+  },
+  {
+   "check": "split_after_first_fin",
+   "verdict": "fire",
+   "affected": 44364,
+   "total": 188024,
+   "detail": "23.6% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)"
+  },
+  {
+   "check": "split_syn_retries",
+   "verdict": "n/a",
+   "affected": 4,
+   "total": 188024,
+   "detail": "0.0% of TCP rows are a retried connection attempt split off as its own flow"
+  },
+  {
+   "check": "tcp_flag_counts",
+   "verdict": "fire",
+   "affected": 106541,
+   "total": 188024,
+   "detail": "SYN Flag Count 0 on 56.7% of IPv4 TCP rows"
+  },
+  {
+   "check": "first_packet_twice",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "0 of 0 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)"
+  },
+  {
+   "check": "single_packet_flows_missing",
+   "verdict": "fire",
+   "affected": 0,
+   "total": 343889,
+   "detail": "0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many"
+  },
+  {
+   "check": "time_and_length_units",
+   "verdict": "info",
+   "affected": null,
+   "total": 867452,
+   "detail": "time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)"
+  },
+  {
+   "check": "post_processing",
+   "verdict": "fire",
+   "affected": 1,
+   "total": 343889,
+   "detail": "1 exact duplicate rows; 0 empty rows; 23.8% of rows reuse a 5-tuple; no source-file column"
+  },
+  {
+   "check": "timestamp_format",
+   "verdict": "info",
+   "affected": null,
+   "total": 343889,
+   "detail": "dd/MM/yyyy HH:mm:ss, 24 h"
+  },
+  {
+   "check": "csv_format",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 3,
+   "detail": "Line endings by file: CRLF 3"
+  },
+  {
+   "check": "rows_dropped_by_reader",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 343889,
+   "detail": "343889 data lines in the files, 343889 rows read (0 blank lines)"
+  },
+  {
+   "check": "spreadsheet_row_cap",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 3,
+   "detail": "0 of 3 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)"
+  },
+  {
+   "check": "timestamps_out_of_range",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 343889,
+   "detail": "0 flows start more than 400 days from the median (2020-01-10)"
+  },
+  {
+   "check": "icmp_missing",
+   "verdict": "fire",
+   "affected": 121856,
+   "total": 343889,
+   "detail": "0 rows with protocol 1 (ICMP), 121856 with protocol 0, 0 with protocol 58 (ICMPv6)"
+  },
+  {
+   "check": "ipv6_milliseconds",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 222033,
+   "detail": null
+  },
+  {
+   "check": "ipv6_udp_header_length",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  }
+ ]
+}

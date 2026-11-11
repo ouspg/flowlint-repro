@@ -1,0 +1,6 @@
+dataset: s-zeek
+lineage: Zeek conn log
+mapped:  7/27 columns
+  n/a    file_boundaries          0/0                  
+  clean  capture_loss             0/2000               0.00% of TCP connections have sequence gaps
+  info   direction_guessed        0/2000               0.00% of TCP connections flipped by heuristic

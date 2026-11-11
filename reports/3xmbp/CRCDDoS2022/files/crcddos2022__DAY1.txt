@@ -1,0 +1,31 @@
+dataset: crcddos2022__DAY1
+lineage: Python cicflowmeter port (snake_case names)
+mapped:  24/26 columns
+  fire   ipv6_present             0/255585             no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  clean  infinite_rates           0/255585             rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 21115 rows
+  fire   offload_frames           69/255585            packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 40500000 bytes
+  info   inferred_flow_timeout                         max duration 105.0 s; 99.99th pct 3.0 s
+  info   timestamp_resolution                          whole minutes on 100% of rows (boundary checks impossible)
+  n/a    file_boundaries          1/4                  timestamps are whole minutes: boundaries cannot be seen
+  clean  timeout_splits           0/255190             long connections cut at the 105 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)
+  n/a    flow_id_order            0/0                  
+  clean  disordered_input         0/255467             0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      118/255585           other 118 rows/307667 pkts (38.55% of packets)
+  clean  split_after_first_fin    5/255190             0.0% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)
+  n/a    split_syn_retries        0/255190             0.0% of TCP rows are a retried connection attempt split off as its own flow
+  fire   tcp_flag_counts          255190/255190        SYN Flag Count 0 on 100.0% of IPv4 TCP rows
+  n/a    first_packet_twice       31/31                31 of 31 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  clean  single_packet_flows_missing 21115/255585         21115 one-packet flows (8.261%)
+  info   time_and_length_units                         time: whole microseconds (4.8% fractional; Java CICFlowMeter-like); packet lengths: whole frames, 1st percentile of TCP minimum 58 bytes (Python-port-like)
+  fire   post_processing          34/255585            34 exact duplicate rows; 0 empty rows; 0.0% of rows reuse a 5-tuple; no source-file column
+  info   timestamp_format                              MM/dd/yyyy HH:mm:ss, 24 h (NetFlowMeter --absolute-time)
+  clean  csv_format               0/1                  Line endings by file: CRLF 1
+  clean  rows_dropped_by_reader   0/255585             255585 data lines in the files, 255585 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  fire   timestamps_out_of_range  118/255585           118 flows start more than 400 days from the median (2021-05-24)
+  fire   icmp_missing             34/255585            0 rows with protocol 1 (ICMP), 34 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/255467             
+  n/a    ipv6_udp_header_length   0/0                  

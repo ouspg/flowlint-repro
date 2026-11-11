@@ -1,0 +1,14 @@
+~/datasets/flowlint/r5/E/explore/v1udp-Thursday-WorkingHours Thursday: published 137886 rows (123 columns), ours 464386 rows (283 columns), 119 shared columns
+published by protocol: [('TCP', 72073), ('UDP', 65813)]
+ours by protocol:      [('TCP', 293658), ('UDP', 170728)]
+clock: ours + -7 h = published
+  TCP: 72073/72073 published rows matched (100.00%)
+  UDP: 65813/65813 published rows matched (100.00%)
+  all: 137886/137886 published rows matched (100.00%)
+  our rows with no published row, by protocol and published hour: [('TCP', 10, 12), ('TCP', 11, 9782), ('TCP', 12, 24848), ('TCP', 13, 30907), ('TCP', 14, 129094), ('TCP', 15, 25379), ('TCP', 16, 1563), ('UDP', 11, 8490), ('UDP', 12, 22544), ('UDP', 13, 22929), ('UDP', 14, 28991), ('UDP', 15, 21175), ('UDP', 16, 786)]
+  feature equality on 137886 matched rows: 119/119 columns equal on every row
+  matched rows differing in any shared column: 0 (0.000%); of them with a repeated key (same 5-tuple and start): 0
+  repeated keys in published: (61, 122)
+  e.g. []
+  differing rows by protocol: []
+  differing TCP rows still open within 120 s of our last packet: 0

@@ -1,0 +1,38 @@
+dataset: m-pycic
+lineage: Python cicflowmeter port (snake_case names)
+mapped:  24/27 columns
+  fire   ipv6_present             0/621315             no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  clean  infinite_rates           0/621315             rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 491337 rows
+  fire   offload_frames           100/621315           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 9054 bytes
+  info   inferred_flow_timeout                         max duration 0.0 s; 99.99th pct 0.0 s
+  info   timestamp_resolution                          seconds
+  clean  file_boundaries          0/11                 0 spike events (seconds >=20x median 5803): at full/half hour: none; grid: none; others (traffic bursts?): none
+  n/a    timeout_splits           0/535873             long connections cut at the 0 s flow timeout and continued as a new flow without a SYN
+  n/a    flow_id_order            0/0                  
+  clean  disordered_input         0/621115             0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  clean  unsupported_traffic      0/621315             
+  clean  split_after_fin_exchange 0/535873             0.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  fire   split_after_first_fin    62175/535873         11.6% of TCP rows look like the closing packets of a connection cut at the first FIN
+  clean  split_syn_retries        19597/535873         3.7% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          147045/535873        SYN Flag Count 0 on 27.4% of IPv4 TCP rows
+  fire   first_packet_twice       491137/491137        491137 of 491137 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/621315             0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: seconds as floats (median duration 0.01933); packet lengths: whole frames, 1st percentile of TCP minimum 54 bytes (Python-port-like)
+  fire   post_processing          8357/621315          8357 exact duplicate rows; 0 empty rows; 23.7% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool); the file was re-saved (post_processing_tools), so this may be the re-saving tool's format, not the extractor's
+  clean  csv_format               0/1                  Line endings by file: CRLF 1
+  clean  rows_dropped_by_reader   0/621315             621315 data lines in the files, 621315 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  fire   timestamps_out_of_range  200/621315           200 flows start more than 400 days from the median (2026-10-31): 1970-01-11 to 1970-01-12; protocols 17 200; durations 0.0 to 0.0 days
+  clean  icmp_missing             0/621315             0 rows with protocol 1 (ICMP), 0 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/621315             
+  n/a    ipv6_udp_header_length   0/0                  
+  info   number_rewritten         2095/2533            integers written as floats in flow_duration; doubles >= 1e7: 0 Java (2.9999E7), 2095 Python (29999000.0), 0 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 438 other decimals (can't say); Python's form is the Python port's own
+  n/a    pandas_index                                  no saved index column
+  info   post_processing_tools    1/4                  pandas/Python: integers written as floats (flow_duration)
+  clean  udp_present              85442/621315         
+  clean  iat_timestamp            0/621115             
+  clean  time_in_features         0/199927             

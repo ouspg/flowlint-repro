@@ -1,0 +1,237 @@
+rows 2,830,743; labels 15: BENIGN 2,273,097, DoS Hulk 231,073, PortScan 158,930, DDoS 128,027, DoS GoldenEye 10,293, FTP-Patator 7,938, SSH-Patator 5,897, DoS slowloris 5,796, DoS Slowhttptest 5,499, Bot 1,966, Web Attack – Brute Force 1,507, Web Attack – XSS 652 ...
+reference label for risk ratio and difference: BENIGN
+TCP rows with all flags and windows zero: 12, of them IPv6 0 (0.0%)
+
+appendix (over TCP rows): 698,543 of 1,829,554 rows (38.18%); MI 0.0862 bits, U(flag|label) 0.090, U(label|flag) 0.058
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           1,271,915   589,845  46.37%      84.4%   69.5%                                                2.38 [2.37, 2.39], +26.88 [+26.75, +27.02]  CLEARLY DIFFERS
+  DoS Hulk                           231,073    69,335  30.01%       9.9%   12.6%    0.65 [0.64, 0.65], -16.37 [-16.57, -16.16]       0.76 [0.76, 0.77], -9.36 [-9.56, -9.16]
+  PortScan                           158,923       421   0.26%       0.1%    8.7%  0.01 [0.01, 0.01], -46.11 [-46.20, -46.02]  CLEARLY DIFFERS  0.01 [0.01, 0.01], -41.52 [-41.60, -41.44]  CLEARLY DIFFERS
+  DDoS                               128,027    23,218  18.14%       3.3%    7.0%  0.39 [0.39, 0.40], -28.24 [-28.47, -28.01]  CLEARLY DIFFERS  0.46 [0.45, 0.46], -21.55 [-21.78, -21.33]  CLEARLY DIFFERS
+  DoS GoldenEye                       10,293     2,927  28.44%       0.4%    0.6%    0.61 [0.59, 0.63], -17.94 [-18.81, -17.05]      0.74 [0.72, 0.77], -9.80 [-10.67, -8.92]
+  FTP-Patator                          7,938     3,964  49.94%       0.6%    0.4%       1.08 [1.05, 1.10], +3.56 [+2.46, +4.67]    1.31 [1.28, 1.34], +11.81 [+10.71, +12.91]
+  SSH-Patator                          5,897     2,918  49.48%       0.4%    0.3%       1.07 [1.04, 1.09], +3.11 [+1.83, +4.39]    1.30 [1.26, 1.33], +11.34 [+10.06, +12.62]
+  DoS slowloris                        5,796     1,923  33.18%       0.3%    0.3%    0.72 [0.69, 0.74], -13.20 [-14.40, -11.97]       0.87 [0.84, 0.90], -5.02 [-6.22, -3.79]
+  DoS Slowhttptest                     5,499     1,257  22.86%       0.2%    0.3%  0.49 [0.47, 0.52], -23.52 [-24.61, -22.38]  CLEARLY DIFFERS    0.60 [0.57, 0.63], -15.37 [-16.46, -14.24]
+  Bot                                  1,966       738  37.54%       0.1%    0.1%      0.81 [0.76, 0.86], -8.84 [-10.95, -6.67]       0.98 [0.93, 1.04], -0.64 [-2.76, +1.52]
+  Web Attack – Brute Force             1,507     1,356  89.98%       0.2%    0.1%    1.94 [1.91, 1.97], +43.61 [+41.98, +45.02]  2.36 [2.32, 2.40], +51.84 [+50.22, +53.26]  CLEARLY DIFFERS
+  Web Attack – XSS                       652       628  96.32%       0.1%    0.0%                                                                                            
+  Infiltration                            36         4  11.11%       0.0%    0.0%                                                                                            
+  Web Attack – Sql Injection              21         9  42.86%       0.0%    0.0%                                                                                            
+  Heartbleed                              11         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 15.6%, among unflagged 39.7%
+  starting in minutes :59-:01 of an hour: flagged 7.0%, all rows 5.8% (even spread 5.0%)
+  by source host: 42 with >= 1,000 rows; clearly differ: 29 more, 2 less
+    172.16.0.1                   559,227 rows   110,348 flagged ( 19.73%,  15.8% of flagged)  vs rest 0.43 [0.42, 0.43], -26.57 [-26.71, -26.43]  CLEARLY DIFFERS
+    192.168.10.25                 96,543 rows    30,311 flagged ( 31.40%,   4.3% of flagged)  vs rest 0.81 [0.81, 0.82], -7.16 [-7.46, -6.86]
+    192.168.10.12                 74,993 rows    22,182 flagged ( 29.58%,   3.2% of flagged)  vs rest 0.77 [0.76, 0.78], -8.97 [-9.30, -8.63]
+  by destination host: 93 with >= 1,000 rows; clearly differ: 11 more, 34 less
+    192.168.10.50                583,771 rows   120,703 flagged ( 20.68%,  17.3% of flagged)  vs rest 0.45 [0.44, 0.45], -25.71 [-25.84, -25.57]  CLEARLY DIFFERS
+    192.168.10.25                 77,388 rows    67,705 flagged ( 87.49%,   9.7% of flagged)  vs rest 2.43 [2.42, 2.44], +51.48 [+51.24, +51.73]  CLEARLY DIFFERS
+    192.168.10.5                  56,380 rows    43,579 flagged ( 77.30%,   6.2% of flagged)  vs rest 2.09 [2.08, 2.10], +40.36 [+40.00, +40.71]  CLEARLY DIFFERS
+  by source network: 46 with >= 1,000 rows; clearly differ: 44 more, 1 less
+    192.168.10.0                 908,039 rows   237,296 flagged ( 26.13%,  34.0% of flagged)  vs rest 0.52 [0.52, 0.52], -23.92 [-24.06, -23.78]
+    172.16.0.0                   559,227 rows   110,348 flagged ( 19.73%,  15.8% of flagged)  vs rest 0.43 [0.42, 0.43], -26.57 [-26.71, -26.43]  CLEARLY DIFFERS
+    172.217.10.0                  19,783 rows    19,297 flagged ( 97.54%,   2.8% of flagged)  vs rest 2.60 [2.59, 2.61], +60.01 [+59.78, +60.23]  CLEARLY DIFFERS
+  by destination network: 102 with >= 1,000 rows; clearly differ: 0 more, 26 less
+    192.168.10.0               1,040,626 rows   492,438 flagged ( 47.32%,  70.5% of flagged)  vs rest 1.81 [1.80, 1.82], +21.20 [+21.06, +21.33]
+    178.255.83.0                  20,225 rows    10,086 flagged ( 49.87%,   1.4% of flagged)  vs rest 1.31 [1.29, 1.33], +11.82 [+11.13, +12.51]
+    172.16.0.0                    48,298 rows     9,392 flagged ( 19.45%,   1.3% of flagged)  vs rest 0.50 [0.49, 0.51], -19.24 [-19.60, -18.88]
+
+continuation (over TCP rows): 14,090 of 1,829,554 rows (0.77%); MI 0.0034 bits, U(flag|label) 0.053, U(label|flag) 0.002
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           1,271,915    13,815   1.09%      98.0%   69.5%                                                22.02 [19.55, 24.82], +1.04 [+1.02, +1.06]  CLEARLY DIFFERS
+  DoS Hulk                           231,073       257   0.11%       1.8%   12.6%       0.10 [0.09, 0.12], -0.97 [-1.00, -0.95]       0.13 [0.11, 0.15], -0.75 [-0.77, -0.73]
+  PortScan                           158,923         0   0.00%       0.0%    8.7%  0.00 [0.00, 0.00], -1.09 [-1.10, -1.07]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.84 [-0.86, -0.83]
+  DDoS                               128,027         0   0.00%       0.0%    7.0%  0.00 [0.00, 0.01], -1.09 [-1.10, -1.07]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.83 [-0.84, -0.81]
+  DoS GoldenEye                       10,293         0   0.00%       0.0%    0.6%  0.00 [0.00, 0.07], -1.09 [-1.10, -1.04]  CLEARLY DIFFERS       0.00 [0.00, 0.10], -0.77 [-0.79, -0.74]
+  FTP-Patator                          7,938         0   0.00%       0.0%    0.4%  0.00 [0.00, 0.09], -1.09 [-1.10, -1.03]  CLEARLY DIFFERS       0.00 [0.00, 0.13], -0.77 [-0.79, -0.72]
+  SSH-Patator                          5,897         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.12], -1.09 [-1.10, -1.02]  CLEARLY DIFFERS       0.00 [0.00, 0.18], -0.77 [-0.79, -0.71]
+  DoS slowloris                        5,796         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.13], -1.09 [-1.10, -1.02]  CLEARLY DIFFERS       0.00 [0.00, 0.18], -0.77 [-0.79, -0.71]
+  DoS Slowhttptest                     5,499         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.13], -1.09 [-1.10, -1.01]  CLEARLY DIFFERS       0.00 [0.00, 0.19], -0.77 [-0.79, -0.70]
+  Bot                                  1,966         0   0.00%       0.0%    0.1%  0.00 [0.00, 0.37], -1.09 [-1.10, -0.89]  CLEARLY DIFFERS       0.00 [0.00, 0.53], -0.77 [-0.78, -0.58]
+  Web Attack – Brute Force             1,507         0   0.00%       0.0%    0.1%  0.00 [0.00, 0.49], -1.09 [-1.10, -0.83]  CLEARLY DIFFERS       0.00 [0.00, 0.69], -0.77 [-0.78, -0.52]
+  Web Attack – XSS                       652         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration                            36         8  22.22%       0.1%    0.0%                                                                                            
+  Web Attack – Sql Injection              21         0   0.00%       0.0%    0.0%                                                                                            
+  Heartbleed                              11        10  90.91%       0.1%    0.0%                                                                                            
+  not-BENIGN among flagged 2.0%, among unflagged 30.7%
+  starting in minutes :59-:01 of an hour: flagged 6.1%, all rows 5.8% (even spread 5.0%)
+  by source host: 42 with >= 1,000 rows; clearly differ: 19 more, 1 less
+    192.168.10.5                  92,368 rows       738 flagged (  0.80%,   5.2% of flagged)  vs rest 1.04 [0.97, 1.12], +0.03 [-0.03, +0.09]
+    192.168.10.15                 71,963 rows       736 flagged (  1.02%,   5.2% of flagged)  vs rest 1.35 [1.25, 1.45], +0.26 [+0.19, +0.34]
+    192.168.10.14                 71,144 rows       722 flagged (  1.01%,   5.1% of flagged)  vs rest 1.33 [1.24, 1.44], +0.25 [+0.18, +0.33]
+  by destination host: 93 with >= 1,000 rows; clearly differ: 27 more, 1 less
+    192.168.10.19                 29,182 rows     1,140 flagged (  3.91%,   8.1% of flagged)  vs rest 5.43 [5.12, 5.76], +3.19 [+2.97, +3.42]  CLEARLY DIFFERS
+    192.168.10.17                 31,379 rows       984 flagged (  3.14%,   7.0% of flagged)  vs rest 4.30 [4.04, 4.59], +2.41 [+2.22, +2.61]  CLEARLY DIFFERS
+    192.168.10.51                 25,569 rows       887 flagged (  3.47%,   6.3% of flagged)  vs rest 4.74 [4.43, 5.07], +2.74 [+2.52, +2.97]  CLEARLY DIFFERS
+  by source network: 46 with >= 1,000 rows; clearly differ: 25 more, 1 less
+    192.168.10.0                 908,039 rows     5,873 flagged (  0.65%,  41.7% of flagged)  vs rest 0.73 [0.70, 0.75], -0.24 [-0.27, -0.22]
+    172.217.10.0                  19,783 rows       630 flagged (  3.18%,   4.5% of flagged)  vs rest 4.28 [3.96, 4.63], +2.44 [+2.20, +2.70]  CLEARLY DIFFERS
+    72.21.91.0                     7,771 rows       533 flagged (  6.86%,   3.8% of flagged)  vs rest 9.22 [8.48, 10.02], +6.11 [+5.57, +6.70]  CLEARLY DIFFERS
+  by destination network: 102 with >= 1,000 rows; clearly differ: 7 more, 0 less
+    192.168.10.0               1,040,626 rows     8,332 flagged (  0.80%,  59.1% of flagged)  vs rest 1.10 [1.06, 1.13], +0.07 [+0.05, +0.10]
+    172.217.10.0                  27,388 rows       438 flagged (  1.60%,   3.1% of flagged)  vs rest 2.11 [1.92, 2.32], +0.84 [+0.70, +1.00]
+    72.21.91.0                    11,979 rows       433 flagged (  3.61%,   3.1% of flagged)  vs rest 4.81 [4.38, 5.28], +2.86 [+2.54, +3.21]  CLEARLY DIFFERS
+
+zero_dur_rate: 2,867 of 2,830,743 rows (0.10%); MI 0.0004 bits, U(flag|label) 0.037, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           2,273,097     1,777   0.08%      62.0%   80.3%                                                     0.40 [0.37, 0.43], -0.12 [-0.13, -0.11]
+  DoS Hulk                           231,073       949   0.41%      33.1%    8.2%       5.25 [4.86, 5.68], +0.33 [+0.31, +0.36]       5.57 [5.15, 6.02], +0.34 [+0.31, +0.36]
+  PortScan                           158,930       126   0.08%       4.4%    5.6%       1.01 [0.85, 1.21], +0.00 [-0.01, +0.02]       0.77 [0.65, 0.92], -0.02 [-0.04, -0.01]
+  DDoS                               128,027         2   0.00%       0.1%    4.5%       0.02 [0.00, 0.08], -0.08 [-0.08, -0.07]       0.01 [0.00, 0.06], -0.10 [-0.11, -0.10]
+  DoS GoldenEye                       10,293         0   0.00%       0.0%    0.4%       0.00 [0.00, 0.99], -0.08 [-0.08, -0.04]       0.00 [0.00, 0.76], -0.10 [-0.11, -0.06]
+  FTP-Patator                          7,938         3   0.04%       0.1%    0.3%       0.48 [0.16, 1.50], -0.04 [-0.07, +0.03]       0.37 [0.12, 1.16], -0.06 [-0.09, +0.01]
+  SSH-Patator                          5,897         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.73], -0.08 [-0.08, -0.01]       0.00 [0.01, 1.34], -0.10 [-0.11, -0.04]
+  DoS slowloris                        5,796         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.76], -0.08 [-0.08, -0.01]       0.00 [0.01, 1.36], -0.10 [-0.11, -0.04]
+  DoS Slowhttptest                     5,499         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.86], -0.08 [-0.08, -0.01]       0.00 [0.01, 1.43], -0.10 [-0.11, -0.03]
+  Bot                                  1,966        10   0.51%       0.3%    0.1%      6.51 [3.50, 12.09], +0.43 [+0.20, +0.86]       5.04 [2.71, 9.36], +0.41 [+0.18, +0.83]
+  Web Attack – Brute Force             1,507         0   0.00%       0.0%    0.1%       0.00 [0.03, 6.78], -0.08 [-0.08, +0.18]       0.00 [0.02, 5.23], -0.10 [-0.11, +0.15]
+  Web Attack – XSS                       652         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration                            36         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack – Sql Injection              21         0   0.00%       0.0%    0.0%                                                                                            
+  Heartbleed                              11         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 38.0%, among unflagged 19.7%
+  starting in minutes :59-:01 of an hour: flagged 6.5%, all rows 5.8% (even spread 5.0%)
+  by source host: 43 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.0.1                   559,247 rows     1,087 flagged (  0.19%,  37.9% of flagged)  vs rest 2.48 [2.30, 2.67], +0.12 [+0.10, +0.13]
+    192.168.10.50                 82,107 rows       299 flagged (  0.36%,  10.4% of flagged)  vs rest 3.90 [3.46, 4.39], +0.27 [+0.23, +0.31]
+    192.168.10.8                 215,280 rows       234 flagged (  0.11%,   8.2% of flagged)  vs rest 1.08 [0.94, 1.23], +0.01 [-0.01, +0.02]
+  by destination host: 96 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.50                583,962 rows     1,177 flagged (  0.20%,  41.1% of flagged)  vs rest 2.68 [2.49, 2.89], +0.13 [+0.11, +0.14]
+    172.16.0.1                    48,298 rows       180 flagged (  0.37%,   6.3% of flagged)  vs rest 3.86 [3.32, 4.49], +0.28 [+0.23, +0.33]
+    192.168.10.5                  56,425 rows       161 flagged (  0.29%,   5.6% of flagged)  vs rest 2.93 [2.50, 3.43], +0.19 [+0.15, +0.24]
+  by source network: 47 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.0               1,907,925 rows     1,154 flagged (  0.06%,  40.3% of flagged)  vs rest 0.33 [0.30, 0.35], -0.13 [-0.13, -0.12]
+    172.16.0.0                   559,249 rows     1,087 flagged (  0.19%,  37.9% of flagged)  vs rest 2.48 [2.30, 2.67], +0.12 [+0.10, +0.13]
+    172.217.10.0                  19,783 rows        31 flagged (  0.16%,   1.1% of flagged)  vs rest 1.55 [1.09, 2.21], +0.06 [+0.01, +0.12]
+  by destination network: 107 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.0               2,016,157 rows     2,139 flagged (  0.11%,  74.6% of flagged)  vs rest 1.19 [1.09, 1.29], +0.02 [+0.01, +0.02]
+    172.16.0.0                    48,298 rows       180 flagged (  0.37%,   6.3% of flagged)  vs rest 3.86 [3.32, 4.49], +0.28 [+0.23, +0.33]
+    72.21.91.0                    11,995 rows        21 flagged (  0.18%,   0.7% of flagged)  vs rest 1.73 [1.13, 2.66], +0.07 [+0.01, +0.17]
+
+duplicate: 203 of 2,830,743 rows (0.01%); MI 0.0000 bits, U(flag|label) 0.019, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           2,273,097       202   0.01%      99.5%   80.3%                                                  49.56 [6.95, 353.52], +0.01 [+0.01, +0.01]
+  DoS Hulk                           231,073         1   0.00%       0.5%    8.2%       0.05 [0.01, 0.35], -0.01 [-0.01, -0.01]       0.06 [0.01, 0.40], -0.01 [-0.01, -0.01]
+  PortScan                           158,930         0   0.00%       0.0%    5.6%       0.00 [0.00, 0.57], -0.01 [-0.01, -0.01]       0.00 [0.00, 0.66], -0.01 [-0.01, -0.00]
+  DDoS                               128,027         0   0.00%       0.0%    4.5%       0.00 [0.00, 0.70], -0.01 [-0.01, -0.01]       0.00 [0.00, 0.83], -0.01 [-0.01, -0.00]
+  DoS GoldenEye                       10,293         0   0.00%       0.0%    0.4%       0.00 [0.03, 8.75], -0.01 [-0.01, +0.03]      0.00 [0.04, 10.80], -0.01 [-0.01, +0.03]
+  FTP-Patator                          7,938         0   0.00%       0.0%    0.3%      0.00 [0.04, 11.34], -0.01 [-0.01, +0.04]      0.00 [0.05, 14.01], -0.01 [-0.01, +0.04]
+  SSH-Patator                          5,897         0   0.00%       0.0%    0.2%      0.00 [0.06, 15.26], -0.01 [-0.01, +0.06]      0.00 [0.07, 18.88], -0.01 [-0.01, +0.06]
+  DoS slowloris                        5,796         0   0.00%       0.0%    0.2%      0.00 [0.06, 15.53], -0.01 [-0.01, +0.06]      0.00 [0.07, 19.21], -0.01 [-0.01, +0.06]
+  DoS Slowhttptest                     5,499         0   0.00%       0.0%    0.2%      0.00 [0.06, 16.37], -0.01 [-0.01, +0.06]      0.00 [0.08, 20.25], -0.01 [-0.01, +0.06]
+  Bot                                  1,966         0   0.00%       0.0%    0.1%      0.00 [0.18, 45.76], -0.01 [-0.01, +0.19]      0.00 [0.22, 56.67], -0.01 [-0.01, +0.19]
+  Web Attack – Brute Force             1,507         0   0.00%       0.0%    0.1%      0.00 [0.23, 59.68], -0.01 [-0.01, +0.25]      0.00 [0.29, 73.92], -0.01 [-0.01, +0.25]
+  Web Attack – XSS                       652         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration                            36         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack – Sql Injection              21         0   0.00%       0.0%    0.0%                                                                                            
+  Heartbleed                              11         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.5%, among unflagged 19.7%
+  starting in minutes :59-:01 of an hour: flagged 1.5%, all rows 5.8% (even spread 5.0%)
+  by source host: 43 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.8                 215,280 rows       137 flagged (  0.06%,  67.5% of flagged)  vs rest 25.22 [18.80, 33.83], +0.06 [+0.05, +0.07]
+    192.168.10.25                117,469 rows        18 flagged (  0.02%,   8.9% of flagged)  vs rest 2.25 [1.39, 3.65], +0.01 [+0.00, +0.02]
+    192.168.10.50                 82,107 rows         2 flagged (  0.00%,   1.0% of flagged)  vs rest 0.33 [0.08, 1.34], -0.00 [-0.01, +0.00]
+  by destination host: 96 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.14                 39,037 rows        67 flagged (  0.17%,  33.0% of flagged)  vs rest 35.23 [26.30, 47.20], +0.17 [+0.13, +0.21]
+    192.168.10.15                 40,057 rows        44 flagged (  0.11%,  21.7% of flagged)  vs rest 19.28 [13.81, 26.92], +0.10 [+0.08, +0.14]
+    192.168.10.50                583,962 rows        35 flagged (  0.01%,  17.2% of flagged)  vs rest 0.80 [0.56, 1.15], -0.00 [-0.00, +0.00]
+  by source network: 47 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.0               1,907,925 rows       157 flagged (  0.01%,  77.3% of flagged)  vs rest 1.65 [1.19, 2.29], +0.00 [+0.00, +0.01]
+    172.16.0.0                   559,249 rows         1 flagged (  0.00%,   0.5% of flagged)  vs rest 0.02 [0.00, 0.14], -0.01 [-0.01, -0.01]
+    172.217.10.0                  19,783 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.02, 5.60], -0.01 [-0.01, +0.01]
+  by destination network: 107 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.10.0               2,016,157 rows       203 flagged (  0.01%, 100.0% of flagged)  vs rest inf [10.25, 2638.08], +0.01 [+0.01, +0.01]
+    172.16.0.0                    48,298 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.01, 2.27], -0.01 [-0.01, +0.00]
+    172.217.10.0                  27,642 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.02, 4.00], -0.01 [-0.01, +0.01]
+
+proto0: 1,696 of 2,830,743 rows (0.06%); MI 0.0002 bits, U(flag|label) 0.024, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           2,273,097     1,690   0.07%      99.6%   80.3%                                                 69.10 [31.00, 154.03], +0.07 [+0.07, +0.08]
+  DoS Hulk                           231,073         0   0.00%       0.0%    8.2%       0.00 [0.00, 0.05], -0.07 [-0.08, -0.07]       0.00 [0.00, 0.05], -0.07 [-0.07, -0.06]
+  PortScan                           158,930         6   0.00%       0.4%    5.6%       0.05 [0.02, 0.11], -0.07 [-0.07, -0.06]       0.06 [0.03, 0.13], -0.06 [-0.06, -0.05]
+  DDoS                               128,027         0   0.00%       0.0%    4.5%       0.00 [0.00, 0.08], -0.07 [-0.08, -0.07]       0.00 [0.00, 0.10], -0.06 [-0.07, -0.06]
+  DoS GoldenEye                       10,293         0   0.00%       0.0%    0.4%       0.00 [0.00, 1.04], -0.07 [-0.08, -0.04]       0.00 [0.01, 1.29], -0.06 [-0.06, -0.02]
+  FTP-Patator                          7,938         0   0.00%       0.0%    0.3%       0.00 [0.01, 1.35], -0.07 [-0.08, -0.03]       0.00 [0.01, 1.68], -0.06 [-0.06, -0.01]
+  SSH-Patator                          5,897         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.82], -0.07 [-0.08, -0.01]       0.00 [0.01, 2.26], -0.06 [-0.06, +0.01]
+  DoS slowloris                        5,796         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.85], -0.07 [-0.08, -0.01]       0.00 [0.01, 2.30], -0.06 [-0.06, +0.01]
+  DoS Slowhttptest                     5,499         0   0.00%       0.0%    0.2%       0.00 [0.01, 1.95], -0.07 [-0.08, -0.00]       0.00 [0.01, 2.42], -0.06 [-0.06, +0.01]
+  Bot                                  1,966         0   0.00%       0.0%    0.1%       0.00 [0.02, 5.47], -0.07 [-0.08, +0.12]       0.00 [0.03, 6.78], -0.06 [-0.06, +0.14]
+  Web Attack – Brute Force             1,507         0   0.00%       0.0%    0.1%       0.00 [0.03, 7.13], -0.07 [-0.08, +0.18]       0.00 [0.03, 8.84], -0.06 [-0.06, +0.19]
+  Web Attack – XSS                       652         0   0.00%       0.0%    0.0%                                                                                            
+  Infiltration                            36         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack – Sql Injection              21         0   0.00%       0.0%    0.0%                                                                                            
+  Heartbleed                              11         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.4%, among unflagged 19.7%
+  starting in minutes :59-:01 of an hour: flagged 5.5%, all rows 5.8% (even spread 5.0%)
+  by source host: 43 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    8.6.0.1                        1,184 rows     1,184 flagged (100.00%,  69.8% of flagged)  vs rest 5526.48 [5061.06, 6017.86], +99.98 [+99.66, +99.98]  CLEARLY DIFFERS
+    192.168.10.50                 82,107 rows       156 flagged (  0.19%,   9.2% of flagged)  vs rest 3.39 [2.88, 4.00], +0.13 [+0.11, +0.17]
+    192.168.10.8                 215,280 rows        67 flagged (  0.03%,   4.0% of flagged)  vs rest 0.50 [0.39, 0.64], -0.03 [-0.04, -0.02]
+  by destination host: 96 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    8.0.6.4                        1,184 rows     1,184 flagged (100.00%,  69.8% of flagged)  vs rest 5526.48 [5061.06, 6017.86], +99.98 [+99.66, +99.98]  CLEARLY DIFFERS
+    192.168.10.3                 685,451 rows       281 flagged (  0.04%,  16.6% of flagged)  vs rest 0.62 [0.55, 0.71], -0.02 [-0.03, -0.02]
+    192.168.10.51                 25,610 rows        18 flagged (  0.07%,   1.1% of flagged)  vs rest 1.17 [0.74, 1.87], +0.01 [-0.02, +0.05]
+  by source network: 47 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    8.6.0.0                        1,184 rows     1,184 flagged (100.00%,  69.8% of flagged)  vs rest 5526.48 [5061.06, 6017.86], +99.98 [+99.66, +99.98]  CLEARLY DIFFERS
+    192.168.10.0               1,907,925 rows       402 flagged (  0.02%,  23.7% of flagged)  vs rest 0.15 [0.13, 0.17], -0.12 [-0.13, -0.11]
+    172.16.0.0                   559,249 rows        21 flagged (  0.00%,   1.2% of flagged)  vs rest 0.05 [0.03, 0.08], -0.07 [-0.07, -0.07]
+  by destination network: 107 with >= 1,000 rows; clearly differ: 2 more, 0 less
+    8.0.6.0                        1,184 rows     1,184 flagged (100.00%,  69.8% of flagged)  vs rest 5526.48 [5061.06, 6017.86], +99.98 [+99.66, +99.98]  CLEARLY DIFFERS
+    192.168.10.0               2,016,157 rows       373 flagged (  0.02%,  22.0% of flagged)  vs rest 0.11 [0.10, 0.13], -0.14 [-0.15, -0.14]
+    224.0.0.0                      1,141 rows        60 flagged (  5.26%,   3.5% of flagged)  vs rest 90.95 [70.76, 116.90], +5.20 [+4.05, +6.65]  CLEARLY DIFFERS
+
+oversized: 463,336 of 2,830,743 rows (16.37%); MI 0.1537 bits, U(flag|label) 0.239, U(label|flag) 0.139
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           2,273,097   219,153   9.64%      47.3%   80.3%                                                0.22 [0.22, 0.22], -34.15 [-34.28, -34.01]  CLEARLY DIFFERS
+  DoS Hulk                           231,073   154,852  67.01%      33.4%    8.2%  6.95 [6.92, 6.99], +57.37 [+57.18, +57.57]  CLEARLY DIFFERS  5.65 [5.62, 5.67], +55.15 [+54.95, +55.34]  CLEARLY DIFFERS
+  PortScan                           158,930        86   0.05%       0.0%    5.6%  0.01 [0.00, 0.01], -9.59 [-9.63, -9.55]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -17.28 [-17.33, -17.24]  CLEARLY DIFFERS
+  DDoS                               128,027    81,346  63.54%      17.6%    4.5%  6.59 [6.55, 6.63], +53.90 [+53.63, +54.16]  CLEARLY DIFFERS  4.50 [4.47, 4.52], +49.40 [+49.14, +49.67]  CLEARLY DIFFERS
+  DoS GoldenEye                       10,293     7,356  71.47%       1.6%    0.4%  7.41 [7.32, 7.51], +61.82 [+60.94, +62.69]  CLEARLY DIFFERS  4.42 [4.37, 4.48], +55.30 [+54.42, +56.16]  CLEARLY DIFFERS
+  FTP-Patator                          7,938         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.01], -9.64 [-9.68, -9.58]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -16.41 [-16.46, -16.35]  CLEARLY DIFFERS
+  SSH-Patator                          5,897         0   0.00%       0.0%    0.2%  0.00 [0.00, 0.01], -9.64 [-9.68, -9.57]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -16.40 [-16.45, -16.32]  CLEARLY DIFFERS
+  DoS slowloris                        5,796         4   0.07%       0.0%    0.2%  0.01 [0.00, 0.02], -9.57 [-9.63, -9.46]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -16.33 [-16.39, -16.22]  CLEARLY DIFFERS
+  DoS Slowhttptest                     5,499       437   7.95%       0.1%    0.2%       0.82 [0.75, 0.90], -1.69 [-2.38, -0.95]  0.49 [0.44, 0.53], -8.44 [-9.12, -7.69]  CLEARLY DIFFERS
+  Bot                                  1,966        52   2.64%       0.0%    0.1%  0.27 [0.21, 0.36], -7.00 [-7.62, -6.19]  CLEARLY DIFFERS  0.16 [0.12, 0.21], -13.73 [-14.36, -12.92]  CLEARLY DIFFERS
+  Web Attack – Brute Force             1,507         6   0.40%       0.0%    0.1%  0.04 [0.02, 0.09], -9.24 [-9.46, -8.77]  CLEARLY DIFFERS  0.02 [0.01, 0.05], -15.98 [-16.20, -15.51]  CLEARLY DIFFERS
+  Web Attack – XSS                       652        23   3.53%       0.0%    0.0%                                                                                            
+  Infiltration                            36         0   0.00%       0.0%    0.0%                                                                                            
+  Web Attack – Sql Injection              21        10  47.62%       0.0%    0.0%                                                                                            
+  Heartbleed                              11        11 100.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 52.7%, among unflagged 13.2%
+  starting in minutes :59-:01 of an hour: flagged 6.0%, all rows 5.8% (even spread 5.0%)
+  by source host: 43 with >= 1,000 rows; clearly differ: 1 more, 31 less
+    172.16.0.1                   559,247 rows   244,137 flagged ( 43.65%,  52.7% of flagged)  vs rest 4.52 [4.50, 4.55], +34.00 [+33.87, +34.14]  CLEARLY DIFFERS
+    192.168.10.25                117,469 rows    24,199 flagged ( 20.60%,   5.2% of flagged)  vs rest 1.27 [1.26, 1.29], +4.42 [+4.18, +4.65]
+    192.168.10.5                 170,110 rows    22,545 flagged ( 13.25%,   4.9% of flagged)  vs rest 0.80 [0.79, 0.81], -3.31 [-3.48, -3.15]
+  by destination host: 96 with >= 1,000 rows; clearly differ: 18 more, 29 less
+    192.168.10.50                583,962 rows   247,112 flagged ( 42.32%,  53.3% of flagged)  vs rest 4.40 [4.38, 4.42], +32.69 [+32.56, +32.83]  CLEARLY DIFFERS
+    172.16.0.1                    48,298 rows    19,257 flagged ( 39.87%,   4.2% of flagged)  vs rest 2.50 [2.47, 2.53], +23.91 [+23.47, +24.35]  CLEARLY DIFFERS
+    192.168.10.3                 685,451 rows     4,888 flagged (  0.71%,   1.1% of flagged)  vs rest 0.03 [0.03, 0.03], -20.66 [-20.72, -20.60]  CLEARLY DIFFERS
+  by source network: 47 with >= 1,000 rows; clearly differ: 1 more, 46 less
+    172.16.0.0                   559,249 rows   244,137 flagged ( 43.65%,  52.7% of flagged)  vs rest 4.52 [4.50, 4.55], +34.00 [+33.87, +34.14]  CLEARLY DIFFERS
+    192.168.10.0               1,907,925 rows   217,513 flagged ( 11.40%,  46.9% of flagged)  vs rest 0.43 [0.43, 0.43], -15.24 [-15.34, -15.14]  CLEARLY DIFFERS
+    172.217.10.0                  19,783 rows        20 flagged (  0.10%,   0.0% of flagged)  vs rest 0.01 [0.00, 0.01], -16.38 [-16.44, -16.31]  CLEARLY DIFFERS
+  by destination network: 107 with >= 1,000 rows; clearly differ: 37 more, 19 less
+    192.168.10.0               2,016,157 rows   253,750 flagged ( 12.59%,  54.8% of flagged)  vs rest 0.49 [0.49, 0.49], -13.14 [-13.25, -13.04]  CLEARLY DIFFERS
+    172.16.0.0                    48,298 rows    19,257 flagged ( 39.87%,   4.2% of flagged)  vs rest 2.50 [2.47, 2.53], +23.91 [+23.47, +24.35]  CLEARLY DIFFERS
+    52.84.145.0                    8,022 rows     5,335 flagged ( 66.50%,   1.2% of flagged)  vs rest 4.10 [4.03, 4.16], +50.28 [+49.24, +51.30]  CLEARLY DIFFERS
+
+v6_zero_flags (over TCP rows): 0 of 1,829,554 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  BENIGN                           1,271,915         0   0.00%          -   69.5%                                                    1.00 [0.01, 22.10], +0.00 [-0.00, +0.00]
+  DoS Hulk                           231,073         0   0.00%          -   12.6%     1.00 [0.11, 277.42], +0.00 [-0.00, +0.00]     1.00 [0.14, 348.65], +0.00 [-0.00, +0.00]
+  PortScan                           158,923         0   0.00%          -    8.7%     1.00 [0.16, 403.37], +0.00 [-0.00, +0.00]     1.00 [0.21, 529.81], +0.00 [-0.00, +0.00]
+  DDoS                               128,027         0   0.00%          -    7.0%     1.00 [0.20, 500.71], +0.00 [-0.00, +0.00]     1.00 [0.26, 669.83], +0.00 [-0.00, +0.00]
+  DoS GoldenEye                       10,293         0   0.00%          -    0.6%    1.00 [2.45, 6227.13], +0.00 [-0.00, +0.04]    1.00 [3.51, 8906.86], +0.00 [-0.00, +0.04]
+  FTP-Patator                          7,938         0   0.00%          -    0.4%    1.00 [3.18, 8074.21], +0.00 [-0.00, +0.05]   1.00 [4.55, 11563.75], +0.00 [-0.00, +0.05]
+  SSH-Patator                          5,897         0   0.00%          -    0.3%   1.00 [4.28, 10868.05], +0.00 [-0.00, +0.07]   1.00 [6.14, 15582.49], +0.00 [-0.00, +0.07]
+  DoS slowloris                        5,796         0   0.00%          -    0.3%   1.00 [4.35, 11057.39], +0.00 [-0.00, +0.07]   1.00 [6.24, 15854.83], +0.00 [-0.00, +0.07]
+  DoS Slowhttptest                     5,499         0   0.00%          -    0.3%   1.00 [4.59, 11654.44], +0.00 [-0.00, +0.07]   1.00 [6.58, 16713.64], +0.00 [-0.00, +0.07]
+  Bot                                  1,966         0   0.00%          -    0.1%  1.00 [12.83, 32582.18], +0.00 [-0.00, +0.20]  1.00 [18.44, 46816.64], +0.00 [-0.00, +0.20]
+  Web Attack – Brute Force             1,507         0   0.00%          -    0.1%  1.00 [16.74, 42496.21], +0.00 [-0.00, +0.25]  1.00 [24.06, 61077.24], +0.00 [-0.00, +0.25]
+  Web Attack – XSS                       652         0   0.00%          -    0.0%                                                                                            
+  Infiltration                            36         0   0.00%          -    0.0%                                                                                            
+  Web Attack – Sql Injection              21         0   0.00%          -    0.0%                                                                                            
+  Heartbleed                              11         0   0.00%          -    0.0%                                                                                            

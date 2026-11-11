@@ -1,0 +1,24 @@
+dataset: lspr24
+lineage: LSPR fork (Dijk et al.)
+mapped:  24/25 columns
+  clean  ipv6_present             7726886/20227356     
+  fire   ipv6_zero_flags          2411494/2411494      TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 100.0%, IPv4 TCP 0.0%
+  fire   ipv6_protocol_0          23458/7726886        IPv6 rows with protocol 0: the extractor did not identify the protocol (see unsupported_traffic for what they are)
+  fire   infinite_rates           2609943/20227356     rates over a zero duration: NaN 18950, infinite 645157; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 1945836; duration 0 in 645157 rows
+  clean  offload_frames           0/20227356           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 1442 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          sub-second
+  info   file_boundaries          2/24623              2 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): 2024-03-07 15:13:12Z, 2024-03-07 13:14:01Z
+  fire   timeout_splits           408024/7940001       long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  info   flow_id_order            0/20227356           Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  fire   disordered_input         1945836/20227356     1945836 flows with negative duration (1197111 of 1 ms or more), most negative -39.711 ms
+  clean  ipv4_frames_as_ipv6      0/7726886            
+  fire   unsupported_traffic      40103/20227356       tunnel 9365 rows/86691936 pkts (4.25% of packets), mld 23027 rows/448489 pkts (0.02% of packets), routing 7280 rows/114900 pkts (0.01% of packets), other 431 rows/431 pkts (0.0% of packets)
+  clean  split_after_first_fin    188477/7940001       2.4% of TCP rows look like the closing packets of a connection cut at the first FIN
+  fire   split_syn_retries        867278/7940001       10.9% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          697714/5528507       SYN Flag Count 0 on 12.6% of IPv4 TCP rows
+  clean  single_packet_flows_missing 513843/20227356      513843 one-packet flows (2.540%)
+  clean  first_packet_twice       6387/5184756         6387 of 5184756 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 30% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/20227356           0 exact duplicate rows; 0 empty rows; 53.8% of rows reuse a 5-tuple; no source-file column
+  info   timestamp_format                              epoch numbers (patched build, LSPR fork, or post-processing)

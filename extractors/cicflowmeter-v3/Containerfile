@@ -1,0 +1,18 @@
+# CICFlowMeter V3.0 (ahlashkari/CICFlowMeter 50d668d, 2018-03-07, build.gradle version 3.0), unmodified.
+# Batch driver cic.cs.unb.ca.ifm.CICFlowMeter <pcap dir> <out dir>: every *.pcap in the dir,
+# 120 s / 5 s timeouts, IPv6 off, output <file>_ISCX.csv (the naming of the CIC-IDS2017 CSVs).
+# jnetpcap jar and natives 1.4.r1425 as the README instructs (mvn install-file as 1.4.1).
+#   podman build -t cic-v3:50d668d -f Containerfile.v3 .     (from ~/work, cic-v3 = worktree at 50d668d)
+FROM docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:20ec65d19fe3c6ead71140433f1c39b69e9f2d73df992e76f9e812aefa9fa1c4
+RUN apt-get update && apt-get install -y --no-install-recommends libpcap0.8 time maven
+COPY cic-v3 /src
+COPY CICFlowMeter/jnetpcap/linux/jnetpcap-1.4.r1425/ /jnp/
+WORKDIR /src
+RUN mvn -q install:install-file -Dfile=/jnp/jnetpcap.jar -DgroupId=org.jnetpcap -DartifactId=jnetpcap -Dversion=1.4.1 -Dpackaging=jar \
+ && sh ./gradlew --no-daemon -q installDist && mkdir -p /opt/cic && cp -r build/install/*/lib /opt/cic/lib && cp /jnp/*.so /opt/cic/
+# The V3 build.gradle excludes the batch driver (exclude '**/CICFlowMeter.java'), so the published
+# build is GUI-only; compile the unmodified driver separately against the built jar.
+RUN mkdir -p /opt/cic/drv && javac -nowarn -cp '/opt/cic/lib/*' -d /opt/cic/drv src/main/java/cic/cs/unb/ca/ifm/CICFlowMeter.java
+RUN ln -s libpcap.so.0.8 /usr/lib/x86_64-linux-gnu/libpcap.so
+ENV LD_LIBRARY_PATH=/opt/cic
+WORKDIR /

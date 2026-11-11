@@ -1,0 +1,82 @@
+rows 2,453,169; labels 2: DDos Attack 2,451,128, Normal 2,041
+reference label for risk ratio and difference: Normal
+TCP rows with all flags and windows zero: 0, of them IPv6 0
+
+appendix (over TCP rows): 34,271 of 2,321,949 rows (1.48%); MI 0.0000 bits, U(flag|label) 0.000, U(label|flag) 0.003
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,321,663    34,257   1.48%     100.0%  100.0%  0.30 [0.18, 0.50], -3.42 [-6.57, -1.46]  CLEARLY DIFFERS  0.30 [0.18, 0.50], -3.42 [-6.57, -1.46]  CLEARLY DIFFERS
+  Normal                                 286        14   4.90%       0.0%    0.0%                                                                                            
+  not-Normal among flagged 100.0%, among unflagged 100.0%
+  starting in minutes :59-:01 of an hour: flagged 6.6%, all rows 1.2% (even spread 5.0%)
+  by source host: 4 with >= 1,000 rows; clearly differ: 2 more, 0 less
+    172.16.221.133                31,347 rows    18,767 flagged ( 59.87%,  54.8% of flagged)  vs rest 88.45 [86.86, 90.07], +59.19 [+58.65, +59.73]  CLEARLY DIFFERS
+    172.16.221.169               157,912 rows     6,705 flagged (  4.25%,  19.6% of flagged)  vs rest 3.33 [3.25, 3.42], +2.97 [+2.87, +3.07]  CLEARLY DIFFERS
+    172.16.221.149               359,890 rows     6,541 flagged (  1.82%,  19.1% of flagged)  vs rest 1.29 [1.25, 1.32], +0.40 [+0.36, +0.45]
+  by destination host: 4 with >= 1,000 rows; clearly differ: 3 more, 1 less
+    172.16.221.133             2,290,302 rows    15,488 flagged (  0.68%,  45.2% of flagged)  vs rest 0.01 [0.01, 0.01], -58.68 [-59.22, -58.13]  CLEARLY DIFFERS
+    172.16.221.170                 8,732 rows     7,711 flagged ( 88.31%,  22.5% of flagged)  vs rest 76.91 [75.83, 78.01], +87.16 [+86.47, +87.82]  CLEARLY DIFFERS
+    172.16.221.149                14,015 rows     7,636 flagged ( 54.48%,  22.3% of flagged)  vs rest 47.21 [46.31, 48.13], +53.33 [+52.50, +54.15]  CLEARLY DIFFERS
+  by source network: 1 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    172.16.221.0                 884,180 rows    34,242 flagged (  3.87%,  99.9% of flagged)  vs rest 1920.04 [1334.07, 2763.37], +3.87 [+3.83, +3.91]  CLEARLY DIFFERS
+  by destination network: 1 with >= 1,000 rows; clearly differ: 0 more, 1 less
+    172.16.221.0               2,321,038 rows    34,237 flagged (  1.48%,  99.9% of flagged)  vs rest 0.40 [0.28, 0.55], -2.26 [-3.70, -1.21]  CLEARLY DIFFERS
+
+continuation (over TCP rows): 0 of 2,321,949 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,321,663         0   0.00%          -  100.0%       1.00 [0.00, 0.01], +0.00 [-1.33, +0.00]       1.00 [0.00, 0.01], +0.00 [-1.33, +0.00]
+  Normal                                 286         0   0.00%          -    0.0%                                                                                            
+
+zero_dur_rate: 0 of 2,453,169 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,451,128         0   0.00%          -   99.9%       1.00 [0.00, 0.04], +0.00 [-0.19, +0.00]       1.00 [0.00, 0.04], +0.00 [-0.19, +0.00]
+  Normal                               2,041         0   0.00%          -    0.1%                                                1.00 [23.82, 60484.00], +0.00 [-0.00, +0.19]
+
+duplicate: 57 of 2,453,169 rows (0.00%); MI 0.0002 bits, U(flag|label) 0.574, U(label|flag) 0.023
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,451,128         2   0.00%       3.5%   99.9%  0.00 [0.00, 0.00], -2.69 [-3.49, -2.08]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -2.69 [-3.49, -2.08]  CLEARLY DIFFERS
+  Normal                               2,041        55   2.69%      96.5%    0.1%                                                33025.98 [8061.17, 135304.76], +2.69 [+2.08, +3.49]  CLEARLY DIFFERS
+  not-Normal among flagged 3.5%, among unflagged 99.9%
+  starting in minutes :59-:01 of an hour: flagged 0.0%, all rows 1.2% (even spread 5.0%)
+  by source host: 5 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.149               385,372 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.76], -0.00 [-0.00, -0.00]
+    172.16.221.170               334,552 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.89], -0.00 [-0.00, -0.00]
+    172.16.221.169               208,956 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.01, 1.51], -0.00 [-0.00, -0.00]
+  by destination host: 5 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.133             2,417,836 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.16 [-0.21, -0.12]
+    172.16.221.149                14,015 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.09, 24.49], -0.00 [-0.00, +0.03]
+    172.16.221.170                 8,732 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.15, 39.38], -0.00 [-0.00, +0.04]
+  by source network: 1 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.0               1,015,319 rows        57 flagged (  0.01%, 100.0% of flagged)  vs rest inf [10.06, 2635.32], +0.01 [+0.00, +0.01]
+  by destination network: 2 with >= 1,000 rows; clearly differ: 0 more, 1 less
+    172.16.221.0               2,448,838 rows         2 flagged (  0.00%,   3.5% of flagged)  vs rest 0.00 [0.00, 0.00], -1.27 [-1.65, -0.98]  CLEARLY DIFFERS
+    239.255.255.0                  1,049 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [1.26, 328.39], -0.00 [-0.00, +0.36]
+
+proto0: 0 of 2,453,169 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,451,128         0   0.00%          -   99.9%       1.00 [0.00, 0.04], +0.00 [-0.19, +0.00]       1.00 [0.00, 0.04], +0.00 [-0.19, +0.00]
+  Normal                               2,041         0   0.00%          -    0.1%                                                1.00 [23.82, 60484.00], +0.00 [-0.00, +0.19]
+
+oversized: 11 of 2,453,169 rows (0.00%); MI 0.0000 bits, U(flag|label) 0.000, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,451,128        11   0.00%     100.0%   99.9%        inf [0.00, 0.33], +0.00 [-0.19, +0.00]        inf [0.00, 0.33], +0.00 [-0.19, +0.00]
+  Normal                               2,041         0   0.00%       0.0%    0.1%                                                   0.00 [3.08, 885.39], -0.00 [-0.00, +0.19]
+  not-Normal among flagged 100.0%, among unflagged 99.9%
+  starting in minutes :59-:01 of an hour: flagged 9.1%, all rows 1.2% (even spread 5.0%)
+  by source host: 5 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.133                31,486 rows        10 flagged (  0.03%,  90.9% of flagged)  vs rest 769.13 [98.46, 6008.29], +0.03 [+0.02, +0.06]
+    172.16.221.149               385,372 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.01, 3.96], -0.00 [-0.00, +0.00]
+    172.16.221.170               334,552 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.02, 4.67], -0.00 [-0.00, +0.00]
+  by destination host: 5 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.133             2,417,836 rows         1 flagged (  0.00%,   9.1% of flagged)  vs rest 0.00 [0.00, 0.01], -0.03 [-0.05, -0.02]
+    172.16.221.149                14,015 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.45, 128.40], -0.00 [-0.00, +0.03]
+    172.16.221.170                 8,732 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.72, 206.51], -0.00 [-0.00, +0.04]
+  by source network: 1 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.0               1,015,319 rows        10 flagged (  0.00%,  90.9% of flagged)  vs rest 14.16 [1.81, 110.63], +0.00 [+0.00, +0.00]
+  by destination network: 2 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    172.16.221.0               2,448,838 rows         1 flagged (  0.00%,   9.1% of flagged)  vs rest 0.00 [0.00, 0.00], -0.23 [-0.42, -0.13]
+    239.255.255.0                  1,049 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [5.99, 1722.02], -0.00 [-0.00, +0.36]
+
+v6_zero_flags (over TCP rows): 0 of 2,321,949 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs Normal: RR, RD (points)                      vs rest: RR, RD (points)
+  DDos Attack                      2,321,663         0   0.00%          -  100.0%       1.00 [0.00, 0.01], +0.00 [-1.33, +0.00]       1.00 [0.00, 0.01], +0.00 [-1.33, +0.00]
+  Normal                                 286         0   0.00%          -    0.0%                                                                                            

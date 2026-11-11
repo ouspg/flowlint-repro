@@ -1,0 +1,82 @@
+CSV TCP rows 1829554, Zeek TCP connections 1074714; flag appendix_5s, res 60 s, offset 10800 s, fold12 True
+offset sweep (assigned, ambiguous, unmatched):
+  -12 h (0, 0, 1829554)
+  -11 h (0, 0, 1829554)
+  -10 h (0, 0, 1829554)
+   -9 h (0, 0, 1829554)
+   -8 h (0, 0, 1829554)
+   -7 h (0, 0, 1829554)
+   -6 h (0, 0, 1829554)
+   -5 h (10, 0, 1829544)
+   -4 h (71, 0, 1829483)
+   -3 h (144, 0, 1829410)
+   -2 h (232, 0, 1829322)
+   -1 h (343, 0, 1829211)
+   +0 h (506, 0, 1829048)
+   +1 h (693, 0, 1828861)
+   +2 h (9671, 1, 1819882)
+   +3 h (1685910, 143444, 200)
+   +4 h (3104, 1440, 1825010)
+   +5 h (642, 0, 1828912)
+   +6 h (467, 0, 1829087)
+   +7 h (323, 1, 1829230)
+   +8 h (221, 29, 1829304)
+   +9 h (144, 1, 1829409)
+  +10 h (72, 0, 1829482)
+  +11 h (11, 0, 1829543)
+  +12 h (0, 0, 1829554)
+assigned 1685910 (92.15%), ambiguous 143444 (7.84%), unmatched 200 (0.01%)
+  by label (assigned / ambiguous / unmatched / rows):
+    BENIGN                           1239336     32379       200   1271915
+    DoS Hulk                          140487     90586         0    231073
+    PortScan                          158839        84         0    158923
+    DDoS                              111173     16854         0    128027
+    DoS GoldenEye                      10222        71         0     10293
+    FTP-Patator                         7938         0         0      7938
+    SSH-Patator                         5897         0         0      5897
+    DoS slowloris                       5795         1         0      5796
+    DoS Slowhttptest                    2518      2981         0      5499
+    Bot                                 1479       487         0      1966
+    Web Attack – Brute Force            1507         0         0      1507
+    Web Attack – XSS                     652         0         0       652
+    Infiltration                          35         1         0        36
+    Web Attack – Sql Injection            21         0         0        21
+    Heartbleed                            11         0         0        11
+  flagged rows: assigned 594748, ambiguous 33342, unmatched 0
+
+== connections shorter than 118 s (primary)
+    label                             conns    split   pieces  flagged       TP       FP       FN    prec  recall
+    BENIGN                           524594   439982   528750   480084   480084        0    48666   1.000   0.908
+    PortScan                         158779      190      190      127      127        0       63   1.000   0.668
+    DoS Hulk                          92486    43663    51097    37189    37180        9    13917   1.000   0.728
+    DDoS                              68921    62100    62210    11683    11683        0    50527   1.000   0.188
+    DoS GoldenEye                      7308     2691     2691     2152     2152        0      539   1.000   0.800
+    FTP-Patator                        3974     3974     5453     4863     4863        0      590   1.000   0.892
+    DoS slowloris                      3586      217      225      170      170        0       55   1.000   0.756
+    SSH-Patator                        2967     2965     2974     2373     2373        0      601   1.000   0.798
+    Web Attack – Brute Force           1364     1364     1364     1192     1192        0      172   1.000   0.874
+    DoS Slowhttptest                   1055      343      719      484      476        8      243   0.983   0.662
+    Bot                                 741      738      738      736      736        0        2   1.000   0.997
+    Web Attack – XSS                    631      631      631      575      575        0       56   1.000   0.911
+    Web Attack – Sql Injection           12       12       12       12       12        0        0   1.000   1.000
+    Infiltration                          4        1        1        1        1        0        0   1.000   1.000
+    (total)                          866422   558871   657055   541641   541624       17   115431   1.000   0.824
+
+== all connections
+    label                             conns    split   pieces  flagged       TP       FP       FN    prec  recall
+    BENIGN                           575619   489964   636076   532733   532733        0   103343   1.000   0.838
+    PortScan                         158779      190      190      127      127        0       63   1.000   0.668
+    DoS Hulk                          92486    43663    51097    37189    37180        9    13917   1.000   0.728
+    DDoS                              68921    62100    62210    11683    11683        0    50527   1.000   0.188
+    DoS GoldenEye                      7468     2842     2842     2218     2218        0      624   1.000   0.780
+    FTP-Patator                        3985     3985     5475     4874     4874        0      601   1.000   0.890
+    DoS slowloris                      3864      495     2269      272      272        0     1997   1.000   0.120
+    SSH-Patator                        2978     2974     2983     2373     2373        0      610   1.000   0.796
+    DoS Slowhttptest                   1611      875     1517      762      754        8      763   0.990   0.497
+    Web Attack – Brute Force           1364     1364     1364     1192     1192        0      172   1.000   0.874
+    Bot                                 741      738      738      736      736        0        2   1.000   0.997
+    Web Attack – XSS                    631      631      631      575      575        0       56   1.000   0.911
+    Web Attack – Sql Injection           12       12       12       12       12        0        0   1.000   1.000
+    Infiltration                          7        4       28        2        2        0       26   1.000   0.071
+    Heartbleed                            1        1       11        0        0        0       11       -   0.000
+    (total)                          918467   609838   767443   594748   594731       17   172712   1.000   0.775

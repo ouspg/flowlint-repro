@@ -1,0 +1,41 @@
+dataset: C-Wednesday-28-02-2018
+lineage: NTLFlowLyzer (Shafi et al., the CICFlowMeter authors' successor)
+mapped:  18/27 columns
+  F1   fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool)
+  F2   n/a    time_and_length_units                         time: too few flows with a gap; packet lengths: too few TCP rows
+  F3   info   inferred_flow_timeout                         max duration 45748.3 s; 99.99th pct 1845.8 s
+  F4   info   timestamp_resolution                          sub-second
+  F5   info   flow_id_order            5405238/5405238      Flow ID starts with the destination on 100.00% of rows (endpoint order fixed, not the flow direction)
+  C1   n/a    offload_frames           0/0                  
+  C2   fire   disordered_input         1/5405238            1 flows with negative duration (1 of 1 ms or more), most negative -7.936 ms
+  C3   clean  timestamps_out_of_range  0/5405233            0 flows start more than 400 days from the median (2018-02-28)
+  C4   clean  file_boundaries          0/37216              0 spike events (seconds >=20x median 17): at full/half hour: none; grid: none; others (traffic bursts?): none
+  D1   clean  timeout_splits           0/5405233            long connections cut at the 45748 s flow timeout and continued as a new flow without a SYN
+  D2   clean  split_syn_retries        168573/5405238       3.1% of TCP rows are a retried connection attempt split off as its own flow
+  V1   fire   ipv6_present             0/5405238            no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  V2   clean  icmp_missing             0/5405238            0 rows with protocol 1 (ICMP), 0 with protocol 0, 0 with protocol 58 (ICMPv6)
+  V3   fire   udp_present              0/5405238            no UDP rows among 5405238: the extractor may read TCP only (NTLFlowLyzer does), or UDP was filtered out
+  V4   clean  unsupported_traffic      0/5405238            
+  V5   clean  single_packet_flows_missing 1722980/5405238      1722980 one-packet flows (31.876%)
+  E1   n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  E2   clean  ipv6_protocol_0          0/0                  
+  E3   clean  ipv4_frames_as_ipv6      0/0                  
+  E4   n/a    ipv6_milliseconds        0/5405238            
+  E5   n/a    ipv6_udp_header_length   0/0                  
+  E6   clean  tcp_flag_counts          1314116/5405238      SYN Flag Count 0 on 24.3% of IPv4 TCP rows
+  E7   clean  split_after_first_fin    323117/5405238       6.0% of TCP rows look like the closing packets of a connection cut at the first FIN
+  E8   fire   split_after_fin_exchange 974137/5405238       18.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  E9   n/a    first_packet_twice       0/19354              0 of 19354 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  E10  n/a    infinite_rates           0/5405238            rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 1731743 rows
+  E11  fire   iat_timestamp            1722978/5405233      31.9% of rows give the capture time as their inter-arrival time (one-packet flows in NTLFlowLyzer)
+  E12  fire   time_in_features         63695/200000         18 columns hold the row's own capture time in up to 31.8% of sampled rows: packet_IAT_max, packet_IAT_min, packet_IAT_total, packets_IAT_mean, packets_IAT_median, packets_IAT_mode, fwd_packets_IAT_max, fwd_packets_IAT_mean, ...
+  H1   fire   post_processing          696/5405238          696 exact duplicate rows; 0 empty rows; 15.2% of rows reuse a 5-tuple; no source-file column
+  H2   clean  csv_format               0/1                  Line endings by file: CRLF 1
+  H3   clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  H4   clean  rows_dropped_by_reader   0/5405238            5405238 data lines in the files, 5405238 rows read (0 blank lines)
+  H5   info   post_processing_tools    1/4                  pandas/Python: doubles in Python's form (packets_IAT_mean)
+  H6   n/a    pandas_index                                  no saved index column
+  H7   info   number_rewritten         172/1722980          doubles >= 1e7: 0 Java (2.9999E7), 172 Python (29999000.0), 0 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 1722808 other decimals (can't say); rewritten by Python: packets_IAT_mean
+  G1   n/a    address_family                                n/a (one address family only, IPv6 share 0.00)
+  G2   fire   split_gap                                     fire (1282538/5405238 TCP rows start within 0.1 s of the previous row's end on their 5-tuple, 23.7%; duration unit 1/1 s) | columns: src_ip src_port -> dst_ip dst_port, protocol protocol, start epoch_us("timestamp")::double / 1e6, duration duration | timeout cuts 152396 (previous row lasted ~171 s); within 10 ms 19.76% of TCP rows, 1068340/214198 against 10-100 ms | rows overlapping the previous row on their 5-tuple by up to 1 s: 0.0% of repeats (the same connection written twice?) | gap to previous row on the 5-tuple: <=10 ms 1068340, <=0.1 s 214198, <=1 s 155801, <=5 s 24342, <=2 min 2222, longer 36783, first row 3901273
+  G3   clean  ecn_order                                     cwr ['cwr_flag_counts'], ece ['ece_flag_counts'], syn ['syn_flag_counts'], pkts ['fwd_packets_count', 'bwd_packets_count'] | 5405238 TCP rows, 576533 handshake-only, 14682 of them with ECN flags, 0 with CWR > ECE | verdict: clean

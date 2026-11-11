@@ -1,0 +1,107 @@
+######## Monday-WorkingHours
+A4: Zeek 375401 connections, Flow::Meter run 375401; equal on uid and 13 fields: 375401
+H4a: icmp               152/152 equal
+H4a: tcp                139888/139888 equal
+H4a: udp                234915/235361 equal  (446 differ)
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/h4a.py", line 38, in <module>
+    bad = c.execute("""select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_skipped", "fm.resp_skipped",
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      "fm.orig_truncated", "fm.resp_truncated" from j where not (co = "fm.orig_pkts" - "fm.orig_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.orig_truncated", 0) else 0 end and cr = "fm.resp_pkts" - "fm.resp_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.resp_truncated", 0) else 0 end) limit 5""").fetchall()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced column "history" not found in FROM clause!
+Candidate bindings: "fm.start", "fm.orig_syn", "fm.iat_total", "fm.orig_bytes", "fm.orig_payload"
+
+LINE 1: select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_s...
+                      ^^^^^^^
+Monday-WorkingHours done
+######## Tuesday-WorkingHours
+A4: Zeek 323331 connections, Flow::Meter run 323331; equal on uid and 13 fields: 323331
+H4a: icmp               182/182 equal
+H4a: tcp                113718/113718 equal
+H4a: udp                208953/209431 equal  (478 differ)
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/h4a.py", line 38, in <module>
+    bad = c.execute("""select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_skipped", "fm.resp_skipped",
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      "fm.orig_truncated", "fm.resp_truncated" from j where not (co = "fm.orig_pkts" - "fm.orig_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.orig_truncated", 0) else 0 end and cr = "fm.resp_pkts" - "fm.resp_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.resp_truncated", 0) else 0 end) limit 5""").fetchall()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced column "history" not found in FROM clause!
+Candidate bindings: "fm.start", "fm.orig_syn", "fm.iat_total", "fm.orig_bytes", "fm.orig_payload"
+
+LINE 1: select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_s...
+                      ^^^^^^^
+Tuesday-WorkingHours done
+######## Wednesday-workingHours
+A4: Zeek 509378 connections, Flow::Meter run 509378; equal on uid and 13 fields: 509378
+H4a: icmp               50/50 equal
+H4a: tcp                297774/297774 equal
+H4a: udp                211056/211554 equal  (498 differ)
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/h4a.py", line 38, in <module>
+    bad = c.execute("""select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_skipped", "fm.resp_skipped",
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      "fm.orig_truncated", "fm.resp_truncated" from j where not (co = "fm.orig_pkts" - "fm.orig_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.orig_truncated", 0) else 0 end and cr = "fm.resp_pkts" - "fm.resp_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.resp_truncated", 0) else 0 end) limit 5""").fetchall()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced column "history" not found in FROM clause!
+Candidate bindings: "fm.start", "fm.orig_syn", "fm.iat_total", "fm.orig_bytes", "fm.orig_payload"
+
+LINE 1: select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_s...
+                      ^^^^^^^
+Wednesday-workingHours done
+######## Thursday-WorkingHours
+A4: Zeek 363758 connections, Flow::Meter run 363758; equal on uid and 13 fields: 363758
+H4a: icmp               197/197 equal
+H4a: tcp                172870/172870 equal
+H4a: udp                190232/190691 equal  (459 differ)
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/h4a.py", line 38, in <module>
+    bad = c.execute("""select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_skipped", "fm.resp_skipped",
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      "fm.orig_truncated", "fm.resp_truncated" from j where not (co = "fm.orig_pkts" - "fm.orig_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.orig_truncated", 0) else 0 end and cr = "fm.resp_pkts" - "fm.resp_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.resp_truncated", 0) else 0 end) limit 5""").fetchall()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced column "history" not found in FROM clause!
+Candidate bindings: "fm.start", "fm.orig_syn", "fm.iat_total", "fm.orig_bytes", "fm.orig_payload"
+
+LINE 1: select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_s...
+                      ^^^^^^^
+Thursday-WorkingHours done
+######## Friday-WorkingHours
+A4: Zeek 547341 connections, Flow::Meter run 547341; equal on uid and 13 fields: 547341
+H4a: icmp               178/178 equal
+H4a: tcp                350464/350464 equal
+H4a: udp                196222/196697 equal  (475 differ)
+H4a: unknown_transport  2/2 equal
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/h4a.py", line 38, in <module>
+    bad = c.execute("""select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_skipped", "fm.resp_skipped",
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      "fm.orig_truncated", "fm.resp_truncated" from j where not (co = "fm.orig_pkts" - "fm.orig_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.orig_truncated", 0) else 0 end and cr = "fm.resp_pkts" - "fm.resp_skipped"
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      - case when proto = 'icmp' then coalesce("fm.resp_truncated", 0) else 0 end) limit 5""").fetchall()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced column "history" not found in FROM clause!
+Candidate bindings: "fm.start", "fm.orig_syn", "fm.iat_total", "fm.orig_bytes", "fm.orig_payload"
+
+LINE 1: select proto, history, co, cr, "fm.orig_pkts", "fm.resp_pkts", "fm.orig_s...
+                      ^^^^^^^
+Friday-WorkingHours done
+DONE

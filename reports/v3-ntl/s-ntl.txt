@@ -1,0 +1,38 @@
+dataset: s-ntl
+lineage: NTLFlowLyzer (Shafi et al., the CICFlowMeter authors' successor)
+mapped:  18/27 columns
+  fire   ipv6_present             0/7500               no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  n/a    infinite_rates           0/7500               rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 2500 rows
+  n/a    offload_frames           0/0                  
+  info   inferred_flow_timeout                         max duration 301.0 s; 99.99th pct 301.0 s
+  info   timestamp_resolution                          sub-second
+  n/a    file_boundaries          0/0                  
+  fire   timeout_splits           500/7500             long connections cut at the 301 s flow timeout and continued as a new flow without a SYN
+  info   flow_id_order            7500/7500            Flow ID starts with the destination on 100.00% of rows (endpoint order fixed, not the flow direction)
+  fire   disordered_input         500/7500             500 flows with negative duration (500 of 1 ms or more), most negative -3.001 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  clean  unsupported_traffic      0/7500               
+  fire   split_after_fin_exchange 1500/7500            20.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  clean  split_after_first_fin    0/7500               0.0% of TCP rows look like the closing packets of a connection cut at the first FIN
+  fire   split_syn_retries        1000/7500            13.3% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          2000/7500            SYN Flag Count 0 on 26.7% of IPv4 TCP rows
+  n/a    first_packet_twice       0/0                  0 of 0 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  n/a    single_packet_flows_missing 2500/7500            2500 one-packet flows (33.333%)
+  n/a    time_and_length_units                         time: too few flows with a gap; packet lengths: too few TCP rows
+  clean  post_processing          0/7500               0 exact duplicate rows; 0 empty rows; 40.0% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool)
+  clean  csv_format               0/1                  Line endings by file: CRLF 1
+  clean  rows_dropped_by_reader   0/7500               7500 data lines in the files, 7500 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/7500               0 flows start more than 400 days from the median (2026-04-21)
+  clean  icmp_missing             0/7500               0 rows with protocol 1 (ICMP), 0 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/7500               
+  n/a    ipv6_udp_header_length   0/0                  
+  info   number_rewritten         2/2500               doubles >= 1e7: 0 Java (2.9999E7), 2 Python (29999000.0), 0 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 2498 other decimals (can't say); rewritten by Python: packets_IAT_mean
+  n/a    pandas_index                                  no saved index column
+  info   post_processing_tools    1/4                  pandas/Python: doubles in Python's form (packets_IAT_mean)
+  fire   udp_present              0/7500               no UDP rows among 7500: the extractor may read TCP only (NTLFlowLyzer does), or UDP was filtered out
+  fire   iat_timestamp            2500/7500            33.3% of rows give the capture time as their inter-arrival time (one-packet flows in NTLFlowLyzer)
+  fire   time_in_features         5000/7500            18 columns hold the row's own capture time in up to 66.7% of sampled rows: fwd_packets_IAT_max, fwd_packets_IAT_mean, fwd_packets_IAT_median, fwd_packets_IAT_min, fwd_packets_IAT_mode, fwd_packets_IAT_total, bwd_packets_IAT_max, bwd_packets_IAT_mean, ...

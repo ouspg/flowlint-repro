@@ -1,0 +1,124 @@
+diff --git a/build.gradle b/build.gradle
+index d766d1f..a853a96 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -17,7 +17,7 @@ repositories {
+ dependencies {
+     compile group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.11.0'
+     compile group: 'org.slf4j', name: 'slf4j-log4j12', version:'1.7.25'
+-    compile group: 'org.jnetpcap', name: 'jnetpcap', version:'1.4.1'
++    compile files('jnetpcap/linux/jnetpcap-1.4.r1425/jnetpcap.jar')
+     compile group: 'junit', name: 'junit', version:'4.12'
+     compile group: 'org.apache.commons', name: 'commons-lang3', version:'3.6'
+     compile group: 'org.apache.commons', name: 'commons-math3', version:'3.5'
+diff --git a/src/main/java/cic/cs/unb/ca/ifm/Cmd.java b/src/main/java/cic/cs/unb/ca/ifm/Cmd.java
+index 6d49334..894ba86 100644
+--- a/src/main/java/cic/cs/unb/ca/ifm/Cmd.java
++++ b/src/main/java/cic/cs/unb/ca/ifm/Cmd.java
+@@ -73,7 +73,7 @@ public class Cmd {
+             readPcapDir(in,outPath,flowTimeout,activityTimeout);
+         } else {
+ 
+-            if (!SwingUtils.isPcapFile(in)) {
++            if (false) {
+                 logger.info("Please select pcap file!");
+             } else {
+                 logger.info("CICFlowMeter received 1 pcap file");
+@@ -122,8 +122,9 @@ public class Cmd {
+         }
+ 
+         FlowGenerator flowGen = new FlowGenerator(true, flowTimeout, activityTimeout);
+-        flowGen.addFlowListener(new FlowListener(fileName,outPath));
+-        boolean readIP6 = false;
++        FlowListener listener = new FlowListener(fileName,outPath);
++        flowGen.addFlowListener(listener);
++        boolean readIP6 = true;
+         boolean readIP4 = true;
+         PacketReader packetReader = new PacketReader(inputFile, readIP4, readIP6);
+ 
+@@ -152,9 +153,10 @@ public class Cmd {
+             i++;
+         }
+ 
+-        flowGen.dumpLabeledCurrentFlow(saveFileFullPath.getPath(), FlowFeature.getHeader());
++        listener.close();
++        flowGen.dumpLabeledCurrentFlow(outPath+fileName+"_tail.csv", FlowFeature.getHeader());
+ 
+-        long lines = SwingUtils.countLines(saveFileFullPath.getPath());
++        long lines = listener.cnt;
+ 
+         System.out.println(String.format("%s is done. total %d flows ",fileName,lines));
+         System.out.println(String.format("Packet stats: Total=%d,Valid=%d,Discarded=%d",nTotal,nValid,nDiscarded));
+@@ -173,31 +175,40 @@ public class Cmd {
+     }
+ 
+     static class FlowListener implements FlowGenListener {
+-
+-        private String fileName;
+-
+-        private String outPath;
+-
+-        private long cnt;
++        private final java.io.Writer out;
++        long cnt;
+ 
+         public FlowListener(String fileName, String outPath) {
+-            this.fileName = fileName;
+-            this.outPath = outPath;
++            try {
++                out = new java.io.BufferedWriter(new java.io.OutputStreamWriter(
++                        new java.util.zip.GZIPOutputStream(new java.io.FileOutputStream(
++                                outPath + fileName + FlowMgr.FLOW_SUFFIX + ".gz"), 1 << 20)), 1 << 20);
++                out.write(FlowFeature.getHeader());
++                out.write("\n");
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
+         }
+ 
+         @Override
+         public void onFlowGenerated(BasicFlow flow) {
++            try {
++                out.write(flow.dumpFlowBasedFeaturesEx());
++                out.write("\n");
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
++            if (++cnt % 1000000 == 0) {
++                System.out.println(String.format("%d flows", cnt));
++            }
++        }
+ 
+-            String flowDump = flow.dumpFlowBasedFeaturesEx();
+-            List<String> flowStringList = new ArrayList<>();
+-            flowStringList.add(flowDump);
+-            InsertCsvRow.insert(FlowFeature.getHeader(),flowStringList,outPath,fileName+ FlowMgr.FLOW_SUFFIX);
+-
+-            cnt++;
+-
+-            String console = String.format("%s -> %d flows \r", fileName,cnt);
+-
+-            System.out.print(console);
++        void close() {
++            try {
++                out.close();
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
+         }
+     }
+ 
+diff --git a/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java b/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
+index d8f05de..45ab1e1 100644
+--- a/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
++++ b/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
+@@ -1098,8 +1098,7 @@ public class BasicFlow {
+     	dump.append(getDstPort()).append(separator);          						//5
+     	dump.append(getProtocol()).append(separator);         						//6 
+     	
+-    	String starttime = DateFormatter.convertMilliseconds2String(flowStartTime/1000L, "dd/MM/yyyy hh:mm:ss a");
+-    	dump.append(starttime).append(separator);									//7
++    	dump.append(flowStartTime).append(separator);									//7
+     	
+     	long flowDuration = flowLastSeen - flowStartTime;
+     	dump.append(flowDuration).append(separator);								//8

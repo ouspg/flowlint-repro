@@ -1,0 +1,53 @@
+~/datasets/flowlint/r5/E/v1-shipped/Friday-WorkingHours Friday: published 626666 rows (123 columns), ours 450802 rows (283 columns), 119 shared columns
+published by protocol: [('TCP', 450778), ('UDP', 175888)]
+ours by protocol:      [('TCP', 450802)]
+clock: ours + -7 h = published
+  TCP: 450778/450778 published rows matched (100.00%)
+  UDP: 0/175888 published rows matched (0.00%)
+  all: 450778/626666 published rows matched (71.93%)
+  our rows with no published row, by protocol and published hour: [('TCP', 10, 12), ('TCP', 11, 2), ('TCP', 12, 10)]
+  feature equality on 450778 matched rows: 80/119 columns equal on every row
+      1.0000  bwd_mean_header_bytes  e.g. (published, ours) [('21.33333333', '22.4000'), ('21.5', '22.6667'), ('22.0', '23.4286')]
+      1.0000  bwd_packets_IAT_mean  e.g. (published, ours) [('0.64255674', '0.5622'), ('0.75320527', '0.6695'), ('0.36734152', '0.2985')]
+      1.0000  bwd_packets_count  e.g. (published, ours) [('5', '6'), ('9', '10'), ('8', '9')]
+      1.0000  bwd_total_header_bytes  e.g. (published, ours) [('192', '224'), ('132', '164'), ('172', '204')]
+      1.0000  fwd_mean_header_bytes  e.g. (published, ours) [('23.0', '20.0000'), ('23.0', '20.0000'), ('24.0', '22.4000')]
+      1.0000  fwd_packets_IAT_mean  e.g. (published, ours) [('0.15430403', '0.2310'), ('0.00520833', '0.0011'), ('0.30101161', '0.3704')]
+      1.0000  fwd_packets_count  e.g. (published, ours) [('6', '5'), ('4', '3'), ('4', '3')]
+      1.0000  fwd_total_header_bytes  e.g. (published, ours) [('144', '112'), ('92', '60'), ('92', '60')]
+      1.0000  fwd_packets_IAT_total  e.g. (published, ours) [('0.015625', '0.002196073532104492'), ('0.4629120826721191', '0.4620821475982666'), ('2.356635093688965', '2.355881929397583')]
+      1.0000  bwd_init_win_bytes  e.g. (published, ours) [('8192', '29200'), ('8192', '29200'), ('14600', '8192')]
+      1.0000  bwd_packets_IAT_std  e.g. (published, ours) [('1.82062834', '1.7327'), ('0.45442556', '0.4291'), ('1.55477142', '1.4698')]
+      1.0000  bwd_packets_rate  e.g. (published, ours) [('1.7786081682405757', '2.0009341892706476'), ('1.493590738082082', '1.6595452645356468'), ('3.3221309965306287', '3.9865571958367543')]
+      1.0000  bwd_std_header_bytes  e.g. (published, ours) [('5.87877538', '6.0000'), ('4.47213595', '5.4210'), ('3.77123617', '4.8000')]
+      1.0000  bwd_syn_flag_counts  e.g. (published, ours) [('1', '2'), ('2', '3'), ('1', '2')]
+      1.0000  down_up_rate  e.g. (published, ours) [('2.25', '3.3333333333333335'), ('2.0', '3.0'), ('0.8333333333333334', '1.2')]
+      1.0000  fwd_init_win_bytes  e.g. (published, ours) [('29200', '229'), ('8192', '256'), ('29200', '229')]
+      1.0000  fwd_max_header_bytes  e.g. (published, ours) [('32', '20'), ('32', '20'), ('32', '20')]
+      1.0000  fwd_packets_IAT_std  e.g. (published, ours) [('0.21750909', '0.2309'), ('0.42374291', '0.4476'), ('0.0058129', '0.0000')]
+      1.0000  fwd_packets_rate  e.g. (published, ours) [('0.6638181058142587', '0.4978635793606941'), ('3.9865571958367534', '3.3221309965306287'), ('0.8893040841202878', '0.6669780630902158')]
+      1.0000  fwd_std_header_bytes  e.g. (published, ours) [('5.65685425', '4.8000'), ('5.19615242', '0.0000'), ('5.19615242', '0.0000')]
+      1.0000  fwd_syn_flag_counts  e.g. (published, ours) [('1', '0'), ('1', '0'), ('1', '0')]
+      1.0000  bwd_avg_segment_size  e.g. (published, ours) [('2.5', '2.2222222222222223'), ('2.2222222222222223', '2.0'), ('172.0', '143.33333333333334')]
+      1.0000  bwd_payload_bytes_variance  e.g. (published, ours) [('39.50617284', '36.0000'), ('43.75', '39.5062'), ('118336.0', '102722.2222')]
+      1.0000  fwd_avg_segment_size  e.g. (published, ours) [('2898.75', '3865.0'), ('2.2222222222222223', '2.5'), ('2.5', '2.857142857142857')]
+      1.0000  fwd_payload_bytes_variance  e.g. (published, ours) [('25208254.6875', '29876450.0000'), ('26402.22222222', '30415.3600'), ('12790954.6875', '13320050.0000')]
+      1.0000  subflow_bwd_packets  e.g. (published, ours) [('9.0', '10.0'), ('8.0', '9.0'), ('5.0', '6.0')]
+      1.0000  subflow_fwd_packets  e.g. (published, ours) [('4.0', '3.0'), ('4.0', '3.0'), ('6.0', '5.0')]
+      1.0000  bwd_packets_IAT_total  e.g. (published, ours) [('1.4693660736083984', '1.4926531314849854'), ('0.5146839618682861', '0.514793872833252'), ('0.0241830348968505', '0.04728412628173828')]
+      1.0000  bwd_packets_IAT_min  e.g. (published, ours) [('0.0', '1499432276.258135'), ('1499432276.258135', '0'), ('1.3714251518249512', '0.023277997970581055')]
+      1.0000  fwd_packets_IAT_max  e.g. (published, ours) [('0.0134289264678955', '0.0011310577392578125'), ('1499432276.258135', '0'), ('0.0', '1499432276.258135')]
+      1.0000  bwd_ack_flag_counts  e.g. (published, ours) [('7', '8'), ('8', '9')]
+      1.0000  bwd_max_header_bytes  e.g. (published, ours) [('0', '20'), ('20', '0')]
+      1.0000  bwd_min_header_bytes  e.g. (published, ours) [('0', '20'), ('20', '0')]
+      1.0000  bwd_packets_IAT_max  e.g. (published, ours) [('0.0', '1499432276.258135'), ('1499432276.258135', '0')]
+      1.0000  bwd_rst_flag_counts  e.g. (published, ours) [('0', '1'), ('1', '0')]
+      1.0000  fwd_ack_flag_counts  e.g. (published, ours) [('4', '3'), ('4', '3')]
+      1.0000  fwd_min_header_bytes  e.g. (published, ours) [('20', '0'), ('0', '20')]
+      1.0000  fwd_packets_IAT_min  e.g. (published, ours) [('1499432276.258135', '0'), ('0.0', '1499432276.258135')]
+      1.0000  fwd_rst_flag_counts  e.g. (published, ours) [('1', '0'), ('0', '1')]
+  matched rows differing in any shared column: 15 (0.003%); of them with a repeated key (same 5-tuple and start): 2
+  repeated keys in published: (140, 280)
+  e.g. [('172.16.0.1|40620|192.168.10.50|80|TCP', '2017-07-07 15:14:35.646595', 1, 'TCP'), ('192.168.10.16|49316|104.97.87.215|443|TCP', '2017-07-07 08:57:56.258135', 1, 'TCP'), ('192.168.10.16|49316|104.97.87.215|443|TCP', '2017-07-07 08:57:56.258135', 2, 'TCP')]
+  differing rows by protocol: [('TCP', 15)]
+  differing TCP rows still open within 120 s of our last packet: 0

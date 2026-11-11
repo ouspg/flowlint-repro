@@ -1,0 +1,129 @@
+== H4b all
+Flow::Meter 547341 rows, zeek-flowmeter 547341, matched 547357
+   99.3403%  duration ~ flow_duration  (99.3403% within 0.25 us/packet)
+   99.9971%  orig_pkts ~ fwd_pkts_tot   e.g. ('tcp', 0, 1, '^r')
+   99.9971%  resp_pkts ~ bwd_pkts_tot   e.g. ('tcp', 1, 0, '^r')
+  100.0000%  orig_data_pkts ~ fwd_data_pkts_tot
+  100.0000%  resp_data_pkts ~ bwd_data_pkts_tot
+   99.9958%  orig_header ~ fwd_header_size_tot   e.g. ('tcp', 0, 40, '^r')
+   99.9958%  resp_header ~ bwd_header_size_tot   e.g. ('tcp', 20, 0, '^r')
+   99.9958%  orig_min_seg ~ fwd_header_size_min   e.g. ('tcp', 0, 40, '^r')
+   99.9958%  resp_min_seg ~ bwd_header_size_min   e.g. ('tcp', 20, 0, '^r')
+   99.9987%  orig_payload ~ fwd_pkts_payload.tot   e.g. ('icmp', 128, 112.0, None)
+   99.9987%  resp_payload ~ bwd_pkts_payload.tot   e.g. ('icmp', 128, 112.0, None)
+   99.9987%  orig_pay_min ~ fwd_pkts_payload.min   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  orig_pay_max ~ fwd_pkts_payload.max   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  orig_pay_mean ~ fwd_pkts_payload.avg   e.g. ('icmp', 64.0, 56.0, None)
+  100.0000%  orig_pay_std ~ fwd_pkts_payload.std
+   99.9987%  resp_pay_min ~ bwd_pkts_payload.min   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  resp_pay_max ~ bwd_pkts_payload.max   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  resp_pay_mean ~ bwd_pkts_payload.avg   e.g. ('icmp', 64.0, 56.0, None)
+  100.0000%  resp_pay_std ~ bwd_pkts_payload.std
+   76.4214%  orig_iat_total ~ fwd_iat.tot  (99.9956% within 0.25 us/packet)   e.g. ('udp', 23.0, 22.88818359375, 'D')
+   44.6803%  orig_iat_min ~ fwd_iat.min  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 22978.0, 22978.06739807129, 'ShADadTTFf')
+   75.4964%  orig_iat_max ~ fwd_iat.max  (99.9945% within 0.25 us/packet)   e.g. ('udp', 6.0, 5.9604644775390625, 'D')
+   76.4216%  orig_iat_mean ~ fwd_iat.avg  (99.9984% within 0.25 us/packet)   e.g. ('udp', 1.9166666666666667, 1.9073486328125, 'D')
+   95.9423%  orig_iat_std ~ fwd_iat.std  (99.9987% within 0.25 us/packet)   e.g. ('udp', 1.378954368902449, 1.3714956820710247, 'D')
+   72.8380%  resp_iat_total ~ bwd_iat.tot  (99.9956% within 0.25 us/packet)   e.g. ('tcp', 75766.0, 75765.84815979004, 'ShADTadtTtFf')
+   44.5046%  resp_iat_min ~ bwd_iat.min  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 3.0, 2.86102294921875, 'ShADadTTFf')
+   71.7645%  resp_iat_max ~ bwd_iat.max  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 41645.0, 41645.050048828125, 'ShADTadtTtFf')
+   72.8386%  resp_iat_mean ~ bwd_iat.avg  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 2444.064516129032, 2444.059618057743, 'ShADTadtTtFf')
+   94.2007%  resp_iat_std ~ bwd_iat.std  (100.0000% within 0.25 us/packet)   e.g. ('udp', 63233.710882724576, 63233.8552379112, 'Dd')
+   43.3039%  iat_total ~ flow_iat.tot  (99.9072% within 0.25 us/packet)   e.g. ('udp', 23.0, 22.88818359375, 'D')
+    8.0262%  iat_min ~ flow_iat.min  (99.9099% within 0.25 us/packet)   e.g. ('tcp', 3.0, 2.86102294921875, 'ShADadTTFf')
+   41.9143%  iat_max ~ flow_iat.max  (99.9074% within 0.25 us/packet)   e.g. ('udp', 6.0, 5.9604644775390625, 'D')
+   43.3039%  iat_mean ~ flow_iat.avg  (99.9129% within 0.25 us/packet)   e.g. ('udp', 1.9166666666666667, 1.9073486328125, 'D')
+   77.6035%  iat_std ~ flow_iat.std  (99.9989% within 0.25 us/packet)   e.g. ('tcp', 4859.558047375252, 4859.549815948293, 'ShADTadtTtFf')
+   26.5222%  active_min ~ active.min  (89.4411% within 0.25 us/packet)   e.g. ('tcp', 22705.0, 22705.078125, 'ShADadTTFf')
+   40.4392%  active_max ~ active.max  (99.9083% within 0.25 us/packet)   e.g. ('tcp', 104128.0, 104128.12232971191, 'ShADacgTTFf')
+   31.6128%  active_mean ~ active.avg  (89.4414% within 0.25 us/packet)   e.g. ('tcp', 36306.38461538462, 36306.326205913836, 'ShADadTTFf')
+   87.3804%  active_std ~ active.std  (89.5313% within 0.25 us/packet)   e.g. ('tcp', 18658.68638366867, 18658.714441461703, 'ShADacgTTFf')
+   99.9989%  idle_min ~ idle.min  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   99.9989%  idle_max ~ idle.max  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   99.9989%  idle_mean ~ idle.avg  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   98.6230%  idle_std ~ idle.std  (100.0000% within 0.25 us/packet)   e.g. ('tcp', 15639.491379778634, 15639.464098603243, 'ShADadTTFf')
+  100.0000%  orig_fin + resp_fin ~ flow_FIN_flag_count
+   99.9971%  orig_syn + resp_syn ~ flow_SYN_flag_count   e.g. ('tcp', 0, 1, '^r')
+   99.9971%  orig_rst + resp_rst ~ flow_RST_flag_count   e.g. ('tcp', 1, 0, '^r')
+   99.9971%  orig_ack + resp_ack ~ flow_ACK_flag_count   e.g. ('tcp', 1, 0, '^r')
+  100.0000%  orig_cwr + resp_cwr ~ flow_CWR_flag_count
+  100.0000%  orig_ece + resp_ece ~ flow_ECE_flag_count
+  100.0000%  orig_psh ~ fwd_PSH_flag_count
+  100.0000%  resp_psh ~ bwd_PSH_flag_count
+  100.0000%  orig_urg ~ fwd_URG_flag_count
+  100.0000%  resp_urg ~ bwd_URG_flag_count
+   99.9971%  orig_init_win ~ fwd_init_window_size   e.g. ('tcp', 0, 29200, '^r')
+  100.0000%  resp_init_win ~ bwd_init_window_size
+   99.9931%  orig_bulk_pkts / greatest(orig_bulk_periods, 1) ~ fwd_bulk_packets   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7857%  resp_bulk_pkts / greatest(resp_bulk_periods, 1) ~ bwd_bulk_packets   e.g. ('tcp', 14.0, 16.666666666666668, 'ShADadgcgTTFf')
+   99.9932%  orig_bulk_bytes / greatest(orig_bulk_periods, 1) ~ fwd_bulk_bytes   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7788%  resp_bulk_bytes / greatest(resp_bulk_periods, 1) ~ bwd_bulk_bytes   e.g. ('tcp', 25024.0, 29761.333333333332, 'ShADadgcgTTFf')
+   99.9931%  coalesce(orig_bulk_pkts_avg, 0) ~ fwd_bulk_packets   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7857%  coalesce(resp_bulk_pkts_avg, 0) ~ bwd_bulk_packets   e.g. ('tcp', 14.0, 16.666666666666668, 'ShADadgcgTTFf')
+   99.9932%  coalesce(orig_bulk_bytes_avg, 0) ~ fwd_bulk_bytes   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7788%  coalesce(resp_bulk_bytes_avg, 0) ~ bwd_bulk_bytes   e.g. ('tcp', 25024.0, 29761.333333333332, 'ShADadgcgTTFf')
+== H4b nf
+Flow::Meter 547341 rows, zeek-flowmeter 547341, matched 547357
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '^%': 545712 rows
+   99.3526%  duration ~ flow_duration  (99.3526% within 0.25 us/packet)
+   99.9985%  orig_pkts ~ fwd_pkts_tot   e.g. ('tcp', 1, 0, 'S')
+   99.9985%  resp_pkts ~ bwd_pkts_tot   e.g. ('tcp', 0, 1, 'S')
+  100.0000%  orig_data_pkts ~ fwd_data_pkts_tot
+  100.0000%  resp_data_pkts ~ bwd_data_pkts_tot
+   99.9973%  orig_header ~ fwd_header_size_tot   e.g. ('tcp', 40, 0, 'S')
+   99.9973%  resp_header ~ bwd_header_size_tot   e.g. ('tcp', 0, 20, 'S')
+   99.9973%  orig_min_seg ~ fwd_header_size_min   e.g. ('tcp', 40, 0, 'S')
+   99.9973%  resp_min_seg ~ bwd_header_size_min   e.g. ('tcp', 0, 20, 'S')
+   99.9987%  orig_payload ~ fwd_pkts_payload.tot   e.g. ('icmp', 256, 224.0, None)
+   99.9987%  resp_payload ~ bwd_pkts_payload.tot   e.g. ('icmp', 256, 224.0, None)
+   99.9987%  orig_pay_min ~ fwd_pkts_payload.min   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  orig_pay_max ~ fwd_pkts_payload.max   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  orig_pay_mean ~ fwd_pkts_payload.avg   e.g. ('icmp', 64.0, 56.0, None)
+  100.0000%  orig_pay_std ~ fwd_pkts_payload.std
+   99.9987%  resp_pay_min ~ bwd_pkts_payload.min   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  resp_pay_max ~ bwd_pkts_payload.max   e.g. ('icmp', 64.0, 56.0, None)
+   99.9987%  resp_pay_mean ~ bwd_pkts_payload.avg   e.g. ('icmp', 64.0, 56.0, None)
+  100.0000%  resp_pay_std ~ bwd_pkts_payload.std
+   76.3780%  orig_iat_total ~ fwd_iat.tot  (99.9958% within 0.25 us/packet)   e.g. ('udp', 23.0, 22.88818359375, 'D')
+   44.7465%  orig_iat_min ~ fwd_iat.min  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 22978.0, 22978.06739807129, 'ShADadTTFf')
+   75.4504%  orig_iat_max ~ fwd_iat.max  (99.9945% within 0.25 us/packet)   e.g. ('udp', 6.0, 5.9604644775390625, 'D')
+   76.3782%  orig_iat_mean ~ fwd_iat.avg  (99.9984% within 0.25 us/packet)   e.g. ('udp', 1.9166666666666667, 1.9073486328125, 'D')
+   95.9325%  orig_iat_std ~ fwd_iat.std  (99.9987% within 0.25 us/packet)   e.g. ('udp', 1.378954368902449, 1.3714956820710247, 'D')
+   72.8529%  resp_iat_total ~ bwd_iat.tot  (99.9956% within 0.25 us/packet)   e.g. ('tcp', 75766.0, 75765.84815979004, 'ShADTadtTtFf')
+   44.6142%  resp_iat_min ~ bwd_iat.min  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 3.0, 2.86102294921875, 'ShADadTTFf')
+   71.7848%  resp_iat_max ~ bwd_iat.max  (99.9971% within 0.25 us/packet)   e.g. ('tcp', 41645.0, 41645.050048828125, 'ShADTadtTtFf')
+   72.8534%  resp_iat_mean ~ bwd_iat.avg  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 2444.064516129032, 2444.059618057743, 'ShADTadtTtFf')
+   94.2395%  resp_iat_std ~ bwd_iat.std  (100.0000% within 0.25 us/packet)   e.g. ('udp', 63233.710882724576, 63233.8552379112, 'Dd')
+   43.1999%  iat_total ~ flow_iat.tot  (99.9071% within 0.25 us/packet)   e.g. ('udp', 23.0, 22.88818359375, 'D')
+    8.0040%  iat_min ~ flow_iat.min  (99.9097% within 0.25 us/packet)   e.g. ('tcp', 3.0, 2.86102294921875, 'ShADadTTFf')
+   41.8059%  iat_max ~ flow_iat.max  (99.9071% within 0.25 us/packet)   e.g. ('udp', 6.0, 5.9604644775390625, 'D')
+   43.1999%  iat_mean ~ flow_iat.avg  (99.9126% within 0.25 us/packet)   e.g. ('udp', 1.9166666666666667, 1.9073486328125, 'D')
+   77.5640%  iat_std ~ flow_iat.std  (99.9989% within 0.25 us/packet)   e.g. ('tcp', 4859.558047375252, 4859.549815948293, 'ShADTadtTtFf')
+   26.4925%  active_min ~ active.min  (89.5344% within 0.25 us/packet)   e.g. ('tcp', 22705.0, 22705.078125, 'ShADadTTFf')
+   40.3482%  active_max ~ active.max  (99.9080% within 0.25 us/packet)   e.g. ('tcp', 104128.0, 104128.12232971191, 'ShADacgTTFf')
+   31.5984%  active_mean ~ active.avg  (89.5348% within 0.25 us/packet)   e.g. ('tcp', 36306.38461538462, 36306.326205913836, 'ShADadTTFf')
+   87.4683%  active_std ~ active.std  (89.6249% within 0.25 us/packet)   e.g. ('tcp', 18658.68638366867, 18658.714441461703, 'ShADacgTTFf')
+   99.9989%  idle_min ~ idle.min  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   99.9989%  idle_max ~ idle.max  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   99.9989%  idle_mean ~ idle.avg  (99.9974% within 0.25 us/packet)   e.g. ('tcp', 5480113.0, 5480123.996734619, 'ShADacdgR')
+   98.6189%  idle_std ~ idle.std  (100.0000% within 0.25 us/packet)   e.g. ('tcp', 15639.491379778634, 15639.464098603243, 'ShADadTTFf')
+  100.0000%  orig_fin + resp_fin ~ flow_FIN_flag_count
+   99.9985%  orig_syn + resp_syn ~ flow_SYN_flag_count   e.g. ('tcp', 1, 0, 'S')
+   99.9985%  orig_rst + resp_rst ~ flow_RST_flag_count   e.g. ('tcp', 0, 1, 'S')
+   99.9985%  orig_ack + resp_ack ~ flow_ACK_flag_count   e.g. ('tcp', 0, 1, 'S')
+  100.0000%  orig_cwr + resp_cwr ~ flow_CWR_flag_count
+  100.0000%  orig_ece + resp_ece ~ flow_ECE_flag_count
+  100.0000%  orig_psh ~ fwd_PSH_flag_count
+  100.0000%  resp_psh ~ bwd_PSH_flag_count
+  100.0000%  orig_urg ~ fwd_URG_flag_count
+  100.0000%  resp_urg ~ bwd_URG_flag_count
+   99.9985%  orig_init_win ~ fwd_init_window_size   e.g. ('tcp', 29200, 0, 'S')
+  100.0000%  resp_init_win ~ bwd_init_window_size
+   99.9930%  orig_bulk_pkts / greatest(orig_bulk_periods, 1) ~ fwd_bulk_packets   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7851%  resp_bulk_pkts / greatest(resp_bulk_periods, 1) ~ bwd_bulk_packets   e.g. ('tcp', 14.0, 16.666666666666668, 'ShADadgcgTTFf')
+   99.9932%  orig_bulk_bytes / greatest(orig_bulk_periods, 1) ~ fwd_bulk_bytes   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7781%  resp_bulk_bytes / greatest(resp_bulk_periods, 1) ~ bwd_bulk_bytes   e.g. ('tcp', 25024.0, 29761.333333333332, 'ShADadgcgTTFf')
+   99.9930%  coalesce(orig_bulk_pkts_avg, 0) ~ fwd_bulk_packets   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7851%  coalesce(resp_bulk_pkts_avg, 0) ~ bwd_bulk_packets   e.g. ('tcp', 14.0, 16.666666666666668, 'ShADadgcgTTFf')
+   99.9932%  coalesce(orig_bulk_bytes_avg, 0) ~ fwd_bulk_bytes   e.g. ('tcp', 0.0, 5.5, 'ShADdgcTaTFRf')
+   99.7781%  coalesce(resp_bulk_bytes_avg, 0) ~ bwd_bulk_bytes   e.g. ('tcp', 25024.0, 29761.333333333332, 'ShADadgcgTTFf')

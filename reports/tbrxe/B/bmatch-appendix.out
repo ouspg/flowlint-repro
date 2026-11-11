@@ -1,0 +1,56 @@
+CSV TCP rows 1829554, Zeek TCP connections 1074714; flag appendix, res 60 s, offset 10800 s, fold12 True
+assigned 1685910 (92.15%), ambiguous 143444 (7.84%), unmatched 200 (0.01%)
+  by label (assigned / ambiguous / unmatched / rows):
+    BENIGN                           1239336     32379       200   1271915
+    DoS Hulk                          140487     90586         0    231073
+    PortScan                          158839        84         0    158923
+    DDoS                              111173     16854         0    128027
+    DoS GoldenEye                      10222        71         0     10293
+    FTP-Patator                         7938         0         0      7938
+    SSH-Patator                         5897         0         0      5897
+    DoS slowloris                       5795         1         0      5796
+    DoS Slowhttptest                    2518      2981         0      5499
+    Bot                                 1479       487         0      1966
+    Web Attack – Brute Force            1507         0         0      1507
+    Web Attack – XSS                     652         0         0       652
+    Infiltration                          35         1         0        36
+    Web Attack – Sql Injection            21         0         0        21
+    Heartbleed                            11         0         0        11
+  flagged rows: assigned 653740, ambiguous 44803, unmatched 0
+
+== connections shorter than 118 s (primary)
+    label                             conns    split   pieces  flagged       TP       FP       FN    prec  recall
+    BENIGN                           524594   439982   528750   513568   510096     3472    18654   0.993   0.965
+    PortScan                         158779      190      190      550      133      417       57   0.242   0.700
+    DoS Hulk                          92486    43663    51097    42559    37180     5379    13917   0.874   0.728
+    DDoS                              68921    62100    62210    15401    11846     3555    50364   0.769   0.190
+    DoS GoldenEye                      7308     2691     2691     2766     2691       75        0   0.973   1.000
+    FTP-Patator                        3974     3974     5453     5453     5453        0        0   1.000   1.000
+    DoS slowloris                      3586      217      225      225      225        0        0   1.000   1.000
+    SSH-Patator                        2967     2965     2974     2974     2974        0        0   1.000   1.000
+    Web Attack – Brute Force           1364     1364     1364     2577     1364     1213        0   0.529   1.000
+    DoS Slowhttptest                   1055      343      719     1052      719      333        0   0.683   1.000
+    Bot                                 741      738      738      738      738        0        0   1.000   1.000
+    Web Attack – XSS                    631      631      631     1236      631      605        0   0.511   1.000
+    Web Attack – Sql Injection           12       12       12       12       12        0        0   1.000   1.000
+    Infiltration                          4        1        1        2        1        1        0   0.500   1.000
+    (total)                          866422   558871   657055   589113   574063    15050    82992   0.974   0.874
+
+== all connections
+    label                             conns    split   pieces  flagged       TP       FP       FN    prec  recall
+    BENIGN                           575619   489964   636076   575160   571670     3490    64406   0.994   0.899
+    PortScan                         158779      190      190      550      133      417       57   0.242   0.700
+    DoS Hulk                          92486    43663    51097    42559    37180     5379    13917   0.874   0.728
+    DDoS                              68921    62100    62210    15401    11846     3555    50364   0.769   0.190
+    DoS GoldenEye                      7468     2842     2842     2917     2842       75        0   0.974   1.000
+    FTP-Patator                        3985     3985     5475     5475     5475        0        0   1.000   1.000
+    DoS slowloris                      3864      495     2269     2269     2269        0        0   1.000   1.000
+    SSH-Patator                        2978     2974     2983     2982     2982        0        1   1.000   1.000
+    DoS Slowhttptest                   1611      875     1517     1860     1492      368       25   0.802   0.984
+    Web Attack – Brute Force           1364     1364     1364     2577     1364     1213        0   0.529   1.000
+    Bot                                 741      738      738      738      738        0        0   1.000   1.000
+    Web Attack – XSS                    631      631      631     1236      631      605        0   0.511   1.000
+    Web Attack – Sql Injection           12       12       12       12       12        0        0   1.000   1.000
+    Infiltration                          7        4       28        4        3        1       25   0.750   0.107
+    Heartbleed                            1        1       11        0        0        0       11       -   0.000
+    (total)                          918467   609838   767443   653740   638637    15103   128806   0.977   0.832

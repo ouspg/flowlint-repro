@@ -1,0 +1,31 @@
+dataset: 01-12__DrDoS_MSSQL
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/26 columns
+  fire   ipv6_present             0/4524498            no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  fire   infinite_rates           126466/4524498       rates over a zero duration: NaN 0, infinite 126466; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 126466 rows
+  fire   offload_frames           153/4524498          packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 3500 bytes
+  info   inferred_flow_timeout                         max duration 119.2 s; 99.99th pct 14.1 s
+  info   timestamp_resolution                          sub-second
+  info   file_boundaries          1/186                1 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): 2018-12-01 11:38:15Z
+  clean  timeout_splits           0/1581               long connections cut at the 119 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)
+  info   flow_id_order            1487/4524498         Flow ID starts with the destination on 0.03% of rows (follows the flow direction)
+  clean  disordered_input         0/4524498            0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      121/4524498          fragment 32 rows/399863 pkts (4.22% of packets), tunnel 1 rows/3050 pkts (0.03% of packets), routing 66 rows/640 pkts (0.01% of packets), garbage 22 rows/88 pkts (0.0% of packets)
+  fire   split_after_first_fin    826/1581             52.2% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)
+  n/a    split_syn_retries        34/1581              2.2% of TCP rows are a retried connection attempt split off as its own flow
+  fire   tcp_flag_counts          1546/1581            SYN Flag Count 0 on 97.8% of IPv4 TCP rows
+  clean  first_packet_twice       126465/4517871       126465 of 4517871 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/4524498            0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 99% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/4524498            0 exact duplicate rows; 0 empty rows; 12.2% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool)
+  clean  csv_format               0/1                  Line endings by file: LF 1
+  clean  rows_dropped_by_reader   0/4524498            4524498 data lines in the files, 4524498 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/4524498            0 flows start more than 400 days from the median (2018-12-01)
+  fire   icmp_missing             121/4524498          0 rows with protocol 1 (ICMP), 121 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/4524377            
+  n/a    ipv6_udp_header_length   0/0                  

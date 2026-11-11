@@ -1,0 +1,18 @@
+columns only in stock: [] only in fixed: []
+rows 547341, IPv6 544
+80 shared columns, 14 differ:
+  flow_CWR_flag_count                      IPv4 rows      120  IPv6 rows        0
+  flow_ECE_flag_count                      IPv4 rows      120  IPv6 rows        0
+  fwd_pkts_payload.min                     IPv4 rows        0  IPv6 rows       13
+  fwd_pkts_payload.max                     IPv4 rows        0  IPv6 rows       13
+  fwd_pkts_payload.tot                     IPv4 rows        0  IPv6 rows       13
+  fwd_pkts_payload.avg                     IPv4 rows        0  IPv6 rows       13
+  flow_pkts_payload.min                    IPv4 rows        0  IPv6 rows       13
+  flow_pkts_payload.max                    IPv4 rows        0  IPv6 rows       13
+  flow_pkts_payload.tot                    IPv4 rows        0  IPv6 rows       13
+  flow_pkts_payload.avg                    IPv4 rows        0  IPv6 rows       13
+  payload_bytes_per_second                 IPv4 rows        0  IPv6 rows       13
+  fwd_subflow_bytes                        IPv4 rows        0  IPv6 rows       13
+  fwd_bulk_bytes                           IPv4 rows        0  IPv6 rows       13
+  fwd_bulk_rate                            IPv4 rows        0  IPv6 rows       13
+rows where stock's CWR equals fixed's ECE and vice versa (and they differ): 120

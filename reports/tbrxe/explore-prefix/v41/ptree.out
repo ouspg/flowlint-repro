@@ -1,0 +1,224 @@
+== insdn: 343,889 IPv4 rows, 13,578 oversized (3.95%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     77.0%    10.4%  192.0.0.0/8
+     /12    77.0%    10.4%  192.160.0.0/12
+     /16    77.0%    10.4%  192.168.0.0/16
+     /18    77.0%    10.4%  192.168.0.0/18
+     /20    77.0%    16.6%  192.168.16.0/20
+     /22    77.0%    16.6%  192.168.20.0/22
+     /24    77.0%    16.6%  192.168.20.0/24
+     /26    77.0%    17.7%  192.168.20.128/26
+     /28    77.0%    17.7%  192.168.20.128/28
+     /30    77.0%    17.7%  192.168.20.132/30
+     /32    77.0%    19.4%  192.168.20.133/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.20.133/32: 77.0% of oversized rows not explained below it (77.0% in all); 19.4% of its 53,790 rows oversized [95% 19.1-19.8], 4.9x the dataset's share; labels [('Normal', 10449)]; largest packet: median 4,409 bytes, above a 9,000-byte MTU in 20%, whole full segments in 3%
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     27.4%    59.9%  185.0.0.0/8
+     /12    22.5%    72.4%  185.112.0.0/12
+     /16    22.5%    72.4%  185.127.0.0/16
+     /18    22.5%    72.4%  185.127.0.0/18
+     /20    22.5%    72.4%  185.127.16.0/20
+     /22    22.5%    72.4%  185.127.16.0/22
+     /24    22.5%    72.4%  185.127.17.0/24
+     /26    22.5%    72.4%  185.127.17.0/26
+     /28    22.5%    72.4%  185.127.17.48/28
+     /30    22.5%    72.4%  185.127.17.56/30
+     /32    22.5%    72.4%  185.127.17.56/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.20.133/32: 19.4% of oversized rows not explained below it (19.4% in all); 13.5% of its 19,575 rows oversized [95% 13.0-13.9], 3.4x the dataset's share; labels [('Normal', 2635)]; largest packet: median 3,900 bytes, above a 9,000-byte MTU in 7%, whole full segments in 1%
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+== cipmaids2023-1: 258,070 IPv4 rows, 1,853 oversized (0.72%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     79.7%     0.6%  192.0.0.0/8
+     /12    79.6%     0.6%  192.160.0.0/12
+     /16    79.6%     0.6%  192.168.0.0/16
+     /18    79.6%     0.6%  192.168.0.0/18
+     /20    56.8%     2.0%  192.168.0.0/20
+     /22    56.8%     2.0%  192.168.0.0/22
+     /24    56.8%     2.0%  192.168.1.0/24
+     /26    56.8%     2.0%  192.168.1.0/26
+     /28    56.8%     2.0%  192.168.1.0/28
+     /30    33.2%     2.5%  192.168.1.4/30
+     /32    29.6%     2.5%  192.168.1.4/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.1.4/32: 29.6% of oversized rows not explained below it (29.6% in all); 2.5% of its 22,060 rows oversized [95% 2.3-2.7], 3.5x the dataset's share; labels [('normal', 548)]; largest packet: median 2,920 bytes, above a 9,000-byte MTU in 2%, whole full segments in 89%
+     192.168.1.2/32: 17.5% of oversized rows not explained below it (17.5% in all); 2.3% of its 14,375 rows oversized [95% 2.0-2.5], 3.1x the dataset's share; labels [('normal', 295), ('DosLOIC', 16), ('DosHulk', 7)]; largest packet: median 2,920 bytes, above a 9,000-byte MTU in 20%, whole full segments in 65%
+     192.168.1.3/32: 6.0% of oversized rows not explained below it (6.0% in all); 0.9% of its 12,549 rows oversized [95% 0.7-1.1], 1.2x the dataset's share; labels [('normal', 111)]; largest packet: median 2,920 bytes, above a 9,000-byte MTU in 2%, whole full segments in 78%
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     45.7%     0.4%  192.0.0.0/8
+     /12    45.7%     0.4%  192.160.0.0/12
+     /16    45.7%     0.4%  192.168.0.0/16
+     /18    45.7%     0.4%  192.168.0.0/18
+     /20    43.7%     0.4%  192.168.0.0/20
+     /22    43.7%     0.4%  192.168.0.0/22
+     /24    43.7%     0.4%  192.168.1.0/24
+     /26    43.7%     0.4%  192.168.1.0/26
+     /28    43.7%     0.4%  192.168.1.0/28
+     /30    28.0%     0.7%  192.168.1.0/30
+     /32    25.1%     0.9%  192.168.1.2/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.1.2/32: 25.1% of oversized rows not explained below it (25.1% in all); 0.9% of its 53,898 rows oversized [95% 0.8-0.9], 1.2x the dataset's share; labels [('DosLOIC', 168), ('DosGoldenEye', 96), ('normal', 69)]; largest packet: median 2,896 bytes, above a 9,000-byte MTU in 4%, whole full segments in 73%
+     192.168.1.4/32: 13.0% of oversized rows not explained below it (13.0% in all); 1.6% of its 14,739 rows oversized [95% 1.4-1.8], 2.3x the dataset's share; labels [('normal', 240)]; largest packet: median 2,920 bytes, above a 9,000-byte MTU in 1%, whole full segments in 93%
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+== liu-cicids2017: 2,099,976 IPv4 rows, 461,387 oversized (21.97%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     56.8%    59.3%  172.0.0.0/8
+     /12    56.8%    59.3%  172.16.0.0/12
+     /16    56.8%    59.3%  172.16.0.0/16
+     /18    56.8%    59.3%  172.16.0.0/18
+     /20    56.8%    59.3%  172.16.0.0/20
+     /22    56.8%    59.3%  172.16.0.0/22
+     /24    56.8%    59.3%  172.16.0.0/24
+     /26    56.8%    59.3%  172.16.0.0/26
+     /28    56.8%    59.3%  172.16.0.0/28
+     /30    56.8%    59.3%  172.16.0.0/30
+     /32    56.8%    59.3%  172.16.0.1/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     172.16.0.1/32: 56.8% of oversized rows not explained below it (56.8% in all); 59.3% of its 441,961 rows oversized [95% 59.2-59.4], 2.7x the dataset's share; labels [('DoS Hulk', 158442), ('DDoS', 95123), ('DoS GoldenEye', 7558)]; largest packet: median 5,792 bytes, above a 9,000-byte MTU in 11%, whole full segments in 83%
+     192.168.10.25/32: 5.2% of oversized rows not explained below it (5.2% in all); 27.2% of its 89,201 rows oversized [95% 26.9-27.4], 1.2x the dataset's share; labels [('BENIGN', 24219), ('Infiltration', 2)]; largest packet: median 2,896 bytes, above a 9,000-byte MTU in 0%, whole full segments in 42%
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     59.5%    18.0%  192.0.0.0/8
+     /12    58.4%    17.8%  192.160.0.0/12
+     /16    58.4%    17.8%  192.168.0.0/16
+     /18    58.4%    17.8%  192.168.0.0/18
+     /20    58.4%    17.8%  192.168.0.0/20
+     /22    58.4%    17.8%  192.168.8.0/22
+     /24    58.4%    17.8%  192.168.10.0/24
+     /26    58.4%    17.9%  192.168.10.0/26
+     /28    57.3%    57.1%  192.168.10.48/28
+     /30    57.3%    57.1%  192.168.10.48/30
+     /32    57.3%    57.8%  192.168.10.50/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.10.50/32: 57.3% of oversized rows not explained below it (57.3% in all); 57.8% of its 457,081 rows oversized [95% 57.7-58.0], 2.6x the dataset's share; labels [('DoS Hulk', 158442), ('DDoS', 95123), ('DoS GoldenEye', 7558)]; largest packet: median 5,792 bytes, above a 9,000-byte MTU in 11%, whole full segments in 83%
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+== engelen-cicids2017: 2,100,814 IPv4 rows, 461,387 oversized (21.96%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     56.8%    59.3%  172.0.0.0/8
+     /12    56.8%    59.3%  172.16.0.0/12
+     /16    56.8%    59.3%  172.16.0.0/16
+     /18    56.8%    59.3%  172.16.0.0/18
+     /20    56.8%    59.3%  172.16.0.0/20
+     /22    56.8%    59.3%  172.16.0.0/22
+     /24    56.8%    59.3%  172.16.0.0/24
+     /26    56.8%    59.3%  172.16.0.0/26
+     /28    56.8%    59.3%  172.16.0.0/28
+     /30    56.8%    59.3%  172.16.0.0/30
+     /32    56.8%    59.3%  172.16.0.1/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     172.16.0.1/32: 56.8% of oversized rows not explained below it (56.8% in all); 59.3% of its 442,098 rows oversized [95% 59.1-59.4], 2.7x the dataset's share; labels [('DoS Hulk', 158442), ('DDoS', 95102), ('DoS GoldenEye', 7558)]; largest packet: median 5,792 bytes, above a 9,000-byte MTU in 11%, whole full segments in 83%
+     192.168.10.25/32: 5.2% of oversized rows not explained below it (5.2% in all); 27.1% of its 89,238 rows oversized [95% 26.9-27.4], 1.2x the dataset's share; labels [('BENIGN', 24221)]; largest packet: median 2,896 bytes, above a 9,000-byte MTU in 0%, whole full segments in 42%
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     59.5%    18.0%  192.0.0.0/8
+     /12    58.4%    17.8%  192.160.0.0/12
+     /16    58.4%    17.8%  192.168.0.0/16
+     /18    58.4%    17.8%  192.168.0.0/18
+     /20    58.4%    17.8%  192.168.0.0/20
+     /22    58.4%    17.8%  192.168.8.0/22
+     /24    58.4%    17.8%  192.168.10.0/24
+     /26    58.4%    17.9%  192.168.10.0/26
+     /28    57.3%    57.1%  192.168.10.48/28
+     /30    57.3%    57.1%  192.168.10.48/30
+     /32    57.3%    57.8%  192.168.10.50/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.10.50/32: 57.3% of oversized rows not explained below it (57.3% in all); 57.8% of its 457,083 rows oversized [95% 57.7-58.0], 2.6x the dataset's share; labels [('DoS Hulk', 158442), ('DDoS', 95102), ('DoS GoldenEye', 7558)]; largest packet: median 5,792 bytes, above a 9,000-byte MTU in 11%, whole full segments in 83%
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+== cicddos2019: 70,427,637 IPv4 rows, 10,082 oversized (0.01%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     98.8%     8.5%  192.0.0.0/8
+     /12    98.8%     8.5%  192.160.0.0/12
+     /16    98.8%     8.5%  192.168.0.0/16
+     /18    98.8%     8.5%  192.168.0.0/18
+     /20    98.8%     8.5%  192.168.48.0/20
+     /22    98.8%     8.5%  192.168.48.0/22
+     /24    98.8%     8.5%  192.168.50.0/24
+     /26    98.8%     8.7%  192.168.50.0/26
+     /28    98.8%     8.7%  192.168.50.0/28
+     /30    50.8%    12.6%  192.168.50.8/30
+     /32    31.4%     9.3%  192.168.50.6/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     192.168.50.6/32: 31.4% of oversized rows not explained below it (31.4% in all); 9.3% of its 33,940 rows oversized [95% 9.0-9.6], 651.4x the dataset's share; labels [('BENIGN', 3165)]; largest packet: median 2,860 bytes, above a 9,000-byte MTU in 0%, whole full segments in 22%
+     192.168.50.8/32: 27.9% of oversized rows not explained below it (27.9% in all); 9.7% of its 29,069 rows oversized [95% 9.3-10.0], 675.7x the dataset's share; labels [('BENIGN', 2812)]; largest packet: median 2,860 bytes, above a 9,000-byte MTU in 0%, whole full segments in 23%
+     192.168.50.9/32: 22.9% of oversized rows not explained below it (22.9% in all); 20.0% of its 11,536 rows oversized [95% 19.3-20.7], 1397.6x the dataset's share; labels [('BENIGN', 2308)]; largest packet: median 2,855 bytes, above a 9,000-byte MTU in 0%, whole full segments in 32%
+     192.168.50.7/32: 15.4% of oversized rows not explained below it (15.4% in all); 10.2% of its 15,114 rows oversized [95% 9.8-10.7], 715.9x the dataset's share; labels [('BENIGN', 1549)]; largest packet: median 2,920 bytes, above a 9,000-byte MTU in 2%, whole full segments in 31%
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     32.4%     7.1%  172.0.0.0/8
+     /12    32.2%    15.1%  172.208.0.0/12
+     /16    32.2%    15.1%  172.217.0.0/16
+     /18    32.0%    15.1%  172.217.0.0/18
+     /20    32.0%    15.1%  172.217.0.0/20
+     /22    16.2%    15.9%  172.217.8.0/22
+     /24     9.7%    16.5%  172.217.10.0/24
+     /26     9.0%    12.6%  74.208.236.128/26
+     /28     9.0%    12.6%  74.208.236.160/28
+     /30     9.0%    12.6%  74.208.236.168/30
+     /32     9.0%    12.6%  74.208.236.171/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+== liu-cseids2018: 63,195,145 IPv4 rows, 1,891,270 oversized (2.99%)
+  senders (source): busiest prefix by length; L, coverage, purity
+     /8     42.8%     1.9%  172.0.0.0/8
+     /12    42.8%     1.9%  172.16.0.0/12
+     /16    42.8%     1.9%  172.31.0.0/16
+     /18    42.8%     1.9%  172.31.64.0/18
+     /20    42.8%     1.9%  172.31.64.0/20
+     /22    38.7%     2.0%  172.31.64.0/22
+     /24    32.2%    38.0%  213.202.230.0/24
+     /26    25.8%    41.9%  213.202.230.192/26
+     /28    14.3%    42.7%  213.202.230.208/28
+     /30     8.7%    40.9%  213.202.230.220/30
+     /32     3.9%    46.7%  213.202.230.226/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+  receivers (destination): busiest prefix by length; L, coverage, purity
+     /8     57.9%     2.3%  172.0.0.0/8
+     /12    57.2%     2.3%  172.16.0.0/12
+     /16    57.2%     2.3%  172.31.0.0/16
+     /18    57.2%     5.0%  172.31.64.0/18
+     /20    57.2%     5.0%  172.31.64.0/20
+     /22    49.5%     5.6%  172.31.64.0/22
+     /24    17.4%     8.6%  172.31.66.0/24
+     /26     8.8%     9.4%  172.31.66.0/26
+     /28     5.9%    64.5%  23.218.62.16/28
+     /30     5.9%    64.5%  23.218.62.28/30
+     /32     5.9%    64.5%  23.218.62.30/32
+   prefixes holding the oversized rows (hierarchical heavy hitters, private space, phi 5%):
+     172.31.66.0/26: 8.8% of oversized rows not explained below it (8.8% in all); 9.4% of its 1,767,146 rows oversized [95% 9.4-9.5], 3.2x the dataset's share; labels [('BENIGN', 166729)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.64.0/23: 8.7% of oversized rows not explained below it (22.5% in all); 4.8% of its 8,859,467 rows oversized [95% 4.8-4.8], 1.6x the dataset's share; labels [('BENIGN', 425326)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.66.64/26: 8.6% of oversized rows not explained below it (8.6% in all); 7.9% of its 2,050,833 rows oversized [95% 7.9-8.0], 2.6x the dataset's share; labels [('BENIGN', 162470)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.64.64/26: 7.3% of oversized rows not explained below it (7.3% in all); 5.1% of its 2,700,524 rows oversized [95% 5.1-5.1], 1.7x the dataset's share; labels [('BENIGN', 138359)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.64.0/21: 6.6% of oversized rows not explained below it (57.2% in all); 5.0% of its 21,736,393 rows oversized [95% 5.0-5.0], 1.7x the dataset's share; labels [('BENIGN', 1081603), ('Infiltration - NMAP Portscan', 860), ('Web Attack - XSS', 113)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.65.64/26: 6.5% of oversized rows not explained below it (6.5% in all); 5.2% of its 2,366,155 rows oversized [95% 5.1-5.2], 1.7x the dataset's share; labels [('BENIGN', 122236)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.67.64/26: 5.5% of oversized rows not explained below it (5.5% in all); 5.1% of its 2,017,512 rows oversized [95% 5.1-5.2], 1.7x the dataset's share; labels [('BENIGN', 103542)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+     172.31.68.0/27: 5.3% of oversized rows not explained below it (5.3% in all); 13.9% of its 722,892 rows oversized [95% 13.8-14.0], 4.6x the dataset's share; labels [('BENIGN', 100533)]; largest packet: median 1,884 bytes, above a 9,000-byte MTU in 0%, whole full segments in 0%
+  Where to look: oversized frames are merged by segmentation offload on the sending host (TSO/GSO)
+  when the capture runs on it, or by receive offload (GRO/LRO) on the capturing interface. To capture
+  packets as sent on the wire, disable offload on those hosts and on the capture interface
+  (ethtool -K <if> tso off gso off gro off lro off), or capture from a mirror port or TAP.
+  A largest packet above 9,018 bytes, or a whole number of full segments, points to offload rather
+  than a jumbo MTU. Exploratory listing; it does not say which of these happened here.
+DONE

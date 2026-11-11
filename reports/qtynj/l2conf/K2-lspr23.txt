@@ -1,0 +1,146 @@
+rows 16,353,511; labels 2: 0 14,708,912, 1 1,644,599
+reference label for risk ratio and difference: 0
+TCP rows with all flags and windows zero: 1,959,768, of them IPv6 1,959,768 (100.0%)
+
+appendix (over TCP rows): 41,328 of 6,298,090 rows (0.66%); MI 0.0025 bits, U(flag|label) 0.045, U(label|flag) 0.003
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                                4,654,565    41,037   0.88%      99.3%   73.9%                                                  49.79 [44.37, 55.88], +0.86 [+0.86, +0.87]
+  1                                1,643,525       291   0.02%       0.7%   26.1%       0.02 [0.02, 0.02], -0.86 [-0.87, -0.86]       0.02 [0.02, 0.02], -0.86 [-0.87, -0.86]
+  not-0 among flagged 0.7%, among unflagged 26.3%
+  starting in minutes :59-:01 of an hour: flagged 5.0%, all rows 5.4% (even spread 5.0%)
+  by source host: 283 with >= 1,000 rows; clearly differ: 25 more, 0 less
+    2a07:1182:0005:0000:0000:0000:0000:0011      29,188 rows    10,426 flagged ( 35.72%,  25.2% of flagged)  vs rest 72.46 [71.10, 73.85], +35.23 [+34.68, +35.78]  CLEARLY DIFFERS
+    2a07:1182:0005:0000:0000:0000:0000:0042      62,856 rows     5,165 flagged (  8.22%,  12.5% of flagged)  vs rest 14.17 [13.78, 14.57], +7.64 [+7.42, +7.85]  CLEARLY DIFFERS
+    2a07:1182:0005:0000:0000:0000:0000:0043      62,257 rows     5,042 flagged (  8.10%,  12.2% of flagged)  vs rest 13.92 [13.53, 14.32], +7.52 [+7.30, +7.73]  CLEARLY DIFFERS
+  by destination host: 329 with >= 1,000 rows; clearly differ: 60 more, 0 less
+    2a07:1182:0005:0000:0000:0000:0000:0043      28,318 rows    10,468 flagged ( 36.97%,  25.3% of flagged)  vs rest 75.10 [73.70, 76.53], +36.47 [+35.91, +37.04]  CLEARLY DIFFERS
+    2a07:1182:0005:0000:0000:0000:0000:0042      28,227 rows    10,154 flagged ( 35.97%,  24.6% of flagged)  vs rest 72.35 [70.98, 73.75], +35.48 [+34.92, +36.04]  CLEARLY DIFFERS
+    10.5.11.10                     7,078 rows       974 flagged ( 13.76%,   2.4% of flagged)  vs rest 21.45 [20.22, 22.76], +13.12 [+12.34, +13.94]  CLEARLY DIFFERS
+  by source network: 58 with >= 1,000 rows; clearly differ: 6 more, 0 less
+    2a07:1182:5::                421,412 rows    20,699 flagged (  4.91%,  50.1% of flagged)  vs rest 13.99 [13.73, 14.26], +4.56 [+4.50, +4.63]  CLEARLY DIFFERS
+    10.85.6.0                      7,366 rows     4,936 flagged ( 67.01%,  11.9% of flagged)  vs rest 115.83 [113.65, 118.06], +66.43 [+65.35, +67.50]  CLEARLY DIFFERS
+    2a07:1182:5:1001::           628,911 rows     4,522 flagged (  0.72%,  10.9% of flagged)  vs rest 1.11 [1.07, 1.14], +0.07 [+0.05, +0.09]
+  by destination network: 104 with >= 1,000 rows; clearly differ: 7 more, 0 less
+    2a07:1182:5::                255,516 rows    20,960 flagged (  8.20%,  50.7% of flagged)  vs rest 24.34 [23.88, 24.80], +7.87 [+7.76, +7.97]  CLEARLY DIFFERS
+    2a07:1182:5:1001::           392,809 rows     4,203 flagged (  1.07%,  10.2% of flagged)  vs rest 1.70 [1.65, 1.76], +0.44 [+0.41, +0.47]
+    100.97.5.0                   323,147 rows     3,331 flagged (  1.03%,   8.1% of flagged)  vs rest 1.62 [1.56, 1.68], +0.39 [+0.36, +0.43]
+
+continuation (over TCP rows): 41,514 of 6,298,090 rows (0.66%); MI 0.0018 bits, U(flag|label) 0.031, U(label|flag) 0.002
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                                4,654,565    40,017   0.86%      96.4%   73.9%                                                     9.44 [8.96, 9.94], +0.77 [+0.76, +0.78]
+  1                                1,643,525     1,497   0.09%       3.6%   26.1%       0.11 [0.10, 0.11], -0.77 [-0.78, -0.76]       0.11 [0.10, 0.11], -0.77 [-0.78, -0.76]
+  not-0 among flagged 3.6%, among unflagged 26.2%
+  starting in minutes :59-:01 of an hour: flagged 5.3%, all rows 5.4% (even spread 5.0%)
+  by source host: 283 with >= 1,000 rows; clearly differ: 23 more, 0 less
+    100.96.5.11                   20,307 rows     6,355 flagged ( 31.29%,  15.3% of flagged)  vs rest 55.88 [54.61, 57.17], +30.73 [+30.10, +31.38]  CLEARLY DIFFERS
+    10.5.24.200                   37,069 rows     6,352 flagged ( 17.14%,  15.3% of flagged)  vs rest 30.51 [29.77, 31.27], +16.57 [+16.19, +16.96]  CLEARLY DIFFERS
+    100.96.5.42                  112,792 rows     3,710 flagged (  3.29%,   8.9% of flagged)  vs rest 5.38 [5.21, 5.56], +2.68 [+2.58, +2.78]  CLEARLY DIFFERS
+  by destination host: 329 with >= 1,000 rows; clearly differ: 32 more, 0 less
+    100.96.5.11                   69,725 rows     3,816 flagged (  5.47%,   9.2% of flagged)  vs rest 9.04 [8.75, 9.34], +4.87 [+4.70, +5.04]  CLEARLY DIFFERS
+    100.96.5.42                   74,173 rows     3,739 flagged (  5.04%,   9.0% of flagged)  vs rest 8.31 [8.04, 8.58], +4.43 [+4.28, +4.59]  CLEARLY DIFFERS
+    100.96.5.43                   74,778 rows     3,730 flagged (  4.99%,   9.0% of flagged)  vs rest 8.22 [7.95, 8.49], +4.38 [+4.23, +4.54]  CLEARLY DIFFERS
+  by source network: 58 with >= 1,000 rows; clearly differ: 5 more, 0 less
+    100.96.5.0                   484,642 rows    21,039 flagged (  4.34%,  50.7% of flagged)  vs rest 12.33 [12.09, 12.56], +3.99 [+3.93, +4.05]  CLEARLY DIFFERS
+    10.5.24.0                     71,478 rows    12,889 flagged ( 18.03%,  31.0% of flagged)  vs rest 39.22 [38.47, 39.99], +17.57 [+17.29, +17.86]  CLEARLY DIFFERS
+    2a07:1182:5:1001::           628,911 rows     2,360 flagged (  0.38%,   5.7% of flagged)  vs rest 0.54 [0.52, 0.57], -0.32 [-0.33, -0.30]
+  by destination network: 104 with >= 1,000 rows; clearly differ: 4 more, 0 less
+    100.96.5.0                   505,899 rows    20,931 flagged (  4.14%,  50.4% of flagged)  vs rest 11.64 [11.42, 11.87], +3.78 [+3.73, +3.84]  CLEARLY DIFFERS
+    10.5.24.0                     57,762 rows    12,890 flagged ( 22.32%,  31.0% of flagged)  vs rest 48.65 [47.73, 49.59], +21.86 [+21.52, +22.20]  CLEARLY DIFFERS
+    2a07:1182:5:1001::           392,809 rows     2,595 flagged (  0.66%,   6.3% of flagged)  vs rest 1.00 [0.96, 1.04], +0.00 [-0.02, +0.03]
+
+zero_dur_rate: 3,054,052 of 16,353,511 rows (18.68%); MI 0.0316 bits, U(flag|label) 0.046, U(label|flag) 0.067
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                               14,708,912 3,053,807  20.76%     100.0%   89.9%                                                1393.65 [1229.63, 1579.56], +20.75 [+20.73, +20.77]  CLEARLY DIFFERS
+  1                                1,644,599       245   0.01%       0.0%   10.1%  0.00 [0.00, 0.00], -20.75 [-20.77, -20.73]  CLEARLY DIFFERS  0.00 [0.00, 0.00], -20.75 [-20.77, -20.73]  CLEARLY DIFFERS
+  not-0 among flagged 0.0%, among unflagged 12.4%
+  starting in minutes :59-:01 of an hour: flagged 5.3%, all rows 5.4% (even spread 5.0%)
+  by source host: 384 with >= 1,000 rows; clearly differ: 6 more, 376 less
+    100.96.5.41                1,695,483 rows 1,466,712 flagged ( 86.51%,  48.0% of flagged)  vs rest 7.99 [7.98, 8.00], +75.68 [+75.62, +75.73]  CLEARLY DIFFERS
+    100.96.5.33                1,365,457 rows 1,146,476 flagged ( 83.96%,  37.5% of flagged)  vs rest 6.60 [6.59, 6.61], +71.24 [+71.17, +71.30]  CLEARLY DIFFERS
+    100.96.5.32                  626,860 rows   306,659 flagged ( 48.92%,  10.0% of flagged)  vs rest 2.80 [2.79, 2.81], +31.45 [+31.33, +31.58]  CLEARLY DIFFERS
+  by destination host: 411 with >= 1,000 rows; clearly differ: 7 more, 403 less
+    100.96.5.41                1,750,454 rows 1,515,430 flagged ( 86.57%,  49.6% of flagged)  vs rest 8.22 [8.20, 8.23], +76.04 [+75.98, +76.09]  CLEARLY DIFFERS
+    100.96.5.33                1,349,911 rows 1,103,797 flagged ( 81.77%,  36.1% of flagged)  vs rest 6.29 [6.28, 6.30], +68.77 [+68.70, +68.84]  CLEARLY DIFFERS
+    100.96.5.32                  693,145 rows   308,336 flagged ( 44.48%,  10.1% of flagged)  vs rest 2.54 [2.53, 2.54], +26.95 [+26.83, +27.07]  CLEARLY DIFFERS
+  by source network: 67 with >= 1,000 rows; clearly differ: 2 more, 65 less
+    100.96.5.0                 5,376,747 rows 3,035,011 flagged ( 56.45%,  99.4% of flagged)  vs rest 325.41 [320.81, 330.06], +56.27 [+56.23, +56.32]  CLEARLY DIFFERS
+    fe80::                       187,147 rows     8,620 flagged (  4.61%,   0.3% of flagged)  vs rest 0.24 [0.24, 0.25], -14.23 [-14.33, -14.13]  CLEARLY DIFFERS
+    10.5.8.0                   2,537,679 rows     3,380 flagged (  0.13%,   0.1% of flagged)  vs rest 0.01 [0.01, 0.01], -21.95 [-21.97, -21.93]  CLEARLY DIFFERS
+  by destination network: 125 with >= 1,000 rows; clearly differ: 2 more, 122 less
+    100.96.5.0                 4,554,081 rows 3,034,937 flagged ( 66.64%,  99.4% of flagged)  vs rest 411.37 [405.58, 417.25], +66.48 [+66.44, +66.52]  CLEARLY DIFFERS
+    ff02::                        19,773 rows     8,632 flagged ( 43.66%,   0.3% of flagged)  vs rest 2.34 [2.30, 2.38], +25.01 [+24.32, +25.70]  CLEARLY DIFFERS
+    100.100.100.0              2,089,344 rows     3,133 flagged (  0.15%,   0.1% of flagged)  vs rest 0.01 [0.01, 0.01], -21.24 [-21.26, -21.22]  CLEARLY DIFFERS
+
+duplicate: 235,156 of 16,353,511 rows (1.44%); MI 0.0462 bits, U(flag|label) 0.426, U(label|flag) 0.098
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                               14,708,912     4,353   0.03%       1.9%   89.9%                                                0.00 [0.00, 0.00], -14.00 [-14.06, -13.95]  CLEARLY DIFFERS
+  1                                1,644,599   230,803  14.03%      98.1%   10.1%  474.21 [460.22, 488.63], +14.00 [+13.95, +14.06]  CLEARLY DIFFERS  474.21 [460.22, 488.63], +14.00 [+13.95, +14.06]  CLEARLY DIFFERS
+  not-0 among flagged 98.1%, among unflagged 8.8%
+  starting in minutes :59-:01 of an hour: flagged 3.8%, all rows 5.4% (even spread 5.0%)
+  by source host: 384 with >= 1,000 rows; clearly differ: 6 more, 372 less
+    10.5.8.2                     644,306 rows   117,484 flagged ( 18.23%,  50.0% of flagged)  vs rest 24.34 [24.16, 24.53], +17.49 [+17.39, +17.58]  CLEARLY DIFFERS
+    10.5.8.4                     299,105 rows    93,179 flagged ( 31.15%,  39.6% of flagged)  vs rest 35.23 [34.97, 35.49], +30.27 [+30.10, +30.43]  CLEARLY DIFFERS
+    10.5.8.5                     277,024 rows    20,657 flagged (  7.46%,   8.8% of flagged)  vs rest 5.59 [5.51, 5.67], +6.12 [+6.03, +6.22]  CLEARLY DIFFERS
+  by destination host: 411 with >= 1,000 rows; clearly differ: 2 more, 400 less
+    100.101.1.193                888,860 rows   230,565 flagged ( 25.94%,  98.0% of flagged)  vs rest 873.76 [848.67, 899.59], +25.91 [+25.82, +26.00]  CLEARLY DIFFERS
+    100.100.100.2              1,729,021 rows     1,112 flagged (  0.06%,   0.5% of flagged)  vs rest 0.04 [0.04, 0.04], -1.54 [-1.54, -1.53]  CLEARLY DIFFERS
+    10.5.8.2                     697,835 rows       278 flagged (  0.04%,   0.1% of flagged)  vs rest 0.03 [0.02, 0.03], -1.46 [-1.47, -1.45]  CLEARLY DIFFERS
+  by source network: 67 with >= 1,000 rows; clearly differ: 2 more, 63 less
+    10.5.8.0                   2,537,679 rows   232,005 flagged (  9.14%,  98.7% of flagged)  vs rest 400.86 [387.02, 415.19], +9.12 [+9.08, +9.16]  CLEARLY DIFFERS
+    10.5.1.0                   1,658,703 rows       828 flagged (  0.05%,   0.4% of flagged)  vs rest 0.03 [0.03, 0.03], -1.54 [-1.55, -1.54]  CLEARLY DIFFERS
+    100.96.5.0                 5,376,747 rows       690 flagged (  0.01%,   0.3% of flagged)  vs rest 0.01 [0.01, 0.01], -2.12 [-2.13, -2.11]  CLEARLY DIFFERS
+  by destination network: 125 with >= 1,000 rows; clearly differ: 1 more, 122 less
+    100.101.1.0                1,004,338 rows   230,631 flagged ( 22.96%,  98.1% of flagged)  vs rest 778.94 [756.41, 802.14], +22.93 [+22.85, +23.02]  CLEARLY DIFFERS
+    100.100.100.0              2,089,344 rows     1,378 flagged (  0.07%,   0.6% of flagged)  vs rest 0.04 [0.04, 0.04], -1.57 [-1.58, -1.57]  CLEARLY DIFFERS
+    10.5.8.0                     938,393 rows       535 flagged (  0.06%,   0.2% of flagged)  vs rest 0.04 [0.03, 0.04], -1.47 [-1.47, -1.46]  CLEARLY DIFFERS
+
+proto0: 11,784 of 16,353,511 rows (0.07%); MI 0.0001 bits, U(flag|label) 0.013, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                               14,708,912    11,784   0.08%     100.0%   89.9%                                                inf [164.81, 42135.59], +0.08 [+0.08, +0.08]
+  1                                1,644,599         0   0.00%       0.0%   10.1%       0.00 [0.00, 0.01], -0.08 [-0.08, -0.08]       0.00 [0.00, 0.01], -0.08 [-0.08, -0.08]
+  not-0 among flagged 0.0%, among unflagged 10.1%
+  starting in minutes :59-:01 of an hour: flagged 8.0%, all rows 5.4% (even spread 5.0%)
+  by source host: 384 with >= 1,000 rows; clearly differ: 31 more, 0 less
+    fe80:0000:0000:0000:ffff:ffff:ffff:ffff       2,004 rows     2,004 flagged (100.00%,  17.0% of flagged)  vs rest 1671.93 [1638.62, 1704.90], +99.94 [+99.75, +99.94]  CLEARLY DIFFERS
+    fe80:0000:0000:0000:0250:56ff:fe89:91ac       1,939 rows     1,923 flagged ( 99.17%,  16.3% of flagged)  vs rest 1644.52 [1611.73, 1677.99], +99.11 [+98.60, +99.43]  CLEARLY DIFFERS
+    fe80:0000:0000:0000:a8ca:8c0a:d4ee:4236       2,293 rows        48 flagged (  2.09%,   0.4% of flagged)  vs rest 29.17 [22.03, 38.61], +2.02 [+1.51, +2.69]  CLEARLY DIFFERS
+  by destination host: 411 with >= 1,000 rows; clearly differ: 2 more, 0 less
+    ff02:0000:0000:0000:0000:0000:0000:0016       9,769 rows     9,769 flagged (100.00%,  82.9% of flagged)  vs rest 8111.04 [7762.24, 8470.44], +99.99 [+99.95, +99.99]  CLEARLY DIFFERS
+    ff02:0000:0000:0000:0000:0000:0000:0001       2,798 rows     2,004 flagged ( 71.62%,  17.0% of flagged)  vs rest 1197.42 [1161.33, 1234.64], +71.56 [+69.86, +73.20]  CLEARLY DIFFERS
+    100.96.5.41                1,750,454 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.01], -0.08 [-0.08, -0.08]
+  by source network: 67 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    fe80::                       187,147 rows    11,235 flagged (  6.00%,  95.3% of flagged)  vs rest 1767.79 [1622.84, 1925.68], +6.00 [+5.89, +6.11]  CLEARLY DIFFERS
+    100.96.5.0                 5,376,747 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.11 [-0.11, -0.11]
+    10.5.8.0                   2,537,679 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.09 [-0.09, -0.08]
+  by destination network: 125 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    ff02::                        19,773 rows    11,784 flagged ( 59.60%, 100.0% of flagged)  vs rest inf [1217640.41, 311275848.02], +59.60 [+58.91, +60.28]  CLEARLY DIFFERS
+    100.96.5.0                 4,554,081 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.10 [-0.10, -0.10]
+    100.100.100.0              2,089,344 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -0.08 [-0.08, -0.08]
+
+oversized: 0 of 16,353,511 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                               14,708,912         0   0.00%          -   89.9%                                                     1.00 [0.00, 5.64], +0.00 [-0.00, +0.00]
+  1                                1,644,599         0   0.00%          -   10.1%     1.00 [0.18, 450.77], +0.00 [-0.00, +0.00]     1.00 [0.18, 450.77], +0.00 [-0.00, +0.00]
+
+v6_zero_flags (over TCP rows): 1,959,768 of 6,298,090 rows (31.12%); MI 0.1433 bits, U(flag|label) 0.160, U(label|flag) 0.173
+  label                                 rows   flagged   share of flagged  of all                         vs 0: RR, RD (points)                      vs rest: RR, RD (points)
+  0                                4,654,565 1,937,236  41.62%      98.9%   73.9%                                                30.36 [29.97, 30.76], +40.25 [+40.20, +40.30]  CLEARLY DIFFERS
+  1                                1,643,525    22,532   1.37%       1.1%   26.1%  0.03 [0.03, 0.03], -40.25 [-40.30, -40.20]  CLEARLY DIFFERS  0.03 [0.03, 0.03], -40.25 [-40.30, -40.20]  CLEARLY DIFFERS
+  not-0 among flagged 1.1%, among unflagged 37.4%
+  starting in minutes :59-:01 of an hour: flagged 5.5%, all rows 5.4% (even spread 5.0%)
+  by source host: 283 with >= 1,000 rows; clearly differ: 103 more, 180 less
+    2a07:1182:0005:1001:0000:0000:0000:0253     224,349 rows   224,349 flagged (100.00%,  11.4% of flagged)  vs rest 3.50 [3.50, 3.50], +71.43 [+71.39, +71.46]  CLEARLY DIFFERS
+    2a07:1182:0005:0000:0000:0000:0000:0005     218,184 rows   218,184 flagged (100.00%,  11.1% of flagged)  vs rest 3.49 [3.49, 3.50], +71.36 [+71.32, +71.39]  CLEARLY DIFFERS
+    2a07:1182:0005:0001:0000:0000:0000:0253     174,001 rows   174,001 flagged (100.00%,   8.9% of flagged)  vs rest 3.43 [3.43, 3.43], +70.84 [+70.80, +70.88]  CLEARLY DIFFERS
+  by destination host: 329 with >= 1,000 rows; clearly differ: 159 more, 170 less
+    2a07:1182:0005:1001:0000:0000:0000:0002     150,839 rows   150,839 flagged (100.00%,   7.7% of flagged)  vs rest 3.40 [3.39, 3.40], +70.57 [+70.54, +70.61]  CLEARLY DIFFERS
+    2a07:1182:0101:0000:0000:0000:0000:0011     138,097 rows   138,097 flagged (100.00%,   7.0% of flagged)  vs rest 3.38 [3.38, 3.39], +70.43 [+70.39, +70.46]  CLEARLY DIFFERS
+    2a07:1182:0005:0000:0000:0000:0000:0041      95,254 rows    95,254 flagged (100.00%,   4.9% of flagged)  vs rest 3.33 [3.32, 3.33], +69.94 [+69.90, +69.98]  CLEARLY DIFFERS
+  by source network: 58 with >= 1,000 rows; clearly differ: 19 more, 39 less
+    2a07:1182:5:1001::           628,911 rows   628,911 flagged (100.00%,  32.1% of flagged)  vs rest 4.26 [4.25, 4.27], +76.52 [+76.49, +76.56]  CLEARLY DIFFERS
+    2a07:1182:5::                421,412 rows   421,412 flagged (100.00%,  21.5% of flagged)  vs rest 3.82 [3.81, 3.83], +73.82 [+73.79, +73.86]  CLEARLY DIFFERS
+    2a07:1182:5:1::              415,366 rows   415,366 flagged (100.00%,  21.2% of flagged)  vs rest 3.81 [3.80, 3.81], +73.75 [+73.71, +73.78]  CLEARLY DIFFERS
+  by destination network: 104 with >= 1,000 rows; clearly differ: 55 more, 49 less
+    2a07:1182:5:1001::           392,809 rows   392,809 flagged (100.00%,  20.0% of flagged)  vs rest 3.77 [3.76, 3.77], +73.47 [+73.43, +73.50]  CLEARLY DIFFERS
+    2a07:1182:5::                255,516 rows   255,516 flagged (100.00%,  13.0% of flagged)  vs rest 3.55 [3.54, 3.55], +71.80 [+71.76, +71.83]  CLEARLY DIFFERS
+    2a07:1182:5:1000::           235,274 rows   235,274 flagged (100.00%,  12.0% of flagged)  vs rest 3.52 [3.51, 3.52], +71.56 [+71.52, +71.59]  CLEARLY DIFFERS

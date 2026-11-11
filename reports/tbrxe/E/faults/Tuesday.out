@@ -1,0 +1,17 @@
+Tuesday: published 411456 rows, Zeek 323331 connections
+clock: published + 4 h = UTC
+  assigned after the span's end: 27057
+rows assigned: 411456/411456 (100.00%)
+  unassigned by protocol: []
+TCP: 110069 connections with rows, 101716 written as more than one row, 118047 pieces
+  final ACK split off: 61474 pieces (52.1% of pieces); connections with both FINs: 97639
+  other pieces (packets, ack, fin, rst): [(1, 0, 0, 1, 21278), (3, 3, 1, 0, 9045), (1, 1, 0, 1, 7124), (2, 1, 1, 1, 5058), (2, 2, 0, 0, 4558), (2, 1, 0, 1, 3813)]
+capture time in packet_IAT_max: 91610 rows (22.3%), of them one-packet 91610; one-packet rows 91610
+  packet_IAT_max minus the row's start (UTC), median: 0.0 s
+Zeek connections with no row, by protocol and family: [('icmp', False, 127, 127), ('icmp', True, 55, 55), ('tcp', False, 113718, 3649), ('udp', False, 208831, 25491), ('udp', True, 600, 600)]
+attack connections by label: connections, with >= 2 rows, with exactly 2 rows:
+    ('Benign', 286438, 94772, 86305)
+    ('FTP-Patator', 3992, 3981, 2428)
+    ('SSH-Patator', 2979, 2963, 2956)
+no-row connections whose endpoint pair has a row (merged), by protocol: [('icmp', 182, 0), ('tcp', 3649, 3649), ('udp', 26091, 25491)]
+TCP no-row connections by history (top): [('F', 2561), ('S', 688), ('R', 259), ('^f', 31), ('FDT', 24), ('DTR', 15), ('DTF', 12), ('Sr', 10)]

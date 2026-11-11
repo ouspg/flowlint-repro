@@ -1,0 +1,64 @@
+== G (flags marking >= 1,000 rows)
+  cse-cic-ids2018  appendix        2,047,350 flagged: HOLDS  DDOS attack-HOIC 0.0% vs 18.4%; DDoS attacks-LOIC-HTTP 49.7% vs 15.7%; DoS attacks-Hulk 0.0% vs 18.1% ...
+  cse-cic-ids2018  zero_dur_rate      95,760 flagged: fails  
+  cse-cic-ids2018  duplicate         410,707 flagged: HOLDS  Benign 0.1% vs 14.3%; DDoS attacks-LOIC-HTTP 0.0% vs 2.6%; DoS attacks-Hulk 5.9% vs 2.4% ...
+  cse-cic-ids2018  oversized           1,325 flagged: fails  
+  cicddos2019      appendix          537,483 flagged: HOLDS  Syn 6.7% vs 18.6%; UDP-lag 0.0% vs 8.0%; TFTP 34.8% vs 7.0% ...
+  cicddos2019      zero_dur_rate   2,170,750 flagged: HOLDS  Syn 8.3% vs 2.6%; DrDoS_SNMP 0.2% vs 3.3%; DrDoS_UDP 1.3% vs 3.2% ...
+  cicddos2019      duplicate         482,799 flagged: HOLDS  Syn 7.4% vs 0.0%; BENIGN 3.9% vs 0.7%
+  cicddos2019      oversized          10,082 flagged: HOLDS  BENIGN 8.9% vs 0.0%
+  insdn            appendix           44,364 flagged: HOLDS  Probe 12.3% vs 35.9%; BFA 49.9% vs 23.4%
+  insdn            zero_dur_rate           0 flagged: not judged
+  insdn            duplicate               1 flagged: not judged
+  insdn            oversized          13,578 flagged: HOLDS  DDoS 0.0% vs 6.1%; Probe 0.0% vs 5.5%; Normal 19.1% vs 0.2% ...
+  cipmaids2023-1   appendix           41,102 flagged: HOLDS  portscan 0.2% vs 34.6%; normal 38.5% vs 9.9%; DosGoldenEye 44.6% vs 15.6% ...
+  cipmaids2023-1   zero_dur_rate         312 flagged: not judged
+  cipmaids2023-1   duplicate               0 flagged: not judged
+  cipmaids2023-1   oversized           1,853 flagged: HOLDS  portscan 0.0% vs 1.4%; normal 2.0% vs 0.2%; DosLOIC 3.5% vs 0.7%
+  crcddos2022      appendix           34,271 flagged: HOLDS  DDos Attack 1.5% vs 4.9%
+  crcddos2022      zero_dur_rate           0 flagged: not judged
+  crcddos2022      duplicate              57 flagged: not judged
+  crcddos2022      oversized              11 flagged: not judged
+  liu-cicids2017   appendix           11,383 flagged: HOLDS  BENIGN 1.6% vs 0.3%; Portscan 0.0% vs 1.2%; DoS Hulk 0.0% vs 1.2% ...
+  liu-cicids2017   zero_dur_rate           5 flagged: not judged
+  liu-cicids2017   duplicate               0 flagged: not judged
+  liu-cicids2017   oversized         461,387 flagged: HOLDS  BENIGN 12.5% vs 51.8%; Portscan 0.1% vs 23.8%; DoS Hulk 100.0% vs 15.6% ...
+  liu-cseids2018   appendix          302,536 flagged: HOLDS  DoS Slowloris 38.2% vs 0.8%
+  liu-cseids2018   zero_dur_rate          57 flagged: not judged
+  liu-cseids2018   duplicate               0 flagged: not judged
+  liu-cseids2018   oversized       1,891,270 flagged: HOLDS  BENIGN 3.2% vs 0.1%; DoS Hulk 0.0% vs 3.1%; DDoS-HOIC 0.0% vs 3.0% ...
+  G holds in 15 of 17 pairs -> overall hypothesis SUPPORTED
+  sensitivity, without appendix: 8 of 10
+
+== H1 (not evaluated: K1 missed; shown for reference)
+  cse-cic-ids2018  appendix 17.3% of TCP rows; benign 19.3%; FTP-BruteForce 0.0% (n=193,360), SSH-Bruteforce 0.0% (n=187,589)
+  insdn            appendix 23.6% of TCP rows; benign 35.3%; BFA 49.9% (n=1,404)
+  cipmaids2023-1   appendix 16.7% of TCP rows; benign 38.5%; FTPPatator 64.4% (n=5,592), SSHPatator 50.4% (n=5,407)
+
+== H2 (duplicate, Rule 2)
+  cse-cic-ids2018  attacks among flagged 95.9%, unflagged 14.9%: HOLDS
+  cicddos2019      attacks among flagged 99.1%, unflagged 99.8%: fails
+
+== H3 (zero_dur_rate, Rule 2)
+  cse-cic-ids2018  attacks among flagged 1.4%, unflagged 17.0%: fails
+  cicddos2019      attacks among flagged 99.9%, unflagged 99.8%: fails
+
+== H4 (oversized, Liu CIC-IDS2017)
+  DoS Hulk       100.0% vs BENIGN 12.5%: hit
+  DDoS           100.0% vs BENIGN 12.5%: hit
+  DoS GoldenEye   99.9% vs BENIGN 12.5%: hit
+  Portscan         0.1% vs BENIGN 12.5%: hit
+  H4 SUPPORTED
+
+== H5 (oversized follows hosts: top host/network by flagged rows)
+  cse-cic-ids2018  fails  source host: -, destination host: -, source network: -, destination network: -
+  cicddos2019      HOLDS  source host: differs, destination host: differs, source network: differs, destination network: differs
+  insdn            HOLDS  source host: differs, destination host: differs, source network: differs, destination network: differs
+  cipmaids2023-1   HOLDS  source host: differs, destination host: -, source network: differs, destination network: differs
+  crcddos2022      oversized 11: not judged
+  liu-cicids2017   HOLDS  source host: differs, destination host: differs, source network: differs, destination network: -
+  liu-cseids2018   HOLDS  source host: differs, destination host: differs, source network: differs, destination network: differs
+
+== K2 (LSPR)
+  K2-lspr23: all-zero TCP rows 1,959,768, IPv6 100.0% (a: hit); v6_zero_flags label 1 1.37% vs 0 41.62% (b: hit)
+  K2-lspr24: all-zero TCP rows 2,411,494, IPv6 100.0% (a: hit); v6_zero_flags label 1 24.33% vs 0 30.79% (b: MISS)

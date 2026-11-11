@@ -1,0 +1,62 @@
+######## Monday-WorkingHours
+Flow::Meter 375401 rows, zeek-flowmeter 375401, matched 375401
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 374346 rows
+ROWS 374346: packet/flag/length differ on 3; timing beyond 0.25 us/packet on 2079
+  plf e.g. ('icmp', None, 3, 3)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 42, 3)
+  time e.g. ('tcp', 'ShADdgar', 7, 9)
+  time e.g. ('tcp', 'ShADdaTr', 9, 11)
+  time e.g. ('tcp', 'ShADdaTr', 15, 21)
+  time e.g. ('tcp', 'ShADdaTr', 14, 19)
+######## Tuesday-WorkingHours
+Flow::Meter 323331 rows, zeek-flowmeter 323331, matched 323331
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 322136 rows
+ROWS 322136: packet/flag/length differ on 0; timing beyond 0.25 us/packet on 1911
+  time e.g. ('tcp', 'ShADadTTr', 30, 30)
+  time e.g. ('udp', 'Dd', 2, 2)
+  time e.g. ('udp', 'Dd', 2, 2)
+  time e.g. ('tcp', 'Sh', 1, 5)
+######## Wednesday-workingHours
+Flow::Meter 509378 rows, zeek-flowmeter 509378, matched 509378
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 505789 rows
+ROWS 505789: packet/flag/length differ on 9; timing beyond 0.25 us/packet on 7302
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 13, 0)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 6, 6)
+  plf e.g. ('icmp', None, 17, 0)
+  time e.g. ('udp', 'Dd', 1, 1)
+  time e.g. ('tcp', 'ShACaGDdr', 6, 8)
+  time e.g. ('tcp', 'ShADadr', 6, 7)
+  time e.g. ('tcp', 'ShADTTr', 16, 3)
+######## Thursday-WorkingHours
+Flow::Meter 363758 rows, zeek-flowmeter 363758, matched 363770
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 362897 rows
+ROWS 362897: packet/flag/length differ on 75; timing beyond 0.25 us/packet on 1956
+  plf e.g. ('icmp', None, 8, 8)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 8, 8)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 4, 4)
+  time e.g. ('udp', 'Dd', 1, 1)
+  time e.g. ('tcp', 'ShADdgaCGcr', 11, 15)
+  time e.g. ('tcp', 'ShADTdcgar', 8, 5)
+  time e.g. ('tcp', 'ShADdgaCGr', 9, 11)
+######## Friday-WorkingHours
+Flow::Meter 547341 rows, zeek-flowmeter 547341, matched 547357
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 545237 rows
+ROWS 545237: packet/flag/length differ on 15; timing beyond 0.25 us/packet on 57145
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 10, 10)
+  plf e.g. ('icmp', None, 2, 2)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('tcp', 'S', 1, 0)
+  time e.g. ('tcp', 'ShADdar', 10, 11)
+  time e.g. ('tcp', 'ShADdar', 10, 11)
+  time e.g. ('tcp', 'ShADdacgTR', 27, 38)
+  time e.g. ('tcp', 'ShADadgctR', 87, 129)
+DONE

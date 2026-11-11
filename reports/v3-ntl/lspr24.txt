@@ -1,0 +1,38 @@
+dataset: lspr24
+lineage: LSPR fork (Dijk et al.)
+mapped:  25/27 columns
+  clean  ipv6_present             7726886/20227356     
+  fire   ipv6_zero_flags          2411494/2411494      TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 100.0%, IPv4 TCP 0.0%
+  fire   ipv6_protocol_0          23458/7726886        IPv6 rows with protocol 0: the extractor did not identify the protocol (see unsupported_traffic for what they are)
+  fire   infinite_rates           2609943/20227356     rates over a zero duration: NaN 18950, infinite 645157; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 1945836; duration 0 in 645157 rows
+  clean  offload_frames           0/20227356           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 1442 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          sub-second
+  info   file_boundaries          2/24623              2 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): 2024-03-07 15:13:12Z, 2024-03-07 13:14:01Z
+  fire   timeout_splits           408072/7940001       long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  info   flow_id_order            0/20227356           Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  fire   disordered_input         1945836/20227356     1945836 flows with negative duration (1197111 of 1 ms or more), most negative -39.711 ms
+  clean  ipv4_frames_as_ipv6      0/7726886            
+  fire   unsupported_traffic      40103/20227356       tunnel 9365 rows/86691936 pkts (4.25% of packets), mld 23027 rows/448489 pkts (0.02% of packets), routing 7280 rows/114900 pkts (0.01% of packets), other 431 rows/431 pkts (0.0% of packets)
+  clean  split_after_fin_exchange 24/7940001           0.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  clean  split_after_first_fin    188453/7940001       2.4% of TCP rows look like the closing packets of a connection cut at the first FIN
+  fire   split_syn_retries        867278/7940001       10.9% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          697714/5528507       SYN Flag Count 0 on 12.6% of IPv4 TCP rows
+  clean  first_packet_twice       6387/5184756         6387 of 5184756 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  clean  single_packet_flows_missing 513843/20227356      513843 one-packet flows (2.540%)
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 30% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/20227356           0 exact duplicate rows; 0 empty rows; 53.8% of rows reuse a 5-tuple; no source-file column
+  info   timestamp_format                              epoch numbers (patched build, LSPR fork, or post-processing)
+  n/a    csv_format               0/0                  
+  n/a    rows_dropped_by_reader                        
+  n/a    spreadsheet_row_cap      0/0                  0 of 0 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/20227356           0 flows start more than 400 days from the median (2024-03-06)
+  clean  icmp_missing             23458/20227356       159847 rows with protocol 1 (ICMP), 23458 with protocol 0, 468428 with protocol 58 (ICMPv6)
+  clean  ipv6_milliseconds        7233548/19549508     raw start times IPv6 ~1e15, IPv4 ~1e15; median start IPv6 2024-03-06, IPv4 2024-03-06; median duration of multi-packet TCP/UDP flows IPv6 1006086 us, IPv4 10959 us
+  clean  ipv6_udp_header_length   0/4822054            UDP header bytes per forward packet (median): IPv6 8.0, IPv4 8.0; 0 IPv6 UDP rows differ from the IPv4 value
+  n/a    number_rewritten         0/0                  no doubles >= 1e7 (smaller ones look the same from every writer)
+  n/a    pandas_index                                  no saved index column
+  clean  post_processing_tools    0/4                  no trace of a spreadsheet, pandas, concatenation or deduplication
+  clean  udp_present              11609507/20227356    
+  clean  iat_timestamp            0/20227356           
+  clean  time_in_features         0/200000             

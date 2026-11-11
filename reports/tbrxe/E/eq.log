@@ -1,0 +1,25 @@
+v1-canary stock vs fast: rows 1500 1500 identical_sorted=yes only_a=0 only_b=0
+v1-canary stock vs fast (no flow_id): identical_sorted=yes only_a=0
+v1-canary-stock rc=0 rc=0 wall=46.742 user=2.029 sys=0.150 maxrss_kb=117644 cg_peak=264192000 rows=1500
+v1-canary-fast rc=0 rc=0 wall=46.784 user=2.110 sys=0.100 maxrss_kb=118120 cg_peak=432025600 rows=1500
+v1-min10 stock vs fast: rows 607 607 identical_sorted=yes only_a=0 only_b=0
+v1-min10 stock vs fast (no flow_id): identical_sorted=yes only_a=0
+v1-min10-stock rc=0 rc=0 wall=65.567 user=2.985 sys=0.481 maxrss_kb=131252 cg_peak=289660928 rows=607
+v1-min10-fast rc=0 rc=0 wall=37.050 user=2.028 sys=0.147 maxrss_kb=130824 cg_peak=433098752 rows=607
+d99-min10 stock vs fast: rows 607 607 identical_sorted=yes only_a=0 only_b=0
+d99-min10 stock vs fast (no flow_id): identical_sorted=yes only_a=0
+d99-min10-stock rc=0 rc=0 wall=68.304 user=3.292 sys=0.556 maxrss_kb=132308 cg_peak=284323840 rows=607
+d99-min10-fast rc=0 rc=0 wall=42.860 user=2.077 sys=0.122 maxrss_kb=132560 cg_peak=444833792 rows=607
+v1-slice stock vs fast: rows 428479 428479 identical_sorted=yes only_a=0 only_b=0
+v1-slice stock vs fast (no flow_id): identical_sorted=yes only_a=0
+v1-slice-stock rc=0 rc=0 wall=13422.594 user=1236.031 sys=433.937 maxrss_kb=2678616 cg_peak=17614200832 rows=428479
+v1-slice-fast rc=0 rc=0 wall=3637.814 user=60.240 sys=7.651 maxrss_kb=2296160 cg_peak=6230007808 rows=428479
+v1-hour1 stock vs fast: rows 31247 31247 identical_sorted=yes only_a=0 only_b=0
+v1-hour1 stock vs fast (no flow_id): identical_sorted=yes only_a=0
+v1-hour1-stock rc=0 rc=0 wall=3484.078 user=270.093 sys=74.325 maxrss_kb=5371620 cg_peak=11240210432 rows=31247
+v1-hour1-fast rc=0 rc=0 wall=1964.704 user=88.213 sys=7.389 maxrss_kb=4981844 cg_peak=11340640256 rows=31247
+d99-hour1 stock vs fast: rows 31216 31216 identical_sorted=yes only_a=0 only_b=0
+d99-hour1 stock vs fast (no flow_id): identical_sorted=yes only_a=0
+d99-hour1-stock rc=0 rc=0 wall=4564.759 user=472.810 sys=148.624 maxrss_kb=6011128 cg_peak=14493040640 rows=31216
+d99-hour1-fast rc=0 rc=0 wall=2402.521 user=87.841 sys=7.850 maxrss_kb=5190064 cg_peak=12540002304 rows=31216
+e0b DONE

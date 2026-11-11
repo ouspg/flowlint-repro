@@ -1,0 +1,31 @@
+dataset: Mirai-greeth_flood__Mirai-greeth_flood27.pcap
+lineage: not CICFlowMeter-like
+mapped:  0/26 columns
+  n/a    ipv6_present             0/0                  no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags                               lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    ipv6_protocol_0                               lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    infinite_rates                                lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    offload_frames                                lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    inferred_flow_timeout                         lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    timestamp_resolution                          lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    file_boundaries          0/0                  
+  n/a    timeout_splits                                lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    flow_id_order                                 lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    disordered_input                              lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    ipv4_frames_as_ipv6                           lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    unsupported_traffic                           lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    split_after_first_fin                         lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    split_syn_retries                             lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    tcp_flag_counts                               lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    first_packet_twice                            lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    single_packet_flows_missing                      lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    time_and_length_units                         lineage is not CICFlowMeter: this check assumes its column meanings
+  fire   post_processing          -34135/34201         -34135 exact duplicate rows; 34201 empty rows; no address columns; no source-file column
+  n/a    timestamp_format                              lineage is not CICFlowMeter: this check assumes its column meanings
+  clean  csv_format               0/1                  Line endings by file: LF 1
+  clean  rows_dropped_by_reader   0/34201              34201 data lines in the files, 34201 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  n/a    timestamps_out_of_range  0/0                  
+  n/a    icmp_missing                                  lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    ipv6_milliseconds                             lineage is not CICFlowMeter: this check assumes its column meanings
+  n/a    ipv6_udp_header_length                        lineage is not CICFlowMeter: this check assumes its column meanings

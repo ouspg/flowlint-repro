@@ -1,0 +1,327 @@
+rows 70,427,637; labels 19: TFTP 20,082,580, Syn 6,473,789, MSSQL 5,787,453, DrDoS_SNMP 5,159,870, DrDoS_DNS 5,071,011, DrDoS_MSSQL 4,522,492, DrDoS_NetBIOS 4,093,279, UDP 3,867,155, NetBIOS 3,657,497, DrDoS_UDP 3,134,645, DrDoS_SSDP 2,610,611, DrDoS_LDAP 2,179,930 ...
+reference label for risk ratio and difference: BENIGN
+TCP rows with all flags and windows zero: 5, of them IPv6 0 (0.0%)
+
+appendix (over TCP rows): 537,483 of 7,027,114 rows (7.65%); MI 0.0303 bits, U(flag|label) 0.078, U(label|flag) 0.058
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  Syn                              6,467,819   433,484   6.70%      80.7%   92.0%  0.11 [0.11, 0.11], -52.13 [-52.48, -51.77]  CLEARLY DIFFERS  0.36 [0.36, 0.36], -11.89 [-12.00, -11.79]  CLEARLY DIFFERS
+  UDP-lag                            317,379       144   0.05%       0.0%    4.5%  0.00 [0.00, 0.00], -58.78 [-59.14, -58.43]  CLEARLY DIFFERS  0.01 [0.00, 0.01], -7.96 [-7.98, -7.94]  CLEARLY DIFFERS
+  TFTP                               156,740    54,538  34.80%      10.1%    2.2%    0.59 [0.59, 0.60], -24.03 [-24.46, -23.61]  4.95 [4.91, 4.99], +27.77 [+27.53, +28.00]  CLEARLY DIFFERS
+  BENIGN                              73,526    43,254  58.83%       8.0%    1.0%                                                8.28 [8.22, 8.33], +51.72 [+51.36, +52.08]  CLEARLY DIFFERS
+  DrDoS_NTP                            3,716     2,236  60.17%       0.4%    0.1%       1.02 [1.00, 1.05], +1.34 [-0.28, +2.95]  7.90 [7.69, 8.11], +52.55 [+50.97, +54.11]  CLEARLY DIFFERS
+  DrDoS_DNS                            1,301       739  56.80%       0.1%    0.0%       0.97 [0.92, 1.01], -2.03 [-4.76, +0.67]  7.44 [7.09, 7.80], +49.16 [+46.45, +51.83]  CLEARLY DIFFERS
+  DrDoS_SNMP                           1,252       595  47.52%       0.1%    0.0%     0.81 [0.76, 0.86], -11.30 [-14.08, -8.51]  6.22 [5.87, 6.59], +39.88 [+37.13, +42.65]  CLEARLY DIFFERS
+  DrDoS_UDP                            1,142       489  42.82%       0.1%    0.0%    0.73 [0.68, 0.78], -16.01 [-18.87, -13.10]  5.60 [5.24, 5.99], +35.18 [+32.34, +38.07]  CLEARLY DIFFERS
+  DrDoS_NetBIOS                          910       488  53.63%       0.1%    0.0%                                                                                            
+  Portmap                                534        92  17.23%       0.0%    0.0%                                                                                            
+  DrDoS_SSDP                             479       262  54.70%       0.0%    0.0%                                                                                            
+  WebDDoS                                439       292  66.51%       0.1%    0.0%                                                                                            
+  DrDoS_MSSQL                            434       251  57.83%       0.0%    0.0%                                                                                            
+  DrDoS_LDAP                             369       144  39.02%       0.0%    0.0%                                                                                            
+  NetBIOS                                324       237  73.15%       0.0%    0.0%                                                                                            
+  MSSQL                                  286       118  41.26%       0.0%    0.0%                                                                                            
+  LDAP                                   186        29  15.59%       0.0%    0.0%                                                                                            
+  UDPLag                                 154        61  39.61%       0.0%    0.0%                                                                                            
+  UDP                                    124        30  24.19%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 92.0%, among unflagged 99.5%
+  starting in minutes :59-:01 of an hour: flagged 0.5%, all rows 5.1% (even spread 5.0%)
+  by source host: 8 with >= 1,000 rows; clearly differ: 7 more, 1 less
+    172.16.0.5                 6,946,841 rows   488,081 flagged (  7.03%,  90.8% of flagged)  vs rest 0.11 [0.11, 0.11], -54.52 [-54.85, -54.18]  CLEARLY DIFFERS
+    192.168.50.6                  17,780 rows     8,115 flagged ( 45.64%,   1.5% of flagged)  vs rest 6.04 [5.95, 6.14], +38.09 [+37.36, +38.82]  CLEARLY DIFFERS
+    192.168.50.8                  16,058 rows     8,059 flagged ( 50.19%,   1.5% of flagged)  vs rest 6.65 [6.54, 6.75], +42.64 [+41.86, +43.41]  CLEARLY DIFFERS
+  by destination host: 9 with >= 1,000 rows; clearly differ: 7 more, 1 less
+    192.168.50.4               4,886,419 rows   431,533 flagged (  8.83%,  80.3% of flagged)  vs rest 1.78 [1.77, 1.80], +3.88 [+3.84, +3.92]
+    192.168.50.1               2,060,632 rows    56,701 flagged (  2.75%,  10.5% of flagged)  vs rest 0.28 [0.28, 0.29], -6.93 [-6.96, -6.89]  CLEARLY DIFFERS
+    172.16.0.5                     6,747 rows     6,148 flagged ( 91.12%,   1.1% of flagged)  vs rest 12.04 [11.95, 12.13], +83.55 [+82.85, +84.21]  CLEARLY DIFFERS
+  by source network: 5 with >= 1,000 rows; clearly differ: 4 more, 1 less
+    172.16.0.0                 6,946,841 rows   488,081 flagged (  7.03%,  90.8% of flagged)  vs rest 0.11 [0.11, 0.11], -54.52 [-54.85, -54.18]  CLEARLY DIFFERS
+    192.168.50.0                  59,850 rows    31,570 flagged ( 52.75%,   5.9% of flagged)  vs rest 7.26 [7.21, 7.32], +45.49 [+45.09, +45.89]  CLEARLY DIFFERS
+    74.208.236.0                   2,264 rows     2,229 flagged ( 98.45%,   0.4% of flagged)  vs rest 12.92 [12.85, 13.00], +90.83 [+90.24, +91.27]  CLEARLY DIFFERS
+  by destination network: 14 with >= 1,000 rows; clearly differ: 13 more, 1 less
+    192.168.50.0               6,967,264 rows   505,913 flagged (  7.26%,  94.1% of flagged)  vs rest 0.14 [0.14, 0.14], -45.49 [-45.89, -45.09]  CLEARLY DIFFERS
+    172.16.0.0                     6,747 rows     6,148 flagged ( 91.12%,   1.1% of flagged)  vs rest 12.04 [11.95, 12.13], +83.55 [+82.85, +84.21]  CLEARLY DIFFERS
+    172.217.10.0                   5,935 rows     3,148 flagged ( 53.04%,   0.6% of flagged)  vs rest 6.97 [6.80, 7.14], +45.43 [+44.16, +46.70]  CLEARLY DIFFERS
+
+appendix_5s (over TCP rows): 464,438 of 7,027,114 rows (6.61%); MI 0.0167 bits, U(flag|label) 0.048, U(label|flag) 0.032
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  Syn                              6,467,819   418,261   6.47%      90.1%   92.0%  0.13 [0.13, 0.13], -42.99 [-43.35, -42.63]  CLEARLY DIFFERS       0.78 [0.78, 0.79], -1.79 [-1.86, -1.72]
+  UDP-lag                            317,379       143   0.05%       0.0%    4.5%  0.00 [0.00, 0.00], -49.41 [-49.77, -49.05]  CLEARLY DIFFERS  0.01 [0.01, 0.01], -6.87 [-6.90, -6.85]  CLEARLY DIFFERS
+  TFTP                               156,740     4,290   2.74%       0.9%    2.2%  0.06 [0.05, 0.06], -46.72 [-47.09, -46.35]  CLEARLY DIFFERS  0.41 [0.40, 0.42], -3.96 [-4.04, -3.88]  CLEARLY DIFFERS
+  BENIGN                              73,526    36,362  49.45%       7.8%    1.0%                                                8.03 [7.97, 8.10], +43.30 [+42.94, +43.66]  CLEARLY DIFFERS
+  DrDoS_NTP                            3,716     2,201  59.23%       0.5%    0.1%      1.20 [1.16, 1.23], +9.78 [+8.15, +11.39]  9.00 [8.76, 9.24], +52.65 [+51.06, +54.22]  CLEARLY DIFFERS
+  DrDoS_DNS                            1,301       695  53.42%       0.1%    0.0%       1.08 [1.03, 1.14], +3.97 [+1.23, +6.69]  8.09 [7.69, 8.52], +46.82 [+44.10, +49.52]  CLEARLY DIFFERS
+  DrDoS_SNMP                           1,252       530  42.33%       0.1%    0.0%       0.86 [0.80, 0.91], -7.12 [-9.86, -4.34]  6.41 [6.01, 6.84], +35.73 [+33.02, +38.49]  CLEARLY DIFFERS
+  DrDoS_UDP                            1,142       464  40.63%       0.1%    0.0%      0.82 [0.77, 0.88], -8.82 [-11.66, -5.93]  6.15 [5.74, 6.60], +34.03 [+31.21, +36.90]  CLEARLY DIFFERS
+  DrDoS_NetBIOS                          910       249  27.36%       0.1%    0.0%                                                                                            
+  Portmap                                534        91  17.04%       0.0%    0.0%                                                                                            
+  DrDoS_SSDP                             479       250  52.19%       0.1%    0.0%                                                                                            
+  WebDDoS                                439       289  65.83%       0.1%    0.0%                                                                                            
+  DrDoS_MSSQL                            434       243  55.99%       0.1%    0.0%                                                                                            
+  DrDoS_LDAP                             369       119  32.25%       0.0%    0.0%                                                                                            
+  NetBIOS                                324        29   8.95%       0.0%    0.0%                                                                                            
+  MSSQL                                  286       109  38.11%       0.0%    0.0%                                                                                            
+  LDAP                                   186        26  13.98%       0.0%    0.0%                                                                                            
+  UDPLag                                 154        61  39.61%       0.0%    0.0%                                                                                            
+  UDP                                    124        26  20.97%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 92.2%, among unflagged 99.4%
+  starting in minutes :59-:01 of an hour: flagged 0.5%, all rows 5.1% (even spread 5.0%)
+  by source host: 8 with >= 1,000 rows; clearly differ: 7 more, 1 less
+    172.16.0.5                 6,946,841 rows   422,134 flagged (  6.08%,  90.9% of flagged)  vs rest 0.12 [0.11, 0.12], -46.62 [-46.97, -46.28]  CLEARLY DIFFERS
+    192.168.50.6                  17,780 rows     5,898 flagged ( 33.17%,   1.3% of flagged)  vs rest 5.07 [4.97, 5.18], +26.63 [+25.94, +27.33]  CLEARLY DIFFERS
+    192.168.50.8                  16,058 rows     5,760 flagged ( 35.87%,   1.2% of flagged)  vs rest 5.48 [5.37, 5.60], +29.33 [+28.59, +30.07]  CLEARLY DIFFERS
+  by destination host: 9 with >= 1,000 rows; clearly differ: 8 more, 1 less
+    192.168.50.4               4,886,419 rows   417,196 flagged (  8.54%,  89.8% of flagged)  vs rest 3.87 [3.83, 3.91], +6.33 [+6.30, +6.36]  CLEARLY DIFFERS
+    172.16.0.5                     6,747 rows     5,942 flagged ( 88.07%,   1.3% of flagged)  vs rest 13.48 [13.36, 13.61], +81.54 [+80.74, +82.29]  CLEARLY DIFFERS
+    192.168.50.6                   6,287 rows     5,719 flagged ( 90.97%,   1.2% of flagged)  vs rest 13.92 [13.81, 14.04], +84.43 [+83.70, +85.12]  CLEARLY DIFFERS
+  by source network: 5 with >= 1,000 rows; clearly differ: 4 more, 1 less
+    172.16.0.0                 6,946,841 rows   422,134 flagged (  6.08%,  90.9% of flagged)  vs rest 0.12 [0.11, 0.12], -46.62 [-46.97, -46.28]  CLEARLY DIFFERS
+    192.168.50.0                  59,850 rows    24,625 flagged ( 41.14%,   5.3% of flagged)  vs rest 6.52 [6.45, 6.58], +34.83 [+34.44, +35.23]  CLEARLY DIFFERS
+    74.208.236.0                   2,264 rows     2,223 flagged ( 98.19%,   0.5% of flagged)  vs rest 14.92 [14.83, 15.02], +91.61 [+90.97, +92.08]  CLEARLY DIFFERS
+  by destination network: 14 with >= 1,000 rows; clearly differ: 13 more, 1 less
+    192.168.50.0               6,967,264 rows   439,813 flagged (  6.31%,  94.7% of flagged)  vs rest 0.15 [0.15, 0.15], -34.83 [-35.23, -34.44]  CLEARLY DIFFERS
+    172.16.0.0                     6,747 rows     5,942 flagged ( 88.07%,   1.3% of flagged)  vs rest 13.48 [13.36, 13.61], +81.54 [+80.74, +82.29]  CLEARLY DIFFERS
+    172.217.10.0                   5,935 rows     2,100 flagged ( 35.38%,   0.5% of flagged)  vs rest 5.37 [5.19, 5.56], +28.80 [+27.59, +30.02]  CLEARLY DIFFERS
+
+continuation (over TCP rows): 145 of 7,027,114 rows (0.00%); MI 0.0001 bits, U(flag|label) 0.369, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  Syn                              6,467,819         3   0.00%       2.1%   92.0%       0.00 [0.00, 0.00], -0.19 [-0.23, -0.16]       0.00 [0.00, 0.01], -0.03 [-0.03, -0.02]
+  UDP-lag                            317,379         0   0.00%       0.0%    4.5%       0.00 [0.00, 0.01], -0.19 [-0.23, -0.16]       0.00 [0.00, 1.17], -0.00 [-0.00, -0.00]
+  TFTP                               156,740         0   0.00%       0.0%    2.2%       0.00 [0.00, 0.03], -0.19 [-0.23, -0.16]       0.00 [0.01, 2.42], -0.00 [-0.00, +0.00]
+  BENIGN                              73,526       141   0.19%      97.2%    1.0%                                                3333.70 [1234.06, 9005.73], +0.19 [+0.16, +0.23]
+  DrDoS_NTP                            3,716         1   0.03%       0.7%    0.1%       0.14 [0.02, 1.00], -0.16 [-0.21, -0.04]     13.13 [1.84, 93.79], +0.02 [+0.00, +0.15]
+  DrDoS_DNS                            1,301         0   0.00%       0.0%    0.0%       0.00 [0.01, 3.20], -0.19 [-0.23, +0.10]     0.00 [1.15, 297.74], -0.00 [-0.00, +0.29]
+  DrDoS_SNMP                           1,252         0   0.00%       0.0%    0.0%       0.00 [0.01, 3.33], -0.19 [-0.23, +0.12]     0.00 [1.20, 309.38], -0.00 [-0.00, +0.30]
+  DrDoS_UDP                            1,142         0   0.00%       0.0%    0.0%       0.00 [0.01, 3.65], -0.19 [-0.23, +0.14]     0.00 [1.32, 339.14], -0.00 [-0.00, +0.33]
+  DrDoS_NetBIOS                          910         0   0.00%       0.0%    0.0%                                                                                            
+  Portmap                                534         0   0.00%       0.0%    0.0%                                                                                            
+  DrDoS_SSDP                             479         0   0.00%       0.0%    0.0%                                                                                            
+  WebDDoS                                439         0   0.00%       0.0%    0.0%                                                                                            
+  DrDoS_MSSQL                            434         0   0.00%       0.0%    0.0%                                                                                            
+  DrDoS_LDAP                             369         0   0.00%       0.0%    0.0%                                                                                            
+  NetBIOS                                324         0   0.00%       0.0%    0.0%                                                                                            
+  MSSQL                                  286         0   0.00%       0.0%    0.0%                                                                                            
+  LDAP                                   186         0   0.00%       0.0%    0.0%                                                                                            
+  UDPLag                                 154         0   0.00%       0.0%    0.0%                                                                                            
+  UDP                                    124         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 2.8%, among unflagged 99.0%
+  starting in minutes :59-:01 of an hour: flagged 2.8%, all rows 5.1% (even spread 5.0%)
+  by source host: 8 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.50.9                  11,179 rows        70 flagged (  0.63%,  48.3% of flagged)  vs rest 585.76 [423.14, 810.87], +0.63 [+0.49, +0.79]
+    192.168.50.6                  17,780 rows        49 flagged (  0.28%,  33.8% of flagged)  vs rest 201.22 [142.68, 283.78], +0.27 [+0.21, +0.36]
+    192.168.50.8                  16,058 rows        19 flagged (  0.12%,  13.1% of flagged)  vs rest 65.84 [40.65, 106.62], +0.12 [+0.07, +0.18]
+  by destination host: 9 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    72.21.91.29                    2,028 rows        25 flagged (  1.23%,  17.2% of flagged)  vs rest 721.68 [470.07, 1107.96], +1.23 [+0.83, +1.81]  CLEARLY DIFFERS
+    192.168.50.1               2,060,632 rows         4 flagged (  0.00%,   2.8% of flagged)  vs rest 0.07 [0.03, 0.18], -0.00 [-0.00, -0.00]
+    192.168.50.4               4,886,419 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.02], -0.01 [-0.01, -0.01]
+  by source network: 5 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.50.0                  59,850 rows       141 flagged (  0.24%,  97.2% of flagged)  vs rest 4103.53 [1519.04, 11085.27], +0.24 [+0.20, +0.28]
+    172.16.0.0                 6,946,841 rows         4 flagged (  0.00%,   2.8% of flagged)  vs rest 0.00 [0.00, 0.00], -0.18 [-0.21, -0.15]
+    74.208.236.0                   2,264 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.66, 171.16], -0.00 [-0.00, +0.17]
+  by destination network: 14 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    72.21.91.0                     2,049 rows        25 flagged (  1.22%,  17.2% of flagged)  vs rest 714.28 [465.24, 1096.63], +1.22 [+0.83, +1.79]  CLEARLY DIFFERS
+    172.217.12.0                   2,832 rows        12 flagged (  0.42%,   8.3% of flagged)  vs rest 223.79 [124.10, 403.56], +0.42 [+0.24, +0.74]
+    172.217.10.0                   5,935 rows         9 flagged (  0.15%,   6.2% of flagged)  vs rest 78.29 [39.90, 153.62], +0.15 [+0.08, +0.29]
+
+zero_dur_rate: 2,170,750 of 70,427,637 rows (3.08%); MI 0.0087 bits, U(flag|label) 0.044, U(label|flag) 0.002
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  TFTP                            20,082,580   566,609   2.82%      26.1%   28.5%  2.93 [2.76, 3.11], +1.86 [+1.80, +1.91]  CLEARLY DIFFERS       0.89 [0.88, 0.89], -0.36 [-0.37, -0.36]
+  Syn                              6,473,789   534,973   8.26%      24.6%    9.2%  8.57 [8.08, 9.10], +7.30 [+7.24, +7.36]  CLEARLY DIFFERS  3.23 [3.22, 3.24], +5.71 [+5.68, +5.73]  CLEARLY DIFFERS
+  MSSQL                            5,787,453   202,982   3.51%       9.4%    8.2%  3.64 [3.43, 3.86], +2.54 [+2.48, +2.60]  CLEARLY DIFFERS       1.15 [1.15, 1.16], +0.46 [+0.45, +0.48]
+  DrDoS_SNMP                       5,159,870    10,609   0.21%       0.5%    7.3%       0.21 [0.20, 0.23], -0.76 [-0.82, -0.70]  0.06 [0.06, 0.06], -3.10 [-3.11, -3.10]  CLEARLY DIFFERS
+  DrDoS_DNS                        5,071,011   162,346   3.20%       7.5%    7.2%  3.32 [3.13, 3.52], +2.24 [+2.18, +2.29]  CLEARLY DIFFERS       1.04 [1.04, 1.05], +0.13 [+0.11, +0.14]
+  DrDoS_MSSQL                      4,522,492   126,446   2.80%       5.8%    6.4%  2.90 [2.73, 3.08], +1.83 [+1.77, +1.89]  CLEARLY DIFFERS       0.90 [0.90, 0.91], -0.31 [-0.32, -0.29]
+  DrDoS_NetBIOS                    4,093,279   129,833   3.17%       6.0%    5.8%  3.29 [3.10, 3.49], +2.21 [+2.15, +2.27]  CLEARLY DIFFERS       1.03 [1.03, 1.04], +0.10 [+0.08, +0.11]
+  UDP                              3,867,155    76,857   1.99%       3.5%    5.5%  2.06 [1.94, 2.19], +1.02 [+0.96, +1.08]  CLEARLY DIFFERS       0.63 [0.63, 0.64], -1.16 [-1.17, -1.14]
+  NetBIOS                          3,657,497   141,603   3.87%       6.5%    5.2%  4.02 [3.79, 4.26], +2.91 [+2.85, +2.97]  CLEARLY DIFFERS       1.27 [1.27, 1.28], +0.83 [+0.81, +0.85]
+  DrDoS_UDP                        3,134,645    40,643   1.30%       1.9%    4.5%       1.35 [1.27, 1.43], +0.33 [+0.27, +0.39]  0.41 [0.41, 0.41], -1.87 [-1.88, -1.86]  CLEARLY DIFFERS
+  DrDoS_SSDP                       2,610,611    42,042   1.61%       1.9%    3.7%       1.67 [1.57, 1.77], +0.65 [+0.59, +0.70]       0.51 [0.51, 0.52], -1.53 [-1.54, -1.51]
+  DrDoS_LDAP                       2,179,930    38,630   1.77%       1.8%    3.1%       1.84 [1.73, 1.95], +0.81 [+0.75, +0.87]       0.57 [0.56, 0.57], -1.35 [-1.37, -1.33]
+  LDAP                             1,915,122    42,983   2.24%       2.0%    2.7%  2.33 [2.19, 2.47], +1.28 [+1.22, +1.34]  CLEARLY DIFFERS       0.72 [0.72, 0.73], -0.86 [-0.88, -0.84]
+  DrDoS_NTP                        1,202,642     6,952   0.58%       0.3%    1.7%       0.60 [0.56, 0.64], -0.39 [-0.45, -0.33]  0.18 [0.18, 0.19], -2.55 [-2.56, -2.53]  CLEARLY DIFFERS
+  UDP-lag                            366,461    36,382   9.93%       1.7%    0.5%  10.30 [9.70, 10.94], +8.96 [+8.85, +9.08]  CLEARLY DIFFERS  3.26 [3.23, 3.29], +6.88 [+6.79, +6.98]  CLEARLY DIFFERS
+  Portmap                            186,960     9,763   5.22%       0.4%    0.3%  5.42 [5.09, 5.76], +4.26 [+4.14, +4.37]  CLEARLY DIFFERS       1.70 [1.66, 1.73], +2.15 [+2.05, +2.25]
+  BENIGN                             113,828     1,097   0.96%       0.1%    0.2%                                                0.31 [0.29, 0.33], -2.12 [-2.18, -2.06]  CLEARLY DIFFERS
+  UDPLag                               1,873         0   0.00%       0.0%    0.0%       0.00 [0.00, 0.44], -0.96 [-1.02, -0.75]  0.00 [0.00, 0.14], -3.08 [-3.09, -2.88]  CLEARLY DIFFERS
+  WebDDoS                                439         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 99.9%, among unflagged 99.8%
+  starting in minutes :59-:01 of an hour: flagged 2.9%, all rows 5.1% (even spread 5.0%)
+  by source host: 10 with >= 1,000 rows; clearly differ: 1 more, 6 less
+    172.16.0.5                70,289,460 rows 2,169,022 flagged (  3.09%,  99.9% of flagged)  vs rest 2.47 [2.35, 2.59], +1.84 [+1.78, +1.89]  CLEARLY DIFFERS
+    192.168.50.1                  16,631 rows       470 flagged (  2.83%,   0.0% of flagged)  vs rest 0.92 [0.84, 1.00], -0.26 [-0.50, +0.01]
+    192.168.50.8                  29,069 rows       371 flagged (  1.28%,   0.0% of flagged)  vs rest 0.41 [0.37, 0.46], -1.81 [-1.93, -1.67]  CLEARLY DIFFERS
+  by destination host: 12 with >= 1,000 rows; clearly differ: 0 more, 9 less
+    192.168.50.1              49,990,088 rows 1,362,334 flagged (  2.73%,  62.8% of flagged)  vs rest 0.69 [0.69, 0.69], -1.23 [-1.24, -1.22]
+    192.168.50.4              20,299,583 rows   806,688 flagged (  3.97%,  37.2% of flagged)  vs rest 1.46 [1.46, 1.46], +1.25 [+1.24, +1.26]
+    172.16.0.5                    24,349 rows       631 flagged (  2.59%,   0.0% of flagged)  vs rest 0.84 [0.78, 0.91], -0.49 [-0.68, -0.28]
+  by source network: 5 with >= 1,000 rows; clearly differ: 1 more, 4 less
+    172.16.0.0                70,289,460 rows 2,169,022 flagged (  3.09%,  99.9% of flagged)  vs rest 2.47 [2.35, 2.59], +1.84 [+1.78, +1.89]  CLEARLY DIFFERS
+    192.168.50.0                 116,810 rows     1,591 flagged (  1.36%,   0.1% of flagged)  vs rest 0.44 [0.42, 0.46], -1.72 [-1.79, -1.65]  CLEARLY DIFFERS
+    172.217.10.0                   2,213 rows        23 flagged (  1.04%,   0.0% of flagged)  vs rest 0.34 [0.22, 0.51], -2.04 [-2.39, -1.53]  CLEARLY DIFFERS
+  by destination network: 17 with >= 1,000 rows; clearly differ: 1 more, 6 less
+    192.168.50.0              70,310,097 rows 2,169,141 flagged (  3.09%,  99.9% of flagged)  vs rest 2.25 [2.15, 2.37], +1.72 [+1.65, +1.78]  CLEARLY DIFFERS
+    172.16.0.0                    24,349 rows       631 flagged (  2.59%,   0.0% of flagged)  vs rest 0.84 [0.78, 0.91], -0.49 [-0.68, -0.28]
+    172.217.10.0                   5,935 rows       152 flagged (  2.56%,   0.0% of flagged)  vs rest 0.83 [0.71, 0.97], -0.52 [-0.89, -0.09]
+
+duplicate: 482,799 of 70,427,637 rows (0.69%); MI 0.0238 bits, U(flag|label) 0.402, U(label|flag) 0.007
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  TFTP                            20,082,580         0   0.00%       0.0%   28.5%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.96 [-0.96, -0.96]
+  Syn                              6,473,789   478,395   7.39%      99.1%    9.2%       1.91 [1.86, 1.97], +3.52 [+3.41, +3.63]  1073.12 [1041.76, 1105.42], +7.38 [+7.36, +7.40]  CLEARLY DIFFERS
+  MSSQL                            5,787,453         0   0.00%       0.0%    8.2%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.75 [-0.75, -0.74]
+  DrDoS_SNMP                       5,159,870         0   0.00%       0.0%    7.3%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.74 [-0.74, -0.74]
+  DrDoS_DNS                        5,071,011         0   0.00%       0.0%    7.2%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.74 [-0.74, -0.74]
+  DrDoS_MSSQL                      4,522,492         0   0.00%       0.0%    6.4%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.73 [-0.73, -0.73]
+  DrDoS_NetBIOS                    4,093,279         0   0.00%       0.0%    5.8%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.73 [-0.73, -0.73]
+  UDP                              3,867,155         0   0.00%       0.0%    5.5%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.73 [-0.73, -0.72]
+  NetBIOS                          3,657,497         0   0.00%       0.0%    5.2%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.72 [-0.73, -0.72]
+  DrDoS_UDP                        3,134,645         0   0.00%       0.0%    4.5%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.72 [-0.72, -0.72]
+  DrDoS_SSDP                       2,610,611         0   0.00%       0.0%    3.7%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.71 [-0.71, -0.71]
+  DrDoS_LDAP                       2,179,930         0   0.00%       0.0%    3.1%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.71 [-0.71, -0.71]
+  LDAP                             1,915,122         0   0.00%       0.0%    2.7%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.70 [-0.71, -0.70]
+  DrDoS_NTP                        1,202,642         0   0.00%       0.0%    1.7%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.70 [-0.70, -0.70]
+  UDP-lag                            366,461         0   0.00%       0.0%    0.5%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.69 [-0.69, -0.69]
+  Portmap                            186,960         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.00], -3.87 [-3.98, -3.76]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.69 [-0.69, -0.68]
+  BENIGN                             113,828     4,404   3.87%       0.9%    0.2%                                                5.69 [5.52, 5.85], +3.19 [+3.08, +3.30]  CLEARLY DIFFERS
+  UDPLag                               1,873         0   0.00%       0.0%    0.0%  0.00 [0.00, 0.11], -3.87 [-3.98, -3.64]  CLEARLY DIFFERS       0.00 [0.00, 0.62], -0.69 [-0.69, -0.48]
+  WebDDoS                                439         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 99.1%, among unflagged 99.8%
+  starting in minutes :59-:01 of an hour: flagged 0.1%, all rows 5.1% (even spread 5.0%)
+  by source host: 10 with >= 1,000 rows; clearly differ: 7 more, 1 less
+    172.16.0.5                70,289,460 rows   477,237 flagged (  0.68%,  98.8% of flagged)  vs rest 0.17 [0.16, 0.17], -3.35 [-3.45, -3.24]  CLEARLY DIFFERS
+    192.168.50.8                  29,069 rows     1,247 flagged (  4.29%,   0.3% of flagged)  vs rest 6.27 [5.94, 6.62], +3.61 [+3.38, +3.84]  CLEARLY DIFFERS
+    192.168.50.4                   8,454 rows     1,195 flagged ( 14.14%,   0.2% of flagged)  vs rest 20.67 [19.61, 21.78], +13.45 [+12.73, +14.21]  CLEARLY DIFFERS
+  by destination host: 12 with >= 1,000 rows; clearly differ: 10 more, 1 less
+    192.168.50.4              20,299,583 rows   477,246 flagged (  2.35%,  98.8% of flagged)  vs rest 212.23 [206.69, 217.92], +2.34 [+2.33, +2.35]  CLEARLY DIFFERS
+    172.16.0.5                    24,349 rows     1,158 flagged (  4.76%,   0.2% of flagged)  vs rest 6.95 [6.57, 7.35], +4.07 [+3.81, +4.35]  CLEARLY DIFFERS
+    4.2.2.4                       28,578 rows       829 flagged (  2.90%,   0.2% of flagged)  vs rest 4.24 [3.96, 4.53], +2.22 [+2.03, +2.42]  CLEARLY DIFFERS
+  by source network: 5 with >= 1,000 rows; clearly differ: 4 more, 1 less
+    172.16.0.0                70,289,460 rows   477,237 flagged (  0.68%,  98.8% of flagged)  vs rest 0.17 [0.16, 0.17], -3.35 [-3.45, -3.24]  CLEARLY DIFFERS
+    192.168.50.0                 116,810 rows     4,581 flagged (  3.92%,   0.9% of flagged)  vs rest 5.77 [5.60, 5.93], +3.24 [+3.13, +3.35]  CLEARLY DIFFERS
+    172.217.10.0                   2,213 rows        90 flagged (  4.07%,   0.0% of flagged)  vs rest 5.93 [4.85, 7.26], +3.38 [+2.63, +4.29]  CLEARLY DIFFERS
+  by destination network: 17 with >= 1,000 rows; clearly differ: 14 more, 1 less
+    192.168.50.0              70,310,097 rows   478,191 flagged (  0.68%,  99.0% of flagged)  vs rest 0.17 [0.17, 0.18], -3.24 [-3.35, -3.13]  CLEARLY DIFFERS
+    172.16.0.0                    24,349 rows     1,158 flagged (  4.76%,   0.2% of flagged)  vs rest 6.95 [6.57, 7.35], +4.07 [+3.81, +4.35]  CLEARLY DIFFERS
+    4.2.2.0                       28,578 rows       829 flagged (  2.90%,   0.2% of flagged)  vs rest 4.24 [3.96, 4.53], +2.22 [+2.03, +2.42]  CLEARLY DIFFERS
+
+proto0: 3,998 of 70,427,637 rows (0.01%); MI 0.0003 bits, U(flag|label) 0.354, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  TFTP                            20,082,580       291   0.00%       7.3%   28.5%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.20 [0.17, 0.22], -0.01 [-0.01, -0.01]
+  Syn                              6,473,789       211   0.00%       5.3%    9.2%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.27]  CLEARLY DIFFERS       0.55 [0.48, 0.63], -0.00 [-0.00, -0.00]
+  MSSQL                            5,787,453        43   0.00%       1.1%    8.2%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.12 [0.09, 0.16], -0.01 [-0.01, -0.01]
+  DrDoS_SNMP                       5,159,870        91   0.00%       2.3%    7.3%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.29 [0.24, 0.36], -0.00 [-0.00, -0.00]
+  DrDoS_DNS                        5,071,011       195   0.00%       4.9%    7.2%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.27]  CLEARLY DIFFERS       0.66 [0.57, 0.76], -0.00 [-0.00, -0.00]
+  DrDoS_MSSQL                      4,522,492        33   0.00%       0.8%    6.4%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.12 [0.09, 0.17], -0.01 [-0.01, -0.00]
+  DrDoS_NetBIOS                    4,093,279        14   0.00%       0.4%    5.8%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.06 [0.03, 0.10], -0.01 [-0.01, -0.01]
+  UDP                              3,867,155        36   0.00%       0.9%    5.5%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.16 [0.11, 0.22], -0.01 [-0.01, -0.00]
+  NetBIOS                          3,657,497        15   0.00%       0.4%    5.2%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.07 [0.04, 0.11], -0.01 [-0.01, -0.01]
+  DrDoS_UDP                        3,134,645        34   0.00%       0.9%    4.5%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.18 [0.13, 0.26], -0.00 [-0.01, -0.00]
+  DrDoS_SSDP                       2,610,611        22   0.00%       0.6%    3.7%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.28]  CLEARLY DIFFERS       0.14 [0.09, 0.22], -0.01 [-0.01, -0.00]
+  DrDoS_LDAP                       2,179,930        64   0.00%       1.6%    3.1%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.27]  CLEARLY DIFFERS       0.51 [0.40, 0.65], -0.00 [-0.00, -0.00]
+  LDAP                             1,915,122        60   0.00%       1.5%    2.7%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.27]  CLEARLY DIFFERS       0.55 [0.42, 0.70], -0.00 [-0.00, -0.00]
+  DrDoS_NTP                        1,202,642       156   0.01%       3.9%    1.7%  0.01 [0.00, 0.01], -2.35 [-2.44, -2.26]  CLEARLY DIFFERS       2.34 [1.99, 2.74], +0.01 [+0.01, +0.01]
+  UDP-lag                            366,461        13   0.00%       0.3%    0.5%  0.00 [0.00, 0.00], -2.36 [-2.45, -2.27]  CLEARLY DIFFERS       0.62 [0.36, 1.08], -0.00 [-0.00, +0.00]
+  Portmap                            186,960        21   0.01%       0.5%    0.3%  0.00 [0.00, 0.01], -2.35 [-2.44, -2.27]  CLEARLY DIFFERS       1.98 [1.29, 3.05], +0.01 [+0.00, +0.01]
+  BENIGN                             113,828     2,691   2.36%      67.3%    0.2%                                                1271.83 [1190.81, 1358.37], +2.36 [+2.28, +2.45]  CLEARLY DIFFERS
+  UDPLag                               1,873         8   0.43%       0.2%    0.0%  0.18 [0.09, 0.36], -1.94 [-2.17, -1.51]  CLEARLY DIFFERS   75.39 [37.73, 150.63], +0.42 [+0.21, +0.83]
+  WebDDoS                                439         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 32.7%, among unflagged 99.8%
+  starting in minutes :59-:01 of an hour: flagged 4.5%, all rows 5.1% (even spread 5.0%)
+  by source host: 10 with >= 1,000 rows; clearly differ: 2 more, 1 less
+    172.16.0.5                70,289,460 rows     1,307 flagged (  0.00%,  32.7% of flagged)  vs rest 0.00 [0.00, 0.00], -1.95 [-2.02, -1.87]  CLEARLY DIFFERS
+    192.168.50.253                 1,043 rows     1,043 flagged (100.00%,  26.1% of flagged)  vs rest 23833.03 [22973.64, 24692.53], +100.00 [+99.63, +100.00]  CLEARLY DIFFERS
+    192.168.50.254                 1,023 rows     1,023 flagged (100.00%,  25.6% of flagged)  vs rest 23672.81 [22821.76, 24523.38], +100.00 [+99.62, +100.00]  CLEARLY DIFFERS
+  by destination host: 12 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    224.0.0.5                      2,052 rows     2,052 flagged (100.00%,  51.3% of flagged)  vs rest 36189.92 [34599.89, 37815.15], +100.00 [+99.81, +100.00]  CLEARLY DIFFERS
+    192.168.50.1              49,990,088 rows       916 flagged (  0.00%,  22.9% of flagged)  vs rest 0.12 [0.11, 0.13], -0.01 [-0.01, -0.01]
+    192.168.50.4              20,299,583 rows       391 flagged (  0.00%,   9.8% of flagged)  vs rest 0.27 [0.24, 0.30], -0.01 [-0.01, -0.00]
+  by source network: 5 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.50.0                 116,810 rows     2,080 flagged (  1.78%,  52.0% of flagged)  vs rest 652.77 [613.66, 694.37], +1.78 [+1.70, +1.86]  CLEARLY DIFFERS
+    172.16.0.0                70,289,460 rows     1,307 flagged (  0.00%,  32.7% of flagged)  vs rest 0.00 [0.00, 0.00], -1.95 [-2.02, -1.87]  CLEARLY DIFFERS
+    74.208.236.0                   2,264 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.24, 62.16], -0.01 [-0.01, +0.16]
+  by destination network: 17 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    224.0.0.0                      2,263 rows     2,066 flagged ( 91.29%,  51.7% of flagged)  vs rest 33278.81 [31770.89, 34858.30], +91.29 [+90.06, +92.38]  CLEARLY DIFFERS
+    192.168.50.0              70,310,097 rows     1,321 flagged (  0.00%,  33.0% of flagged)  vs rest 0.00 [0.00, 0.00], -2.28 [-2.36, -2.19]  CLEARLY DIFFERS
+    4.2.2.0                       28,578 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.02, 4.93], -0.01 [-0.01, +0.01]
+
+oversized: 10,082 of 70,427,637 rows (0.01%); MI 0.0013 bits, U(flag|label) 0.656, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  TFTP                            20,082,580         4   0.00%       0.0%   28.5%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.00], -0.02 [-0.02, -0.02]
+  Syn                              6,473,789         0   0.00%       0.0%    9.2%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.02]
+  MSSQL                            5,787,453         0   0.00%       0.0%    8.2%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.02]
+  DrDoS_SNMP                       5,159,870         0   0.00%       0.0%    7.3%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.02]
+  DrDoS_DNS                        5,071,011         0   0.00%       0.0%    7.2%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.02]
+  DrDoS_MSSQL                      4,522,492         0   0.00%       0.0%    6.4%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.01]
+  DrDoS_NetBIOS                    4,093,279         0   0.00%       0.0%    5.8%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.01]
+  UDP                              3,867,155         0   0.00%       0.0%    5.5%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.01]
+  NetBIOS                          3,657,497         0   0.00%       0.0%    5.2%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.02 [-0.02, -0.01]
+  DrDoS_UDP                        3,134,645         0   0.00%       0.0%    4.5%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.02], -0.01 [-0.02, -0.01]
+  DrDoS_SSDP                       2,610,611         0   0.00%       0.0%    3.7%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.02], -0.01 [-0.02, -0.01]
+  DrDoS_LDAP                       2,179,930         0   0.00%       0.0%    3.1%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.02], -0.01 [-0.02, -0.01]
+  LDAP                             1,915,122         0   0.00%       0.0%    2.7%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.03], -0.01 [-0.02, -0.01]
+  DrDoS_NTP                        1,202,642         1   0.00%       0.0%    1.7%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.01 [0.00, 0.04], -0.01 [-0.01, -0.01]
+  UDP-lag                            366,461         0   0.00%       0.0%    0.5%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.15], -0.01 [-0.01, -0.01]
+  Portmap                            186,960         0   0.00%       0.0%    0.3%  0.00 [0.00, 0.00], -8.85 [-9.02, -8.69]  CLEARLY DIFFERS       0.00 [0.00, 0.30], -0.01 [-0.01, -0.01]
+  BENIGN                             113,828    10,077   8.85%     100.0%    0.2%                                                1244952.48 [518072.83, 2991677.18], +8.85 [+8.69, +9.02]  CLEARLY DIFFERS
+  UDPLag                               1,873         0   0.00%       0.0%    0.0%  0.00 [0.00, 0.05], -8.85 [-9.02, -8.59]  CLEARLY DIFFERS      0.00 [0.12, 29.79], -0.01 [-0.01, +0.19]
+  WebDDoS                                439         0   0.00%       0.0%    0.0%                                                                                            
+  not-BENIGN among flagged 0.0%, among unflagged 99.9%
+  starting in minutes :59-:01 of an hour: flagged 3.8%, all rows 5.1% (even spread 5.0%)
+  by source host: 10 with >= 1,000 rows; clearly differ: 4 more, 1 less
+    192.168.50.6                  33,940 rows     3,165 flagged (  9.33%,  31.4% of flagged)  vs rest 949.03 [911.18, 988.44], +9.32 [+9.01, +9.63]  CLEARLY DIFFERS
+    192.168.50.8                  29,069 rows     2,812 flagged (  9.67%,  27.9% of flagged)  vs rest 936.73 [898.22, 976.89], +9.66 [+9.33, +10.01]  CLEARLY DIFFERS
+    192.168.50.9                  11,536 rows     2,308 flagged ( 20.01%,  22.9% of flagged)  vs rest 1812.21 [1736.41, 1891.32], +20.00 [+19.28, +20.74]  CLEARLY DIFFERS
+  by destination host: 12 with >= 1,000 rows; clearly differ: 1 more, 0 less
+    74.208.236.171                 7,200 rows       909 flagged ( 12.62%,   9.0% of flagged)  vs rest 969.21 [909.02, 1033.39], +12.61 [+11.86, +13.40]  CLEARLY DIFFERS
+    192.168.50.9                   4,956 rows        36 flagged (  0.73%,   0.4% of flagged)  vs rest 50.92 [36.75, 70.55], +0.71 [+0.51, +0.99]
+    192.168.50.6                   6,290 rows        30 flagged (  0.48%,   0.3% of flagged)  vs rest 33.41 [23.37, 47.77], +0.46 [+0.32, +0.67]
+  by source network: 5 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.50.0                 116,810 rows     9,960 flagged (  8.53%,  98.8% of flagged)  vs rest 49140.74 [41109.83, 58740.51], +8.53 [+8.37, +8.69]  CLEARLY DIFFERS
+    74.208.236.0                   2,264 rows         9 flagged (  0.40%,   0.1% of flagged)  vs rest 27.79 [14.48, 53.36], +0.38 [+0.19, +0.74]
+    172.16.0.0                70,289,460 rows         5 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.00, 0.00], -7.29 [-7.43, -7.16]  CLEARLY DIFFERS
+  by destination network: 17 with >= 1,000 rows; clearly differ: 11 more, 1 less
+    172.217.10.0                   5,935 rows       980 flagged ( 16.51%,   9.7% of flagged)  vs rest 1277.54 [1202.20, 1357.60], +16.50 [+15.58, +17.47]  CLEARLY DIFFERS
+    74.208.236.0                   7,200 rows       909 flagged ( 12.62%,   9.0% of flagged)  vs rest 969.21 [909.02, 1033.39], +12.61 [+11.86, +13.40]  CLEARLY DIFFERS
+    172.217.12.0                   2,832 rows       512 flagged ( 18.08%,   5.1% of flagged)  vs rest 1330.43 [1227.01, 1442.56], +18.07 [+16.69, +19.53]  CLEARLY DIFFERS
+
+v6_zero_flags (over TCP rows): 0 of 7,027,114 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  Syn                              6,467,819         0   0.00%          -   92.0%       1.00 [0.00, 0.57], +0.00 [-0.01, +0.00]       1.00 [0.00, 4.36], +0.00 [-0.00, +0.00]
+  UDP-lag                            317,379         0   0.00%          -    4.5%      1.00 [0.00, 11.68], +0.00 [-0.01, +0.00]    1.00 [0.42, 1065.51], +0.00 [-0.00, +0.00]
+  TFTP                               156,740         0   0.00%          -    2.2%      1.00 [0.01, 23.64], +0.00 [-0.01, +0.00]    1.00 [0.87, 2209.18], +0.00 [-0.00, +0.00]
+  BENIGN                              73,526         0   0.00%          -    1.0%                                                  1.00 [1.88, 4766.43], +0.00 [-0.00, +0.01]
+  DrDoS_NTP                            3,716         0   0.00%          -    0.1%     1.00 [0.39, 996.85], +0.00 [-0.01, +0.10]  1.00 [37.50, 95220.81], +0.00 [-0.00, +0.10]
+  DrDoS_DNS                            1,301         0   0.00%          -    0.0%    1.00 [1.12, 2845.14], +0.00 [-0.01, +0.29]  1.00 [107.11, 271867.03], +0.00 [-0.00, +0.29]
+  DrDoS_SNMP                           1,252         0   0.00%          -    0.0%    1.00 [1.16, 2956.36], +0.00 [-0.01, +0.31]  1.00 [111.30, 282496.52], +0.00 [-0.00, +0.31]
+  DrDoS_UDP                            1,142         0   0.00%          -    0.0%    1.00 [1.28, 3240.75], +0.00 [-0.01, +0.34]  1.00 [122.01, 309676.60], +0.00 [-0.00, +0.34]
+  DrDoS_NetBIOS                          910         0   0.00%          -    0.0%                                                                                            
+  Portmap                                534         0   0.00%          -    0.0%                                                                                            
+  DrDoS_SSDP                             479         0   0.00%          -    0.0%                                                                                            
+  WebDDoS                                439         0   0.00%          -    0.0%                                                                                            
+  DrDoS_MSSQL                            434         0   0.00%          -    0.0%                                                                                            
+  DrDoS_LDAP                             369         0   0.00%          -    0.0%                                                                                            
+  NetBIOS                                324         0   0.00%          -    0.0%                                                                                            
+  MSSQL                                  286         0   0.00%          -    0.0%                                                                                            
+  LDAP                                   186         0   0.00%          -    0.0%                                                                                            
+  UDPLag                                 154         0   0.00%          -    0.0%                                                                                            
+  UDP                                    124         0   0.00%          -    0.0%                                                                                            
+
+iat_ts: 0 of 70,427,637 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs BENIGN: RR, RD (points)                      vs rest: RR, RD (points)
+  TFTP                            20,082,580         0   0.00%          -   28.5%       1.00 [0.00, 0.29], +0.00 [-0.00, +0.00]     1.00 [0.05, 126.35], +0.00 [-0.00, +0.00]
+  Syn                              6,473,789         0   0.00%          -    9.2%       1.00 [0.00, 0.89], +0.00 [-0.00, +0.00]     1.00 [0.20, 497.90], +0.00 [-0.00, +0.00]
+  MSSQL                            5,787,453         0   0.00%          -    8.2%       1.00 [0.00, 0.99], +0.00 [-0.00, +0.00]     1.00 [0.22, 562.92], +0.00 [-0.00, +0.00]
+  DrDoS_SNMP                       5,159,870         0   0.00%          -    7.3%       1.00 [0.00, 1.11], +0.00 [-0.00, +0.00]     1.00 [0.25, 637.52], +0.00 [-0.00, +0.00]
+  DrDoS_DNS                        5,071,011         0   0.00%          -    7.2%       1.00 [0.00, 1.13], +0.00 [-0.00, +0.00]     1.00 [0.26, 649.58], +0.00 [-0.00, +0.00]
+  DrDoS_MSSQL                      4,522,492         0   0.00%          -    6.4%       1.00 [0.00, 1.27], +0.00 [-0.00, +0.00]     1.00 [0.29, 734.47], +0.00 [-0.00, +0.00]
+  DrDoS_NetBIOS                    4,093,279         0   0.00%          -    5.8%       1.00 [0.00, 1.40], +0.00 [-0.00, +0.00]     1.00 [0.32, 816.77], +0.00 [-0.00, +0.00]
+  UDP                              3,867,155         0   0.00%          -    5.5%       1.00 [0.00, 1.48], +0.00 [-0.00, +0.00]     1.00 [0.34, 867.48], +0.00 [-0.00, +0.00]
+  NetBIOS                          3,657,497         0   0.00%          -    5.2%       1.00 [0.00, 1.57], +0.00 [-0.00, +0.00]     1.00 [0.36, 920.09], +0.00 [-0.00, +0.00]
+  DrDoS_UDP                        3,134,645         0   0.00%          -    4.5%       1.00 [0.00, 1.83], +0.00 [-0.00, +0.00]    1.00 [0.43, 1081.97], +0.00 [-0.00, +0.00]
+  DrDoS_SSDP                       2,610,611         0   0.00%          -    3.7%       1.00 [0.00, 2.20], +0.00 [-0.00, +0.00]    1.00 [0.52, 1309.27], +0.00 [-0.00, +0.00]
+  DrDoS_LDAP                       2,179,930         0   0.00%          -    3.1%       1.00 [0.00, 2.63], +0.00 [-0.00, +0.00]    1.00 [0.62, 1577.90], +0.00 [-0.00, +0.00]
+  LDAP                             1,915,122         0   0.00%          -    2.7%       1.00 [0.00, 3.00], +0.00 [-0.00, +0.00]    1.00 [0.71, 1803.05], +0.00 [-0.00, +0.00]
+  DrDoS_NTP                        1,202,642         0   0.00%          -    1.7%       1.00 [0.00, 4.77], +0.00 [-0.00, +0.00]    1.00 [1.14, 2901.08], +0.00 [-0.00, +0.00]
+  UDP-lag                            366,461         0   0.00%          -    0.5%      1.00 [0.01, 15.66], +0.00 [-0.00, +0.00]    1.00 [3.79, 9635.68], +0.00 [-0.00, +0.00]
+  Portmap                            186,960         0   0.00%          -    0.3%      1.00 [0.01, 30.69], +0.00 [-0.00, +0.00]   1.00 [7.45, 18935.24], +0.00 [-0.00, +0.00]
+  BENIGN                             113,828         0   0.00%          -    0.2%                                                1.00 [12.26, 31132.95], +0.00 [-0.00, +0.00]
+  UDPLag                               1,873         0   0.00%          -    0.0%    1.00 [1.21, 3060.57], +0.00 [-0.00, +0.20]  1.00 [745.83, 1893576.23], +0.00 [-0.00, +0.20]
+  WebDDoS                                439         0   0.00%          -    0.0%                                                                                            

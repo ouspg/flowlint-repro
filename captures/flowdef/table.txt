@@ -1,0 +1,168 @@
+== 1 normal close (8 packets: handshake, request, reply, FIN/ACK each way, final ACK)
+   V3              4+2, 1+1r
+   V4              4+3
+   V4+             4+3
+   H               5+3
+   H+              5+3
+   Py              6+3
+   NFM             5+3
+   NTL             4+3, 1+0
+   NTL 120 s       4+3, 1+0
+   nfstream        5+3
+   Argus           5+3
+   Zeek            5+3
+   zeek-flowmeter  5+3
+== 2 RST close (6 packets: handshake, request, reply, RST from the server)
+   V3              3+3
+   V4              3+3
+   V4+             3+3
+   H               3+3
+   H+              3+3
+   Py              4+3
+   NFM             3+3
+   NTL             3+3
+   NTL 120 s       3+3
+   nfstream        3+3
+   Argus           3+3
+   Zeek            3+3
+   zeek-flowmeter  3+3
+== 3 SYN retries (3 x (SYN, RST/ACK) on the same 5-tuple, 1 s apart)
+   V3              3+3
+   V4              1+1, 1+1, 1+1
+   V4+             1+1, 1+1, 1+1
+   H               1+1, 1+1, 1+1
+   H+              1+1, 1+1, 1+1
+   Py              4+3
+   NFM             1+1, 1+1, 1+1
+   NTL             1+1, 1+1, 1+1
+   NTL 120 s       1+1, 1+1, 1+1
+   nfstream        3+3
+   Argus           3+3
+   Zeek            1+1, 1+1, 1+1
+   zeek-flowmeter  1+1, 1+1, 1+1
+== 4 lone SYN (1 packet)
+   V3              none
+   V4              none
+   V4+             none
+   H               1+0
+   H+              1+0
+   Py              2+0
+   NFM             1+0
+   NTL             1+0
+   NTL 120 s       1+0
+   nfstream        1+0
+   Argus           1+0
+   Zeek            1+0
+   zeek-flowmeter  1+0
+== 5 lone UDP datagram (1 packet)
+   V3              none
+   V4              none
+   V4+             none
+   H               1+0
+   H+              1+0
+   Py              2+0
+   NFM             1+0
+   NTL             none
+   NTL 120 s       none
+   nfstream        1+0
+   Argus           1+0
+   Zeek            1+0
+   zeek-flowmeter  1+0
+== 6 UDP pair, again after 200 s (2 + 2 packets, 200 s apart, same 5-tuple)
+   V3              1+1, 1+1
+   V4              1+1, 1+1
+   V4+             1+1, 1+1
+   H               1+1, 1+1
+   H+              1+1, 1+1
+   Py              3+1, 2+0r
+   NFM             1+1, 1+1
+   NTL             none
+   NTL 120 s       none
+   nfstream        1+1, 1+1
+   Argus           2+2
+   Zeek            1+1, 1+1
+   zeek-flowmeter  1+1, 1+1
+== 7 300 s, exchange every 30 s (3 + 10 x 2 + 3 = 26 packets over 300 s)
+   V3              6+5, 5+4, 3+1, 1+1r
+   V4              6+5, 5+4, 3+2
+   V4+             6+5, 5+4, 3+2
+   H               6+5, 5+4, 3+3
+   H+              6+5, 5+4, 3+3
+   Py              8+5, 6+5r, 3+2r
+   NFM             6+5, 5+4, 3+3
+   NTL             13+12, 1+0
+   NTL 120 s       6+5, 5+4, 2+3r, 0+1
+   nfstream        14+12
+   Argus           14+12
+   Zeek            14+12
+   zeek-flowmeter  14+12
+== 8 400 s idle gap (3 + 2, silence 400 s, 2 + 3 = 10 packets)
+   V3              3+2, 2+1, 1+1r
+   V4              3+2, 2+2
+   V4+             3+2, 2+2
+   H               3+2, 3+2
+   H+              3+2, 3+2
+   Py              4+2, 4+2
+   NFM             3+2, 3+2
+   NTL             5+4, 1+0
+   NTL 120 s       3+2, 2+2, 1+0
+   nfstream        3+2, 3+2
+   Argus           6+4
+   Zeek            3+2, 3+2
+   zeek-flowmeter  3+2, 3+2
+== 9 mid-stream, server first (server data, client data, server data, client ACK (4 packets))
+   V3              2+2r
+   V4              2+2r
+   V4+             2+2r
+   H               2+2r
+   H+              2+2r
+   Py              3+2r
+   NFM             2+2r
+   NTL             2+2r
+   NTL 120 s       2+2r
+   nfstream        2+2r
+   Argus           2+2r
+   Zeek            2+2r
+   zeek-flowmeter  2+2r
+== 10 across two capture files (3 + 4 x 2 + 1 | 1 + 2 x 2 + 3 = 20 packets, cut at 600 s)
+   V3              7+5, 3+3r, 1+1r
+   V4              7+5, 3+3r, 1+1r
+   V4+             7+5, 3+3r, 1+1r
+   H               7+5, 4+4r
+   H+              7+5, 4+4r
+   Py              8+5, 5+4r
+   NFM             7+5, 4+4r
+   NTL             7+5, 4+3r, 0+1
+   NTL 120 s       7+5, 4+3r, 0+1
+   nfstream        7+5, 4+4r
+   Argus           7+5, 4+4r
+   Zeek            7+5, 4+4r
+   zeek-flowmeter  7+5, 4+4r
+== 11 ICMP echo x3 (3 x (request, reply), id 7, seq 1-3, 1 s apart)
+   V3              3+3
+   V4              3+3
+   V4+             3+3
+   H               3+3
+   H+              3+3
+   Py              none
+   NFM             3+3
+   NTL             none
+   NTL 120 s       none
+   nfstream        3+3
+   Argus           3+3
+   Zeek            3+3
+   zeek-flowmeter  3+3
+== 12 normal close, IPv6 (as case 1, over IPv6)
+   V3              none
+   V4              5+3
+   V4+             4+3
+   H               none
+   H+              5+3
+   Py              none
+   NFM             none
+   NTL             none
+   NTL 120 s       none
+   nfstream        5+3
+   Argus           5+3
+   Zeek            5+3
+   zeek-flowmeter  5+3

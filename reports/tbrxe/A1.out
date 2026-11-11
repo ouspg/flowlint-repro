@@ -1,0 +1,81 @@
+== Friday-WorkingHours
+   File encapsulation:  ether
+   Packet size limit:   file hdr: (not set)
+   Number of packets:   9997874
+   Data size:           8507404084 bytes
+   Capture duration:    28981.569980 seconds
+   Number of packets = 9997874
+   conn proto icmp     IPv4 149
+   conn proto tcp      IPv4 350464
+   conn proto udp      IPv4 196182
+   conn proto unknown_transport IPv4 2
+   conn proto icmp     IPv6 29
+   conn proto udp      IPv6 515
+   VLAN fields: none in conn.log (no tagged connection)
+   tunnel.log: none
+   weird (all names): bad_HTTP_request 60451, data_before_established 1185, inflate_failed 996, possible_split_routing 993, window_recision 631, netlogon_dce_rpc_auth_type 50, bad_TCP_checksum 14, data_after_reset 13, unescaped_%_in_URI 5, dnp3_corrupt_header_checksum 5, SYN_after_reset 3, above_hole_data_without_any_acks 3, partial_escape_at_end_of_URI 2, double_%_in_URI 2, HTTP_excessive_pipelining 2, fragment_overlap 2, line_terminated_with_single_CR 2, bad_UDP_checksum 1, FIN_advanced_last_seq 1, HTTP_obsolete_line_folding 1, openssl_ocsp_response_parse_error 1, illegal_%_at_end_of_URI 1
+   logs: analyzer conn dce_rpc dns files ftp http kerberos ldap ldap_search ntlm ntp ocsp packet_filter pe smb_files smb_mapping ssh ssl weird x509
+== Monday-WorkingHours
+   File encapsulation:  ether
+   Packet size limit:   file hdr: (not set)
+   Number of packets:   11709971
+   Data size:           10433095588 bytes
+   Capture duration:    29135.874581 seconds
+   Number of packets = 11709971
+   conn proto icmp     IPv4 86
+   conn proto tcp      IPv4 139888
+   conn proto udp      IPv4 234829
+   conn proto icmp     IPv6 66
+   conn proto udp      IPv6 532
+   VLAN fields: none in conn.log (no tagged connection)
+   tunnel.log: none
+   weird (all names): possible_split_routing 1274, inflate_failed 1110, window_recision 909, netlogon_dce_rpc_auth_type 45, data_before_established 21, bad_TCP_checksum 13, TCP_ack_underflow_or_misorder 11, data_after_reset 8, line_terminated_with_single_CR 8, bad_HTTP_request 6, dnp3_corrupt_header_checksum 4, unescaped_%_in_URI 3, partial_escape_at_end_of_URI 3, fragment_overlap 3, double_%_in_URI 2, TCP_seq_underflow_or_misorder 2, HTTP_version_mismatch 2, HTTP_excessive_pipelining 2, bad_UDP_checksum 1, dnp3_header_lacks_magic 1, HTTP_obsolete_line_folding 1, FIN_advanced_last_seq 1
+   logs: analyzer conn dce_rpc dns files ftp http kerberos ldap ldap_search ntlm ntp ocsp packet_filter pe smb_files smb_mapping ssh ssl websocket weird x509
+== Thursday-WorkingHours
+   File encapsulation:  ether
+   Packet size limit:   file hdr: (not set)
+   Number of packets:   9322025
+   Data size:           7992634369 bytes
+   Capture duration:    29145.871747 seconds
+   Number of packets = 9322025
+   conn proto icmp     IPv4 140
+   conn proto tcp      IPv4 172870
+   conn proto udp      IPv4 190248
+   conn proto icmp     IPv6 57
+   conn proto udp      IPv6 443
+   VLAN fields: none in conn.log (no tagged connection)
+   tunnel.log: none
+   weird (all names): possible_split_routing 1525, inflate_failed 988, window_recision 736, netlogon_dce_rpc_auth_type 86, active_connection_reuse 56, bad_SYN_ack 56, premature_connection_reuse 39, baroque_SYN 39, TCP_ack_underflow_or_misorder 37, invalid_http_09_request_method 20, TCP_seq_underflow_or_misorder 18, HTTP_excessive_pipelining 17, bad_TCP_checksum 14, data_before_established 11, SSH_version_mismatch 8, HTTP_version_mismatch 7, dnp3_corrupt_header_checksum 6, data_after_reset 5, unknown_HTTP_method 4, connection_originator_SYN_ack 3, SYN_inside_connection 3, above_hole_data_without_any_acks 2, openssl_ocsp_response_parse_error 2, fragment_overlap 2, FIN_advanced_last_seq 2, HTTP_obsolete_line_folding 1, SSH_max_packet_length_exceeded 1, bad_UDP_checksum 1
+   logs: analyzer conn dce_rpc dns files ftp http kerberos ldap ldap_search mqtt_connect ntlm ntp ocsp packet_filter pe smb_files smb_mapping ssh ssl websocket weird x509
+== Tuesday-WorkingHours
+   File encapsulation:  ether
+   Packet size limit:   file hdr: (not set)
+   Number of packets:   11551954
+   Data size:           10663803030 bytes
+   Capture duration:    29218.712676 seconds
+   Number of packets = 11551954
+   conn proto icmp     IPv4 127
+   conn proto tcp      IPv4 113718
+   conn proto udp      IPv4 208831
+   conn proto icmp     IPv6 55
+   conn proto udp      IPv6 600
+   VLAN fields: none in conn.log (no tagged connection)
+   tunnel.log: none
+   weird (all names): inflate_failed 1023, possible_split_routing 979, window_recision 683, netlogon_dce_rpc_auth_type 54, data_before_established 28, bad_TCP_checksum 13, TCP_ack_underflow_or_misorder 12, data_after_reset 9, line_terminated_with_single_CR 8, above_hole_data_without_any_acks 6, bad_HTTP_request 4, HTTP_excessive_pipelining 3, fragment_overlap 2, unescaped_%_in_URI 2, SYN_seq_jump 1, bad_UDP_checksum 1, dnp3_corrupt_header_checksum 1, active_connection_reuse 1, TCP_seq_underflow_or_misorder 1, illegal_%_at_end_of_URI 1, openssl_ocsp_response_parse_error 1
+   logs: analyzer conn dce_rpc dns files ftp http kerberos ldap ldap_search ntlm ntp ocsp packet_filter pe smb_files smb_mapping ssh ssl websocket weird x509
+== Wednesday-workingHours
+   File encapsulation:  ether
+   Packet size limit:   file hdr: (not set)
+   Number of packets:   13788878
+   Data size:           12960792765 bytes
+   Capture duration:    30457.696353 seconds
+   Number of packets = 13788878
+   conn proto icmp     IPv4 27
+   conn proto tcp      IPv4 297774
+   conn proto udp      IPv4 211029
+   conn proto icmp     IPv6 23
+   conn proto udp      IPv6 525
+   VLAN fields: none in conn.log (no tagged connection)
+   tunnel.log: none
+   weird (all names): active_connection_reuse 13094, data_before_established 2062, possible_split_routing 1827, unknown_HTTP_method 1211, inflate_failed 870, window_recision 777, SYN_after_close 275, TCP_ack_underflow_or_misorder 146, netlogon_dce_rpc_auth_type 36, bad_TCP_checksum 14, data_after_reset 9, above_hole_data_without_any_acks 7, unescaped_%_in_URI 5, line_terminated_with_single_CR 3, partial_escape_at_end_of_URI 3, inappropriate_FIN 3, HTTP_excessive_pipelining 2, dnp3_corrupt_header_checksum 2, bad_HTTP_request 2, openssl_ocsp_response_parse_error 2, TCP_seq_underflow_or_misorder 1, connection_originator_SYN_ack 1, SYN_after_reset 1, double_%_in_URI 1, FIN_advanced_last_seq 1, fragment_overlap 1, bad_UDP_checksum 1, illegal_%_at_end_of_URI 1
+   logs: analyzer conn dce_rpc dns files ftp http kerberos ldap ldap_search mqtt_connect ntlm ntp ocsp packet_filter pe smb_files smb_mapping ssh ssl websocket weird x509

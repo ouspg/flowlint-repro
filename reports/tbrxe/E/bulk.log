@@ -1,0 +1,16 @@
+d99-default Monday-WorkingHours rc=0 rc=0 wall=6070.772 user=185.659 sys=14.660 maxrss_kb=6930536 cg_peak=16224342016 rows=288681
+v1-shipped Monday-WorkingHours rc=0 rc=0 wall=5383.176 user=187.916 sys=15.250 maxrss_kb=7388216 cg_peak=14471786496 rows=289194
+v1-default Monday-WorkingHours rc=0 rc=0 wall=5391.710 user=187.292 sys=14.398 maxrss_kb=7312832 cg_peak=14344810496 rows=288682
+d99-default Tuesday-WorkingHours rc=0 rc=0 wall=4695.840 user=175.412 sys=12.027 maxrss_kb=5461096 cg_peak=11396648960 rows=227463
+v1-shipped Tuesday-WorkingHours rc=0 rc=0 wall=3990.656 user=168.004 sys=11.066 maxrss_kb=5225752 cg_peak=12019068928 rows=228116
+v1-default Tuesday-WorkingHours rc=0 rc=0 wall=4016.919 user=166.612 sys=11.801 maxrss_kb=5257580 cg_peak=12023881728 rows=227463
+d99-default Wednesday-workingHours rc=0 rc=0 wall=11619.016 user=238.938 sys=20.689 maxrss_kb=7355152 cg_peak=12320858112 rows=575898
+v1-shipped Wednesday-workingHours rc=0 rc=0 wall=10615.799 user=235.724 sys=18.205 maxrss_kb=6989248 cg_peak=14544064512 rows=581297
+v1-default Wednesday-workingHours rc=0 rc=0 wall=10472.590 user=236.870 sys=19.614 maxrss_kb=6455576 cg_peak=13691715584 rows=575898
+d99-default Thursday-WorkingHours rc=0 rc=0 wall=4402.914 user=142.399 sys=11.641 maxrss_kb=5803932 cg_peak=9699471360 rows=293434
+v1-shipped Thursday-WorkingHours rc=0 rc=0 wall=3916.727 user=131.323 sys=11.398 maxrss_kb=5849692 cg_peak=11334266880 rows=293658
+v1-default Thursday-WorkingHours rc=0 rc=0 wall=3905.644 user=130.481 sys=11.834 maxrss_kb=5827968 cg_peak=11141603328 rows=293434
+d99-default Friday-WorkingHours rc=0 rc=0 wall=5802.232 user=150.275 sys=13.417 maxrss_kb=6190120 cg_peak=10158977024 rows=450550
+v1-shipped Friday-WorkingHours rc=0 rc=0 wall=5274.724 user=146.496 sys=12.546 maxrss_kb=5924424 cg_peak=12241080320 rows=450802
+v1-default Friday-WorkingHours rc=0 rc=0 wall=5299.721 user=142.939 sys=12.657 maxrss_kb=5704080 cg_peak=12311347200 rows=450550
+DONE

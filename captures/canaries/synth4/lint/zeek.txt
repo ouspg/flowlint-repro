@@ -1,0 +1,6 @@
+dataset: zeek
+lineage: Zeek conn log
+mapped:  0/26 columns
+  clean  file_boundaries          0/11                 
+  clean  capture_loss             3731/431290          0.87% of TCP connections have sequence gaps
+  info   direction_guessed        40236/431290         9.33% of TCP connections flipped by heuristic

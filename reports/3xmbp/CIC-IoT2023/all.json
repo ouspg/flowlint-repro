@@ -1,0 +1,203 @@
+{
+ "dataset": "CIC-IoT2023",
+ "lineage": "not CICFlowMeter-like",
+ "mapped": {},
+ "results": [
+  {
+   "check": "ipv6_present",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)"
+  },
+  {
+   "check": "ipv6_zero_flags",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "ipv6_protocol_0",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "infinite_rates",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "offload_frames",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "inferred_flow_timeout",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "timestamp_resolution",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "file_boundaries",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "timeout_splits",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "flow_id_order",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "disordered_input",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "ipv4_frames_as_ipv6",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "12_unsupported_traffic",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter"
+  },
+  {
+   "check": "split_after_first_fin",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "split_syn_retries",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "tcp_flag_counts",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "first_packet_twice",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "single_packet_flows_missing",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "time_and_length_units",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "17_post_processing",
+   "verdict": "error",
+   "affected": null,
+   "total": null,
+   "detail": "IO Error: Cannot open file \"reserve/ciciot2023/CSV/DDoS-RSTFINFLOOD/DDoS-RSTFINFlood2.pcap.csv\": Too many open files"
+  },
+  {
+   "check": "timestamp_format",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "csv_format",
+   "verdict": "fire",
+   "affected": 3,
+   "total": 309,
+   "detail": "DoS-UDP_Flood7.pcap.csv: 1 lines with a field count other than the header's 39, first at line 175921; DoS-UDP_Flood8.pcap.csv: 1 lines with a field count other than the header's 39, first at line 160836; DoS-UDP_Flood9.pcap.csv: 1 lines with a field count other than the header's 39, first at line 125553. Line endings by file: LF 309"
+  },
+  {
+   "check": "rows_dropped_by_reader",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 46776700,
+   "detail": "46776700 data lines in the files, 46776700 rows read (0 blank lines)"
+  },
+  {
+   "check": "spreadsheet_row_cap",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 309,
+   "detail": "0 of 309 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)"
+  },
+  {
+   "check": "timestamps_out_of_range",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "icmp_missing",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "ipv6_milliseconds",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  },
+  {
+   "check": "ipv6_udp_header_length",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "lineage is not CICFlowMeter: this check assumes its column meanings"
+  }
+ ]
+}

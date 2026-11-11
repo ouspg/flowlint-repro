@@ -1,0 +1,6 @@
+# NetFlowMeter (DefenceTechSecurity, C#, MIT) v1.1 at 2b8b26e, built with the .NET 8 SDK
+# container; this image adds GNU time for resource measurement.
+FROM mcr.microsoft.com/dotnet/runtime:8.0
+RUN apt-get update && apt-get install -y --no-install-recommends time && rm -rf /var/lib/apt/lists/*
+COPY bin /opt/nfm
+ENTRYPOINT ["dotnet", "/opt/nfm/NetFlowMeter.Cli.dll"]

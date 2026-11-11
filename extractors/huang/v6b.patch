@@ -1,0 +1,487 @@
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/ifm/Cmd.java hhp2/src/main/java/cic/cs/unb/ca/ifm/Cmd.java
+--- hh/src/main/java/cic/cs/unb/ca/ifm/Cmd.java	2026-10-31 17:48:19.482848665 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/ifm/Cmd.java	2026-11-01 18:51:17.546409866 +0200
+@@ -73,7 +73,9 @@
+             readPcapDir(in,outPath,flowTimeout,activityTimeout);
+         } else {
+ 
+-            if (!SwingUtils.isPcapFile(in)) {
++            // Content sniffing reads from the input, which would consume the head of a
++            // FIFO or stdin; only regular files are checked.
++            if (in.isFile() && !SwingUtils.isPcapFile(in)) {
+                 logger.info("Please select pcap file!");
+             } else {
+                 logger.info("CICFlowMeter received 1 pcap file");
+@@ -122,8 +124,9 @@
+         }
+ 
+         FlowGenerator flowGen = new FlowGenerator(true, flowTimeout, activityTimeout);
+-        flowGen.addFlowListener(new FlowListener(fileName,outPath));
+-        boolean readIP6 = false;
++        FlowListener listener = new FlowListener(fileName,outPath);
++        flowGen.addFlowListener(listener);
++        boolean readIP6 = true;
+         boolean readIP4 = true;
+         PacketReader packetReader = new PacketReader(inputFile, readIP4, readIP6);
+ 
+@@ -175,9 +178,10 @@
+             i++;
+         }
+ 
+-        flowGen.dumpLabeledCurrentFlow(saveFileFullPath.getPath(), FlowFeature.getHeader());
++        flowGen.flushCurrentFlows();
++        listener.close();
+ 
+-        long lines = SwingUtils.countLines(saveFileFullPath.getPath());
++        long lines = listener.cnt;
+ 
+         System.out.println(String.format("%s is done. total %d flows ",fileName,lines));
+         System.out.println(String.format("Packet stats: Total=%d,Valid=%d,Discarded=%d",nTotal,nValid,nDiscarded));
+@@ -196,31 +200,42 @@
+     }
+ 
+     static class FlowListener implements FlowGenListener {
+-
+-        private String fileName;
+-
+-        private String outPath;
+-
+-        private long cnt;
++        private final java.io.Writer out;
++        long cnt;
+ 
+         public FlowListener(String fileName, String outPath) {
+-            this.fileName = fileName;
+-            this.outPath = outPath;
++            try {
++                boolean gzip = Boolean.getBoolean("cic.gzip");
++                java.io.OutputStream file = new java.io.FileOutputStream(
++                        outPath + fileName + FlowMgr.FLOW_SUFFIX + (gzip ? ".gz" : ""));
++                out = new java.io.BufferedWriter(new java.io.OutputStreamWriter(
++                        gzip ? new java.util.zip.GZIPOutputStream(file, 1 << 20) : file), 1 << 20);
++                out.write(FlowFeature.getHeader());
++                out.write("\n");
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
+         }
+ 
+         @Override
+         public void onFlowGenerated(BasicFlow flow) {
++            try {
++                out.write(flow.dumpFlowBasedFeaturesEx());
++                out.write("\n");
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
++            if (++cnt % 1000000 == 0) {
++                System.out.println(String.format("%d flows", cnt));
++            }
++        }
+ 
+-            String flowDump = flow.dumpFlowBasedFeaturesEx();
+-            List<String> flowStringList = new ArrayList<>();
+-            flowStringList.add(flowDump);
+-            InsertCsvRow.insert(FlowFeature.getHeader(),flowStringList,outPath,fileName+ FlowMgr.FLOW_SUFFIX);
+-
+-            cnt++;
+-
+-            String console = String.format("%s -> %d flows \r", fileName,cnt);
+-
+-            System.out.print(console);
++        void close() {
++            try {
++                out.close();
++            } catch (java.io.IOException e) {
++                throw new RuntimeException(e);
++            }
+         }
+     }
+ 
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java	2026-10-31 17:48:30.104300364 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java	2026-11-01 18:51:17.547783800 +0200
+@@ -180,8 +180,8 @@
+ 
+ 
+     public void initParameters() {
+-        this.forward = new ArrayList<BasicPacketInfo>();
+-        this.backward = new ArrayList<BasicPacketInfo>();
++        this.forward = new PacketCounter();
++        this.backward = new PacketCounter();
+         this.flowIAT = new SummaryStatistics();
+         this.forwardIAT = new SummaryStatistics();
+         this.backwardIAT = new SummaryStatistics();
+@@ -215,7 +215,7 @@
+         this.bwdSegHeaderLenMin = 0L;
+         this.cumulativeConnectionDuration = 0L;
+         this.tcpFlowState = null;
+-        this.tcpPacketsSeen = new HashSet<TcpRetransmissionDTO>();
++        this.tcpPacketsSeen = new RecentTcpPackets();
+     }
+ 
+     public void firstPacket(BasicPacketInfo packet) {
+@@ -1433,8 +1433,11 @@
+         dump.append(getDstPort()).append(separator);                                //5
+         dump.append(getProtocol().val).append(separator);                                //6
+ 
+-        String starttime = DateFormatter.convertEpochTimestamp2String(flowStartTime);
+-        dump.append(starttime).append(separator);                                    //7
++        if (EPOCH_MICROS) {
++            dump.append(flowStartTime).append(separator);
++        } else {
++            dump.append(DateFormatter.convertEpochTimestamp2String(flowStartTime)).append(separator);
++        }                                    //7
+ 
+         long flowDuration = flowLastSeen - flowStartTime;
+         dump.append(flowDuration).append(separator);                                //8
+@@ -1630,6 +1633,16 @@
+ 
+         return dump.toString();
+     }
++
++    private static final boolean EPOCH_MICROS = Boolean.getBoolean("cic.epochMicros");
++
++    /** Counts packets instead of storing them: every feature only uses size(). */
++    private static final class PacketCounter extends java.util.AbstractList<BasicPacketInfo> {
++        private int n;
++        @Override public boolean add(BasicPacketInfo p) { n++; return true; }
++        @Override public int size() { return n; }
++        @Override public BasicPacketInfo get(int i) { throw new UnsupportedOperationException("packets are not stored"); }
++    }
+ }
+ 
+ class MutableInt {
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java	2026-10-31 17:48:19.483286672 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java	2026-11-01 18:51:17.548672393 +0200
+@@ -64,6 +64,114 @@
+         finishedFlowCount = 0;
+     }
+ 
++    private static final boolean SWEEP = Boolean.parseBoolean(System.getProperty("cic.sweep", "true"));
++    private static final long SWEEP_EVERY_US = 10000000L;
++    private static final long SWEEP_IDLE_US = RecentTcpPackets.WINDOW_US;
++    private static final long TCP_STUB_IDLE_US = 3600000000L;
++    private long lastSweep = 0L;
++    private final HashMap<String, Stub> stubs = new HashMap<>();
++
++    /** What the next packet of a written-out TCP/UDP flow continues from. */
++    private static final class Stub {
++        final byte[] src, dst;
++        final int srcPort, dstPort;
++        final ProtocolEnum protocol;
++        final boolean readyForTermination;
++        final long lastSeen, cumulativeDuration;
++
++        Stub(BasicFlow f) {
++            src = f.getSrc();
++            dst = f.getDst();
++            srcPort = f.getSrcPort();
++            dstPort = f.getDstPort();
++            protocol = f.getProtocol();
++            readyForTermination = f.getTcpFlowState() == TcpFlowState.READY_FOR_TERMINATION;
++            lastSeen = f.getLastSeen();
++            cumulativeDuration = f.getCumulativeConnectionDuration();
++        }
++    }
++
++    private void sweep(long now) {
++        Iterator<Map.Entry<String, BasicFlow>> it = currentFlows.entrySet().iterator();
++        while (it.hasNext()) {
++            Map.Entry<String, BasicFlow> e = it.next();
++            BasicFlow flow = e.getValue();
++            if (now - flow.getFlowStartTime() <= flowTimeOut || now - flow.getLastSeen() <= SWEEP_IDLE_US) {
++                continue;
++            }
++            // As addPacket does when the flow's next packet arrives after the timeout.
++            if (TCP_UDP_LIST_FILTER.contains(flow.getProtocol())) {
++                updateTcpUdpCxnDuration(flow);
++                stubs.put(e.getKey(), new Stub(flow));
++            }
++            if (mListener != null) {
++                mListener.onFlowGenerated(flow);
++            } else {
++                finishedFlows.put(getFlowCount(), flow);
++            }
++            it.remove();
++        }
++        Iterator<Stub> st = stubs.values().iterator();
++        while (st.hasNext()) {
++            Stub s = st.next();
++            long idle = now - s.lastSeen;
++            if ((s.protocol == ProtocolEnum.UDP && idle > flowTimeOut) || idle > TCP_STUB_IDLE_US) {
++                st.remove();
++            }
++        }
++    }
++
++    /** Rebuilds the flow addPacket's timeout branch would have created from the swept flow. */
++    private boolean resumeFromStub(BasicPacketInfo packet, long currentTimestamp) {
++        String id = packet.fwdFlowId();
++        Stub s = stubs.remove(id);
++        if (s == null) {
++            id = packet.bwdFlowId();
++            s = stubs.remove(id);
++        }
++        if (s == null) {
++            return false;
++        }
++        boolean createNewUdpFlow = s.protocol == ProtocolEnum.UDP && currentTimestamp - s.lastSeen > this.flowTimeOut;
++        if ((s.readyForTermination && packet.hasFlagSYN()) || createNewUdpFlow
++                || !TCP_UDP_LIST_FILTER.contains(packet.getProtocol())) {
++            if (packet.hasFlagSYN() && packet.hasFlagACK()) {
++                currentFlows.put(id, new BasicFlow(bidirectional, packet, packet.getDst(), packet.getSrc(), packet.getDstPort(),
++                        packet.getSrcPort(), this.flowActivityTimeOut));
++            } else {
++                currentFlows.put(id, new BasicFlow(bidirectional, packet, packet.getSrc(), packet.getDst(), packet.getSrcPort(),
++                        packet.getDstPort(), this.flowActivityTimeOut));
++            }
++        } else {
++            // The swept flow was idle past the retransmission window, so its memory would be empty by now.
++            BasicFlow newFlow = new BasicFlow(bidirectional, packet, s.src, s.dst, s.srcPort, s.dstPort,
++                    this.flowActivityTimeOut, new RecentTcpPackets());
++            newFlow.setCumulativeConnectionDuration(s.cumulativeDuration + (currentTimestamp - s.lastSeen));
++            currentFlows.put(id, newFlow);
++        }
++        return true;
++    }
++
++    /** At end of input: every open flow through the listener, as dumpLabeledCurrentFlow writes them to a file. */
++    public long flushCurrentFlows() {
++        long total = 0;
++        for (BasicFlow flow : currentFlows.values()) {
++            if (flow.packetCount() >= 1) {
++                if (TCP_UDP_LIST_FILTER.contains(flow.getProtocol())) {
++                    updateTcpUdpCxnDuration(flow);
++                }
++                if (mListener != null) {
++                    mListener.onFlowGenerated(flow);
++                } else {
++                    finishedFlows.put(getFlowCount(), flow);
++                }
++                total++;
++            }
++        }
++        currentFlows.clear();
++        return total;
++    }
++
+     public void addFlowListener(FlowGenListener listener) {
+         mListener = listener;
+     }
+@@ -76,6 +184,10 @@
+         BasicFlow flow;
+         long currentTimestamp = packet.getTimeStamp();
+         String id;
++        if (SWEEP && currentTimestamp - lastSweep > SWEEP_EVERY_US) {
++            sweep(currentTimestamp);
++            lastSweep = currentTimestamp;
++        }
+ 
+         if (this.currentFlows.containsKey(packet.fwdFlowId()) || this.currentFlows.containsKey(packet.bwdFlowId())) {
+ 
+@@ -188,7 +300,7 @@
+                     flow.setTcpFlowState(TcpFlowState.READY_FOR_TERMINATION);
+                 }
+                 currentFlows.put(id, flow);
+-            } else if (flow.getProtocol() == ProtocolEnum.ICMP) {
++            } else if (flow.getProtocol() == ProtocolEnum.ICMP || flow.getProtocol() == ProtocolEnum.ICMPV6) {
+                 // create a new flow if the icmp code and types are different
+                 if (flow.getIcmpCode() != packet.getIcmpCode() &&
+                         flow.getIcmpType() != packet.getIcmpType()) {
+@@ -216,6 +328,9 @@
+                 currentFlows.put(id, flow);
+             }
+         } else { // not part of an existing flow
++            if (resumeFromStub(packet, currentTimestamp)) {
++                return;
++            }
+ 
+             if(packet.hasFlagSYN() && packet.hasFlagACK()){
+                 currentFlows.put(packet.bwdFlowId(), new BasicFlow(bidirectional,packet,packet.getDst(),packet.getSrc(),packet.getDstPort(),
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java	2026-10-31 17:48:30.104300364 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java	2026-11-01 18:51:17.551957213 +0200
+@@ -189,19 +189,11 @@
+ 					packetInfo.setProtocol(ProtocolEnum.SCTP);
+ 			}else {
+ 
+-					Ip4.Ip4Type ip4Type = this.ipv4.typeEnum();
+-
+-					switch (ip4Type) {
+-						case IGMP:
+-							packetInfo.setProtocol(ProtocolEnum.IGMP);
+-							break;
+-						default:
+-							/** Note, we are not supporting all protocols, just the ones we are interested in, and adding
+-							    them as desired. To be considered at a future point, if we want to include a lot more protocols,
+-							    it may be a lot cleaner to just use the Ip4.Ip4Type enum directly.
+-							 */
+-							logger.debug("Currently unsupported Ip4 protocol: {} --description: {} ", ip4Type.name(), ip4Type.getDescription());
+-							break;
++					int ip4Proto = packet.getUByte(this.ipv4.getOffset() + 9);
++					if (ip4Proto == 2) {
++						packetInfo.setProtocol(ProtocolEnum.IGMP);
++					} else {
++						logger.debug("Currently unsupported Ip4 protocol: {}", ip4Proto);
+ 					}
+ 
+ 
+@@ -242,27 +234,63 @@
+ 	private BasicPacketInfo getIpv6Info(PcapPacket packet){
+ 		BasicPacketInfo packetInfo = null;
+ 		try{
+-			if(packet.hasHeader(ipv6)){
++			if(packet.hasHeader(ipv6) && (packet.getUByte(this.ipv6.getOffset()) >> 4) == 6){
+ 				packetInfo = new BasicPacketInfo(this.generator);
+ 				packetInfo.setSrc(this.ipv6.source());
+ 				packetInfo.setDst(this.ipv6.destination());
+-				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMillis());			
++				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMicros());			
+ 
+ 				// set L3 header length
+ 				// getHeaderLength() from class JHeader is in the inherited methods list of class Ip6 in the javadoc of jnetpcap
+ 				packetInfo.setPacketHeaderBytes(this.ipv6.getHeaderLength());
+ 
+-				if(packet.hasHeader(this.tcp)){						
++				int nh = this.ipv6.next();
++				int l4 = this.ipv6.getOffset() + 40;
++				for (int i = 0; i < 8 && (nh == 0 || nh == 43 || nh == 60 || nh == 44) && l4 + 8 <= packet.size(); i++) {
++					if (nh == 44) {
++						if ((packet.getUShort(l4 + 2) & 0xFFF8) != 0) break; // non-first fragment: no L4 header
++						nh = packet.getUByte(l4);
++						l4 += 8;
++					} else {
++						int next = packet.getUByte(l4);
++						l4 += (packet.getUByte(l4 + 1) + 1) * 8;
++						nh = next;
++					}
++				}
++				if (nh == 44) {
++					// Non-first fragment: jnetpcap reads its payload as a TCP/UDP header. Protocol 0
++					// and no ports, as on IPv4.
++				} else if (nh == 58 && l4 + 2 <= packet.size()) {
++					// ICMPv6 first, as on IPv4: error messages embed the original TCP/UDP header.
++					int icmpOffset = l4;
++					packetInfo.setProtocol(ProtocolEnum.ICMPV6);
++					packetInfo.setSrcPort(0);
++					packetInfo.setDstPort(0);
++					packetInfo.setIcmpType(packet.getUByte(icmpOffset));
++					packetInfo.setIcmpCode(packet.getUByte(icmpOffset + 1));
++				} else if(packet.hasHeader(this.tcp)){						
+ 					packetInfo.setSrcPort(tcp.source());
+ 					packetInfo.setDstPort(tcp.destination());
+ 					packetInfo.setPayloadBytes(tcp.getPayloadLength());
+ 					packetInfo.setHeaderBytes(tcp.getHeaderLength());
+ 					packetInfo.setProtocol(ProtocolEnum.TCP);
++					packetInfo.setTCPWindow(tcp.window());
++					packetInfo.setFlagFIN(tcp.flags_FIN());
++					packetInfo.setFlagPSH(tcp.flags_PSH());
++					packetInfo.setFlagURG(tcp.flags_URG());
++					packetInfo.setFlagSYN(tcp.flags_SYN());
++					packetInfo.setFlagACK(tcp.flags_ACK());
++					packetInfo.setFlagECE(tcp.flags_ECE());
++					packetInfo.setFlagCWR(tcp.flags_CWR());
++					packetInfo.setFlagRST(tcp.flags_RST());
++					packetInfo.setTcpRetransmissionDTO(new TcpRetransmissionDTO(
++							this.ipv6.source(), tcp.seq(), tcp.ack(), tcp.getPayloadLength(),
++							tcp.window(), packet.getCaptureHeader().timestampInMicros()));
+ 				}else if(packet.hasHeader(this.udp)){
+ 					packetInfo.setSrcPort(udp.source());
+ 					packetInfo.setDstPort(udp.destination());
+ 					packetInfo.setPayloadBytes(udp.getPayloadLength());
+-					packetInfo.setHeaderBytes(tcp.getHeaderLength());
++					packetInfo.setHeaderBytes(udp.getHeaderLength());
+ 					packetInfo.setProtocol(ProtocolEnum.UDP);
+ 				}		
+ 			}
+@@ -420,7 +448,7 @@
+ 				packetInfo = new BasicPacketInfo(idGen);
+ 				packetInfo.setSrc(protocol.getIpv6().source());
+ 				packetInfo.setDst(protocol.getIpv6().destination());
+-				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMillis());			
++				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMicros());			
+ 				
+ 				// set L3 header length
+ 				packetInfo.setPacketHeaderBytes(protocol.getIpv6().getHeaderLength());
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java	2026-10-31 17:48:19.483286672 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java	2026-11-01 18:51:17.548929940 +0200
+@@ -7,7 +7,8 @@
+     IGMP(2),
+     TCP(6),
+     UDP(17),
+-    SCTP(132);
++    SCTP(132),
++    ICMPV6(58);
+ 
+     public final int val;
+ 
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/RecentTcpPackets.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/RecentTcpPackets.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/RecentTcpPackets.java	1970-01-01 02:00:00.000000000 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/RecentTcpPackets.java	2026-11-01 18:51:17.548358854 +0200
+@@ -0,0 +1,49 @@
++package cic.cs.unb.ca.jnetpcap;
++
++import java.util.AbstractSet;
++import java.util.Iterator;
++import java.util.LinkedHashSet;
++
++/**
++ * Retransmission memory for one TCP connection, bounded to the last 300 s and 100k packets.
++ * Unbounded (a plain HashSet carried across flow continuations) it holds one entry per
++ * packet for the life of the connection. Old entries are evicted before each add, so a
++ * packet repeating one last seen more than 300 s (or 100k packets) earlier is not counted
++ * as a retransmission. At 60 s, keepalive probes (75 s apart, identical seq/ack) stopped
++ * counting as they do in the unbounded set.
++ */
++public final class RecentTcpPackets extends AbstractSet<TcpRetransmissionDTO> {
++    static final long WINDOW_US = 300000000L;
++    static final int MAX = 100000;
++    private final LinkedHashSet<TcpRetransmissionDTO> seen = new LinkedHashSet<>();
++
++    @Override
++    public boolean add(TcpRetransmissionDTO dto) {
++        long cutoff = dto.getTimestamp() - WINDOW_US;
++        Iterator<TcpRetransmissionDTO> it = seen.iterator();
++        while (it.hasNext()) {
++            TcpRetransmissionDTO old = it.next();
++            if (seen.size() >= MAX || old.getTimestamp() < cutoff) {
++                it.remove();
++            } else {
++                break;
++            }
++        }
++        return seen.add(dto);
++    }
++
++    @Override
++    public boolean contains(Object o) {
++        return seen.contains(o);
++    }
++
++    @Override
++    public Iterator<TcpRetransmissionDTO> iterator() {
++        return seen.iterator();
++    }
++
++    @Override
++    public int size() {
++        return seen.size();
++    }
++}
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/TcpRetransmissionDTO.java hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/TcpRetransmissionDTO.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/TcpRetransmissionDTO.java	2026-10-31 17:48:19.483286672 +0200
++++ hhp2/src/main/java/cic/cs/unb/ca/jnetpcap/TcpRetransmissionDTO.java	2026-11-01 18:51:17.548236382 +0200
+@@ -28,6 +28,10 @@
+         this.timestamp = timestamp;
+     }
+ 
++    public long getTimestamp() {
++        return timestamp;
++    }
++
+     @Override
+     public int hashCode() {
+         int result = 17;

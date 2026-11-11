@@ -1,0 +1,3 @@
+[submodule "flowlint"]
+	path = flowlint
+	url = https://github.com/ppietikainen/flowlint.git

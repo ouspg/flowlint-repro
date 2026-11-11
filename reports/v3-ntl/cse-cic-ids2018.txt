@@ -1,0 +1,38 @@
+dataset: cse-cic-ids2018
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/27 columns
+  fire   ipv6_present             0/7948747            no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  fire   infinite_rates           155495/16233001      rates over a zero duration: NaN 59721, infinite 95760; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 14; duration 0 in 95760 rows
+  fire   offload_frames           1325/16232942        packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 65160 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          seconds
+  clean  file_boundaries          0/34126              0 spike events (seconds >=20x median 23): at full/half hour: none; grid: none; others (traffic bursts?): none
+  fire   timeout_splits           27557/11800335       long connections cut at the 120 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)
+  info   flow_id_order            5899725/7948747      Flow ID starts with the destination on 74.22% of rows (endpoint order fixed, not the flow direction)
+  clean  disordered_input         0/16232928           0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      238313/16233001      garbage 93775 rows/2165742 pkts (0.45% of packets), other 122200 rows/1287067 pkts (0.27% of packets), tunnel 5639 rows/156228 pkts (0.03% of packets), fragment 16699 rows/138096 pkts (0.03% of packets)
+  clean  split_after_fin_exchange 0/5295644            0.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  fire   split_after_first_fin    2047350/5295644      38.7% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)
+  n/a    split_syn_retries        360582/5295644       6.8% of TCP rows are a retried connection attempt split off as its own flow
+  fire   tcp_flag_counts          11087783/11800335    SYN Flag Count 0 on 94.0% of TCP rows (address columns on some: IPv6 told apart only there)
+  clean  first_packet_twice       93181/3368961        93181 of 3368961 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/16232942           0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)
+  fire   post_processing          410707/16233001      410707 exact duplicate rows; 59 empty rows; 23.7% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              dd/MM/yyyy hh:mm:ss, no AM/PM, no hour above 12: 12-hour clock without AM/PM (CICFlowMeter V3), or data from mornings only
+  fire   csv_format               4/10                 Friday-16-02-2018_TrafficForML_CICFlowMeter.csv: header line repeated 1 times; Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv: line endings switch 1 time(s), first at line 577788 (577787 CRLF, 7370962 LF lines); Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv: header line repeated 25 times; Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv: header line repeated 33 times. Line endings by file: CRLF 1, LF 8, mixed 1
+  fire   rows_dropped_by_reader   1/16233002           16233002 data lines in the files, 16233001 rows read (0 blank lines)
+  fire   spreadsheet_row_cap      7/10                 7 of 10 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off): Friday-02-03-2018_TrafficForML_CICFlowMeter.csv, Friday-16-02-2018_TrafficForML_CICFlowMeter.csv, Friday-23-02-2018_TrafficForML_CICFlowMeter.csv, Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv, Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv, Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv, Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv
+  fire   timestamps_out_of_range  14/16232942          14 flows start more than 400 days from the median (2018-02-20): 1970-01-05 to 1970-01-12; protocols 0 14; durations -10.6 to -0.1 days
+  fire   icmp_missing             238313/16232942      0 rows with protocol 1 (ICMP), 238313 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/7804615            
+  n/a    ipv6_udp_header_length   0/0                  
+  info   number_rewritten         2399735/4052049      doubles >= 1e7: 1600735 Java (2.9999E7), 0 Python (29999000.0), 1494621 plain digits (29999000), 905114 spreadsheet or printf (1.45E+07; 905114 rounded to three or fewer significant digits), 51579 other decimals (can't say); plain digits where the extractor writes E notation (a spreadsheet or another tool): Flow Byts/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min; a spreadsheet's or printf's E+NN form (rounded where short): Flow Byts/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min; both forms (part of the rows rewritten): Flow Byts/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min
+  n/a    pandas_index                                  no saved index column
+  info   post_processing_tools    2/4                  concatenation: line endings switch in 1 files; header repeated in 3 files. spreadsheet: 7 files at a spreadsheet's row limit; doubles in plain digits where the extractor writes E notation (Flow Byts/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min); doubles as 1.45E+07 (Flow Byts/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min), 905114 of 905114 with three or fewer significant digits: rounded
+  clean  udp_present              4194294/16232942     
+  clean  iat_timestamp            0/16232928           
+  clean  time_in_features         0/199999             

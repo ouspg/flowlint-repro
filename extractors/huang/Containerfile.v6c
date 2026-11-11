@@ -1,0 +1,21 @@
+# CICFlowMeter, Huang et al. fork (helene-huang/CICFlowMeter fix/packet-segment-lengths 59fe291,
+# Engelen lineage) with patch_hh.py applied:
+# IPv6 on, no content sniffing (FIFO input), start time as epoch microseconds,
+# one buffered gzip writer, EOF flows to <name>_tail.csv. Features unchanged.
+#   podman build -t cic-hh:59fe291 -f Containerfile.cic .        (from ~/work, CICFlowMeter/ already patched)
+#   podman run --rm -v IN:/in:ro,Z -v OUT:/out:Z cic-hh:59fe291 /in/FILE /out
+FROM docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:20ec65d19fe3c6ead71140433f1c39b69e9f2d73df992e76f9e812aefa9fa1c4
+RUN apt-get update && apt-get install -y --no-install-recommends libpcap0.8 && rm -rf /var/lib/apt/lists/*
+COPY hhp3 /src
+WORKDIR /src
+RUN sh ./gradlew --no-daemon -q installDist && mkdir -p /opt/cic && cp -r build/install/*/lib /opt/cic/lib \
+ && cp jnetpcap/linux/jnetpcap-1.4.r1500/*.so /opt/cic/ && rm -rf /src /root/.gradle
+# jnetpcap links the unversioned libpcap.so, which only libpcap-dev ships.
+RUN ln -s libpcap.so.0.8 /usr/lib/x86_64-linux-gnu/libpcap.so
+ENV LD_LIBRARY_PATH=/opt/cic
+# Fixed heap: with adaptive sizing ParallelGC kept old gen at ~0.7 GB and ran ~2 full GCs/s
+# on a busy capture (flows live up to the 120 s timeout, get promoted, die old). Six JVMs share 12 cores.
+# jnetpcap 1.4 frees packet buffers (native) only via GC and calls System.gc() at its soft limit:
+# a small young gen frees them in cheap young GCs, a 1.5/2 GB native soft/hard limit keeps those
+# full GCs rare. DisableExplicitGC instead ran out of native memory within seconds.
+ENTRYPOINT ["java", "-Xms4g", "-Xmx4g", "-Xmn256m", "-XX:-UseAdaptiveSizePolicy", "-XX:ParallelGCThreads=2", "-Dcic.gzip=true", "-Dcic.epochMicros=true", "-Dnio.ms=1610612736", "-Dnio.mx=2147483648", "-Djava.library.path=/opt/cic", "-cp", "/opt/cic/lib/*", "cic.cs.unb.ca.ifm.Cmd"]

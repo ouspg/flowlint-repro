@@ -1,0 +1,20 @@
+Tuesday: published 411456 rows, Zeek 323331 connections
+clock: published + 4 h = UTC
+  assigned after the span's end: 27057
+rows assigned: 411456/411456 (100.00%)
+  unassigned by protocol: []
+TCP: 110069 connections with rows, 101716 written as more than one row, 118047 pieces
+  final ACK split off: 61474 pieces (52.1% of pieces); connections with both FINs: 97639
+  other pieces (packets, ack, fin, rst): [(1, 0, 0, 1, 21278), (3, 3, 1, 0, 9045), (1, 1, 0, 1, 7124), (2, 1, 1, 1, 5058), (2, 2, 0, 0, 4558), (2, 1, 0, 1, 3813)]
+capture time in packet_IAT_max: 91610 rows (22.3%), of them one-packet 91610; one-packet rows 91610
+  packet_IAT_max minus the row's start (UTC), median: 0.0 s
+Zeek connections with no row, by protocol and family: [('icmp', False, 127, 127), ('icmp', True, 55, 55), ('tcp', False, 113718, 3649), ('udp', False, 208831, 25491), ('udp', True, 600, 600)]
+attack connections by label: connections, with >= 2 rows, with exactly 2 rows:
+    ('Benign', 286438, 94772, 86305)
+    ('FTP-Patator', 3992, 3981, 2428)
+    ('SSH-Patator', 2979, 2963, 2956)
+E8 Tuesday: TCP rows 228116, E8 flags 75287 (33.0%), final-ACK pieces 61474 (26.9%)
+  against final-ACK pieces: precision 0.814, recall 0.997
+  against any piece: precision 0.999; pieces 118047
+  E8 flags that are not final-ACK pieces, by (piece, ack, rst): [(True, 0, 1, 8503), (True, 1, 1, 5163), (True, 1, 0, 284), (False, 1, 0, 23), (False, 0, 1, 14)]
+  final-ACK pieces E8 misses, by previous-row FIN count unknown here; by packets of the piece = 1 always; count: 175

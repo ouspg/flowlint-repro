@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "~/datasets/flowlint/flowlint-v1/flowlint.py", line 183, in <module>
+    main()
+    ~~~~^^
+  File "~/datasets/flowlint/flowlint-v1/flowlint.py", line 154, in main
+    cols, mapped = build_view(con, a.sources)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/datasets/flowlint/flowlint-v1/flowlint.py", line 95, in build_view
+    first, second = con.execute(f"""select
+                    ~~~~~~~~~~~^^^^^^^^^^^
+        count(*) filter (where try_cast(regexp_extract({t}, '^(\\d{{1,2}})/', 1) as int) > 12),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        count(*) filter (where try_cast(regexp_extract({t}, '^\\d{{1,2}}/(\\d{{1,2}})/', 1) as int) > 12)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        from raw""").fetchone()
+        ^^^^^^^^^^^^
+_duckdb.InvalidInputException: Invalid Input Error: The CSV Parser state machine reached an invalid state.
+Possible fixes:
+* Disable the parser's strict mode (strict_mode=false) to allow reading rows that do not comply with the CSV standard.
+
+  file = cse-cic-ids2018/Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv
+  delimiter = , (Auto-Detected)
+  quote = (empty) (Auto-Detected)
+  escape = (empty) (Auto-Detected)
+  new_line = \r\n (Auto-Detected)
+  header = true (Auto-Detected)
+  skip_rows = 0 (Auto-Detected)
+  comment = (empty) (Auto-Detected)
+  strict_mode = true (Auto-Detected)
+  date_format =  (Auto-Detected)
+  timestamp_format =  (Auto-Detected)
+  null_padding = 1
+  sample_size = 20480
+  ignore_errors = true
+  all_varchar = 1
+
+

@@ -1,0 +1,18 @@
+Monday: published 495338 rows, Zeek 375401 connections
+clock: published + 4 h = UTC
+  assigned after the span's end: 37244
+rows assigned: 495338/495338 (100.00%)
+  unassigned by protocol: []
+TCP: 133214 connections with rows, 125052 written as more than one row, 155980 pieces
+  final ACK split off: 75757 pieces (48.6% of pieces); connections with both FINs: 121439
+  other pieces (packets, ack, fin, rst): [(1, 0, 0, 1, 33355), (3, 3, 1, 0, 9516), (1, 1, 0, 1, 9071), (2, 1, 0, 1, 9046), (2, 1, 1, 1, 6272), (2, 2, 0, 0, 4489)]
+capture time in packet_IAT_max: 120388 rows (24.3%), of them one-packet 120388; one-packet rows 120388
+  packet_IAT_max minus the row's start (UTC), median: 0.0 s
+Zeek connections with no row, by protocol and family: [('icmp', False, 86, 86), ('icmp', True, 66, 66), ('tcp', False, 139888, 6674), ('udp', False, 234829, 28685), ('udp', True, 532, 532)]
+attack connections by label: connections, with >= 2 rows, with exactly 2 rows:
+    ('Benign', 339358, 125052, 108651)
+E8 Monday: TCP rows 289194, E8 flags 95034 (32.9%), final-ACK pieces 75757 (26.2%)
+  against final-ACK pieces: precision 0.793, recall 0.995
+  against any piece: precision 0.999; pieces 155980
+  E8 flags that are not final-ACK pieces, by (piece, ack, rst): [(True, 0, 1, 11754), (True, 1, 1, 7332), (True, 1, 0, 523), (False, 0, 1, 39), (False, 1, 0, 38)]
+  final-ACK pieces E8 misses, by previous-row FIN count unknown here; by packets of the piece = 1 always; count: 413

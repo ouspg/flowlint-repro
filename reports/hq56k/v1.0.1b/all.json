@@ -1,0 +1,179 @@
+{
+ "dataset": "CSE-CIC-IDS2018",
+ "lineage": "CICFlowMeter (ahlashkari) or unknown fork",
+ "mapped": {
+  "flow_id": "Flow ID",
+  "src_ip": "Src IP",
+  "dst_ip": "Dst IP",
+  "src_port": "Src Port",
+  "dst_port": "Dst Port",
+  "proto": "Protocol",
+  "ts_raw": "Timestamp",
+  "duration_us": "Flow Duration",
+  "fwd_pkts": "Tot Fwd Pkts",
+  "bwd_pkts": "Tot Bwd Pkts",
+  "syn": "SYN Flag Cnt",
+  "fin": "FIN Flag Cnt",
+  "rst": "RST Flag Cnt",
+  "fwd_init_win": "Init Fwd Win Byts",
+  "bwd_init_win": "Init Bwd Win Byts",
+  "pkt_len_max": "Pkt Len Max",
+  "pkt_len_min": "Pkt Len Min",
+  "flow_iat_mean": "Flow IAT Mean",
+  "flow_iat_max": "Flow IAT Max",
+  "flow_iat_min": "Flow IAT Min",
+  "flow_bytes_s": "Flow Byts/s",
+  "flow_pkts_s": "Flow Pkts/s",
+  "idle_min": "Idle Min",
+  "active_max": "Active Max"
+ },
+ "results": [
+  {
+   "check": "ipv6_present",
+   "verdict": "fire",
+   "affected": 0,
+   "total": 7948747,
+   "detail": "no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)"
+  },
+  {
+   "check": "ipv6_zero_flags",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%"
+  },
+  {
+   "check": "ipv6_protocol_0",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "infinite_rates",
+   "verdict": "fire",
+   "affected": 155495,
+   "total": 16233001,
+   "detail": "rates over a zero duration: NaN 59721, infinite 95760; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 14; duration 0 in 95760 rows"
+  },
+  {
+   "check": "offload_frames",
+   "verdict": "fire",
+   "affected": 1325,
+   "total": 16232942,
+   "detail": "packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 65160 bytes"
+  },
+  {
+   "check": "timestamp_resolution",
+   "verdict": "info",
+   "affected": null,
+   "total": 16232942,
+   "detail": "seconds"
+  },
+  {
+   "check": "inferred_flow_timeout",
+   "verdict": "info",
+   "affected": null,
+   "total": 16232942,
+   "detail": "max duration 120.0 s; 99.99th pct 120.0 s"
+  },
+  {
+   "check": "file_boundaries",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 34126,
+   "detail": "0 spike events (seconds >=20x median 23): at full/half hour: none; grid: none; others (traffic bursts?): none"
+  },
+  {
+   "check": "timeout_splits",
+   "verdict": "fire",
+   "affected": 6717,
+   "total": 11800335,
+   "detail": "long connections cut at the 120 s flow timeout and continued as a new flow without a SYN"
+  },
+  {
+   "check": "flow_id_order",
+   "verdict": "info",
+   "affected": 5899725,
+   "total": 7948747,
+   "detail": "Flow ID starts with the destination on 74.22% of rows (endpoint order fixed, not the flow direction)"
+  },
+  {
+   "check": "disordered_input",
+   "verdict": "fire",
+   "affected": 14,
+   "total": 16232942,
+   "detail": "14 flows with negative duration (14 of 1 ms or more), most negative -919011000.000 ms"
+  },
+  {
+   "check": "ipv4_frames_as_ipv6",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 0,
+   "detail": null
+  },
+  {
+   "check": "unsupported_traffic",
+   "verdict": "fire",
+   "affected": 238313,
+   "total": 16233001,
+   "detail": "garbage 93775 rows/2165742 pkts (0.45% of packets), other 122200 rows/1287067 pkts (0.27% of packets), tunnel 5639 rows/156228 pkts (0.03% of packets), fragment 16699 rows/138096 pkts (0.03% of packets)"
+  },
+  {
+   "check": "split_after_first_fin",
+   "verdict": "fire",
+   "affected": 1894271,
+   "total": 5295644,
+   "detail": "35.8% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)"
+  },
+  {
+   "check": "split_syn_retries",
+   "verdict": "n/a",
+   "affected": 330031,
+   "total": 5295644,
+   "detail": "6.2% of TCP rows are a retried connection attempt split off as its own flow"
+  },
+  {
+   "check": "tcp_flag_counts",
+   "verdict": "fire",
+   "affected": 4839138,
+   "total": 5295644,
+   "detail": "SYN Flag Count 0 on 91.4% of IPv4 TCP rows"
+  },
+  {
+   "check": "first_packet_twice",
+   "verdict": "clean",
+   "affected": 93181,
+   "total": 3368961,
+   "detail": "93181 of 3368961 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)"
+  },
+  {
+   "check": "single_packet_flows_missing",
+   "verdict": "fire",
+   "affected": 0,
+   "total": 16232942,
+   "detail": "0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many"
+  },
+  {
+   "check": "time_and_length_units",
+   "verdict": "info",
+   "affected": null,
+   "total": 43287083,
+   "detail": "time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)"
+  },
+  {
+   "check": "post_processing",
+   "verdict": "fire",
+   "affected": 410707,
+   "total": 16233001,
+   "detail": "410707 exact duplicate rows; 59 empty rows; 23.7% of rows reuse a 5-tuple; no source-file column"
+  },
+  {
+   "check": "timestamp_format",
+   "verdict": "fire",
+   "affected": null,
+   "total": 16232942,
+   "detail": "dd/MM/yyyy hh:mm:ss, no AM/PM, no hour above 12: 12-hour clock without AM/PM (CICFlowMeter V3), or data from mornings only"
+  }
+ ]
+}

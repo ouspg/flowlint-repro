@@ -1,0 +1,24 @@
+dataset: Thursday-22-02-2018
+lineage: not CICFlowMeter-like
+mapped:  20/25 columns
+  n/a    ipv6_present             0/0                  no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  fire   infinite_rates           9188/1048575         rates over a zero duration: NaN 3569, infinite 5610; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 9; duration 0 in 5610 rows
+  fire   offload_frames           64/1048575           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 4012 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          seconds
+  n/a    file_boundaries          0/0                  
+  fire   timeout_splits           7/726422             long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  n/a    flow_id_order            0/0                  
+  fire   disordered_input         9/1048575            9 flows with negative duration (9 of 1 ms or more), most negative -828220000.000 ms
+  n/a    ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      16173/1048575        other 16173 rows/96588 pkts (0.63% of packets)
+  n/a    split_after_first_fin    0/0                  
+  n/a    split_syn_retries        0/0                  
+  n/a    tcp_flag_counts          0/0                  
+  fire   single_packet_flows_missing 0/1048575            0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  clean  first_packet_twice       5428/237270          5428 of 237270 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)
+  fire   post_processing          3278/1048575         3278 exact duplicate rows; 0 empty rows; no address columns; no source-file column
+  fire   timestamp_format                              dd/MM/yyyy hh:mm:ss, no AM/PM, no hour above 12: 12-hour clock without AM/PM (CICFlowMeter V3), or data from mornings only

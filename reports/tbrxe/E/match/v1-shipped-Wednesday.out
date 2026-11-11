@@ -1,0 +1,51 @@
+~/datasets/flowlint/r5/E/v1-shipped/Wednesday-workingHours Wednesday: published 766706 rows (123 columns), ours 581297 rows (283 columns), 119 shared columns
+published by protocol: [('TCP', 577878), ('UDP', 188828)]
+ours by protocol:      [('TCP', 581297)]
+clock: ours + -7 h = published
+  TCP: 577877/577878 published rows matched (100.00%)
+  UDP: 0/188828 published rows matched (0.00%)
+  all: 577877/766706 published rows matched (75.37%)
+  our rows with no published row, by protocol and published hour: [('TCP', 8, 2), ('TCP', 9, 2), ('TCP', 10, 243), ('TCP', 12, 896), ('TCP', 13, 2077), ('TCP', 14, 200)]
+  feature equality on 577877 matched rows: 82/119 columns equal on every row
+      1.0000  bwd_ack_flag_counts  e.g. (published, ours) [('2', '3'), ('0', '1')]
+      1.0000  bwd_packets_count  e.g. (published, ours) [('0', '1'), ('2', '3')]
+      1.0000  bwd_total_header_bytes  e.g. (published, ours) [('40', '60'), ('0', '20')]
+      1.0000  ack_flag_counts  e.g. (published, ours) [('3', '4')]
+      1.0000  bwd_fin_flag_counts  e.g. (published, ours) [('1', '2')]
+      1.0000  bwd_init_win_bytes  e.g. (published, ours) [('258', '7947')]
+      1.0000  bwd_max_header_bytes  e.g. (published, ours) [('0', '20')]
+      1.0000  bwd_mean_header_bytes  e.g. (published, ours) [('0.0', '20.0000')]
+      1.0000  bwd_min_header_bytes  e.g. (published, ours) [('0', '20')]
+      1.0000  bwd_packets_IAT_max  e.g. (published, ours) [('0.0', '1499284871.163484')]
+      1.0000  bwd_packets_IAT_mean  e.g. (published, ours) [('0.0', '1499284871.1635')]
+      1.0000  bwd_packets_IAT_min  e.g. (published, ours) [('0.0', '1499284871.163484')]
+      1.0000  bwd_packets_IAT_total  e.g. (published, ours) [('0.0', '1499284871.163484')]
+      1.0000  bwd_packets_rate  e.g. (published, ours) [('33288.12698412698', '59.32481541899652')]
+      1.0000  bwd_rst_flag_counts  e.g. (published, ours) [('0', '1')]
+      1.0000  down_up_rate  e.g. (published, ours) [('2.0', '3.0')]
+      1.0000  duration  e.g. (published, ours) [('6.008148193359375e-05', '0.05056905746459961')]
+      1.0000  fwd_ack_flag_counts  e.g. (published, ours) [('1', '0')]
+      1.0000  fwd_fin_flag_counts  e.g. (published, ours) [('1', '0')]
+      1.0000  fwd_max_header_bytes  e.g. (published, ours) [('20', '0')]
+      1.0000  fwd_mean_header_bytes  e.g. (published, ours) [('20.0', '0')]
+      1.0000  fwd_min_header_bytes  e.g. (published, ours) [('20', '0')]
+      1.0000  fwd_packets_IAT_max  e.g. (published, ours) [('1499284871.163484', '0')]
+      1.0000  fwd_packets_IAT_mean  e.g. (published, ours) [('1499284871.163484', '0')]
+      1.0000  fwd_packets_IAT_min  e.g. (published, ours) [('1499284871.163484', '0')]
+      1.0000  fwd_packets_IAT_total  e.g. (published, ours) [('1499284871.163484', '0')]
+      1.0000  fwd_packets_count  e.g. (published, ours) [('1', '0')]
+      1.0000  fwd_packets_rate  e.g. (published, ours) [('16644.06349206349', '19.77493847299884')]
+      1.0000  fwd_rst_flag_counts  e.g. (published, ours) [('1', '0')]
+      1.0000  fwd_total_header_bytes  e.g. (published, ours) [('20', '0')]
+      1.0000  packet_IAT_max  e.g. (published, ours) [('4.410743713378906e-05', '0.050508975982666016')]
+      1.0000  packet_IAT_std  e.g. (published, ours) [('1.407e-05', '0.0238')]
+      1.0000  packet_IAT_total  e.g. (published, ours) [('6.008148193359375e-05', '0.05056905746459961')]
+      1.0000  packets_IAT_mean  e.g. (published, ours) [('3.004e-05', '0.0169')]
+      1.0000  packets_count  e.g. (published, ours) [('3', '4')]
+      1.0000  packets_rate  e.g. (published, ours) [('49932.19047619047', '79.09975389199536')]
+      1.0000  total_header_bytes  e.g. (published, ours) [('60', '80')]
+  matched rows differing in any shared column: 2 (0.000%); of them with a repeated key (same 5-tuple and start): 0
+  repeated keys in published: (2044, 4088)
+  e.g. [('65.52.108.231|443|192.168.10.3|52060|TCP', '2017-07-05 10:07:26.445855', 1, 'TCP'), ('192.168.10.8|49386|23.217.25.139|443|TCP', '2017-07-05 16:01:11.163484', 1, 'TCP')]
+  differing rows by protocol: [('TCP', 2)]
+  differing TCP rows still open within 120 s of our last packet: 0

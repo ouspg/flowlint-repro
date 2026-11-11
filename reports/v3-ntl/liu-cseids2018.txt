@@ -1,0 +1,38 @@
+dataset: liu-cseids2018
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/27 columns
+  fire   ipv6_present             0/63195145           no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  fire   infinite_rates           57/63195145          rates over a zero duration: NaN 0, infinite 57; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 57 rows
+  fire   offload_frames           1891270/63195145     packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 65160 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          sub-second
+  info   file_boundaries          1/5889               1 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): 2018-02-23 18:03:26Z
+  fire   timeout_splits           127763/38051598      long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  info   flow_id_order            2255/63195145        Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  clean  disordered_input         0/63195145           0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  fire   unsupported_traffic      77810/63195145       other 77810 rows/393539 pkts (0.03% of packets)
+  clean  split_after_fin_exchange 0/38051598           0.0% of TCP rows are the final ACK of a connection, split off after both FINs
+  clean  split_after_first_fin    302536/38051598      0.8% of TCP rows look like the closing packets of a connection cut at the first FIN
+  clean  split_syn_retries        823397/38051598      2.2% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          3612563/38051598     SYN Flag Count 0 on 9.5% of IPv4 TCP rows
+  clean  first_packet_twice       54/386235            54 of 386235 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/63195145           0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/63195145           0 exact duplicate rows; 0 empty rows; 44.4% of rows reuse a 5-tuple; no source-file column
+  fire   timestamp_format                              yyyy-MM-dd HH:mm:ss without a time zone (local time of the extracting machine: Python cicflowmeter port, or the unpatched Engelen/Huang command-line tool)
+  clean  csv_format               0/10                 Line endings by file: LF 10
+  clean  rows_dropped_by_reader   0/63195145           63195145 data lines in the files, 63195145 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/10                 0 of 10 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/63195145           0 flows start more than 400 days from the median (2018-02-21)
+  clean  icmp_missing             77810/63195145       106003 rows with protocol 1 (ICMP), 77810 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/63011332           
+  n/a    ipv6_udp_header_length   0/0                  
+  info   number_rewritten         12203341/12688682    doubles >= 1e7: 0 Java (2.9999E7), 151570 Python (29999000.0), 12051771 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 485341 other decimals (can't say); rewritten by Python: Flow Bytes/s, Flow IAT Mean; plain digits where the extractor writes E notation (a spreadsheet or another tool): Flow IAT Max, Flow IAT Min
+  n/a    pandas_index                                  no saved index column
+  info   post_processing_tools    2/4                  pandas/Python: doubles in Python's form (Flow Bytes/s, Flow IAT Mean). spreadsheet: doubles in plain digits where the extractor writes E notation (Flow IAT Max, Flow IAT Min)
+  clean  udp_present              24959734/63195145    
+  clean  iat_timestamp            0/63195145           
+  clean  time_in_features         0/200000             

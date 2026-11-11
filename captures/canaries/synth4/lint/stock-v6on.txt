@@ -1,0 +1,31 @@
+dataset: stock-v6on
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/26 columns
+  clean  ipv6_present             21788/188915         
+  fire   ipv6_zero_flags          5326/5326            TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 100.0%, IPv4 TCP 0.0%
+  fire   ipv6_protocol_0          3173/21788           IPv6 rows with protocol 0: the extractor did not identify the protocol (see unsupported_traffic for what they are)
+  fire   infinite_rates           1769/188915          rates over a zero duration: NaN 426, infinite 1143; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 200; duration 0 in 1143 rows
+  fire   offload_frames           100/188915           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 9000 bytes
+  info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  info   timestamp_resolution                          sub-second
+  clean  file_boundaries          0/11                 0 spike events (seconds >=20x median 1659): at full/half hour: none; grid: none; others (traffic bursts?): none
+  fire   timeout_splits           100/68825            long connections cut at the 120 s flow timeout and continued as a new flow without a SYN (SYN counter broken: continuation found by timing alone)
+  info   flow_id_order            0/188915             Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  fire   disordered_input         100/188815           100 flows with negative duration (100 of 1 ms or more), most negative -3.001 ms
+  clean  ipv4_frames_as_ipv6      0/21788              
+  fire   unsupported_traffic      91643/188915         other 91161 rows/258434 pkts (8.32% of packets), tunnel 3 rows/112922 pkts (3.64% of packets), fragment 69 rows/6204 pkts (0.2% of packets), garbage 1 rows/2118 pkts (0.07% of packets), routing 400 rows/1200 pkts (0.04% of packets), mld 9 rows/69 pkts (0.0% of packets)
+  clean  split_after_first_fin    5016/68825           7.3% of TCP rows look like the closing packets of a connection cut at the first FIN (SYN counter broken: counted without the SYN test)
+  n/a    split_syn_retries        2355/68825           3.4% of TCP rows are a retried connection attempt split off as its own flow
+  fire   tcp_flag_counts          32632/63499          SYN Flag Count 0 on 51.4% of IPv4 TCP rows
+  clean  first_packet_twice       68/28690             68 of 28690 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  fire   single_packet_flows_missing 0/188915             0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many
+  info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like)
+  clean  post_processing          0/188915             0 exact duplicate rows; 0 empty rows; 3.2% of rows reuse a 5-tuple; no source-file column
+  info   timestamp_format                              epoch numbers (patched build, LSPR fork, or post-processing)
+  clean  csv_format               0/2                  Line endings by file: LF 2
+  clean  rows_dropped_by_reader   0/188915             188915 data lines in the files, 188915 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/2                  0 of 2 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  fire   timestamps_out_of_range  100/188915           100 flows start more than 400 days from the median (2026-10-31): 1997-05-19 to 1997-05-20; protocols 17 100; durations -5.0 to -5.0 days
+  fire   icmp_missing             91643/188915         0 rows with protocol 1 (ICMP), 91643 with protocol 0, 0 with protocol 58 (ICMPv6)
+  fire   ipv6_milliseconds        18615/97272          raw start times IPv6 ~1e12, IPv4 ~1e15; median start IPv6 2026-10-31, IPv4 2026-10-31; median duration of multi-packet TCP/UDP flows IPv6 334 us, IPv4 644977 us
+  fire   ipv6_udp_header_length   13289/13289          UDP header bytes per forward packet (median): IPv6 32.0, IPv4 8.0; 13289 IPv6 UDP rows differ from the IPv4 value

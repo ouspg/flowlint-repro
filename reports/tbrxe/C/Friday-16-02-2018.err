@@ -1,0 +1,23 @@
+	Command being timed: "~/work/lintenv2/bin/python r5/flowlint-v4.0/flowlint.py ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_benign_part1.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_benign_part2.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_benign_part3.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_dos_hulk_part1.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_dos_hulk_part2.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_dos_slowhttp_part1.csv ~/datasets/flowlint/heldout/bccc-cse-cic-ids2018/tmp/csv/friday_16_02_2018_dos_slowhttp_part2.csv --name C-Friday-16-02-2018"
+	User time (seconds): 6823.59
+	System time (seconds): 273.44
+	Percent of CPU this job got: 230%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 51:23.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12662964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7456
+	Minor (reclaiming a frame) page faults: 67044261
+	Voluntary context switches: 902567
+	Involuntary context switches: 2306613
+	Swaps: 0
+	File system inputs: 1288480
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

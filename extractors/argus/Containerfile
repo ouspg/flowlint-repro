@@ -1,0 +1,4 @@
+# Argus server + clients (Debian packages) for the extractor-study pilot.
+FROM docker.io/library/debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends argus-server argus-client time \
+ && rm -rf /var/lib/apt/lists/*

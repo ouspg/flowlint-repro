@@ -1,0 +1,142 @@
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/ifm/Cmd.java hhbr/src/main/java/cic/cs/unb/ca/ifm/Cmd.java
+--- hh/src/main/java/cic/cs/unb/ca/ifm/Cmd.java	2026-10-31 17:48:19.482848665 +0200
++++ hhbr/src/main/java/cic/cs/unb/ca/ifm/Cmd.java	2026-11-02 12:22:23.000000000 +0200
+@@ -123,7 +123,7 @@
+ 
+         FlowGenerator flowGen = new FlowGenerator(true, flowTimeout, activityTimeout);
+         flowGen.addFlowListener(new FlowListener(fileName,outPath));
+-        boolean readIP6 = false;
++        boolean readIP6 = true;
+         boolean readIP4 = true;
+         PacketReader packetReader = new PacketReader(inputFile, readIP4, readIP6);
+ 
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java	2026-10-31 17:48:19.483286672 +0200
++++ hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java	2026-11-02 12:22:23.000000000 +0200
+@@ -188,7 +188,7 @@
+                     flow.setTcpFlowState(TcpFlowState.READY_FOR_TERMINATION);
+                 }
+                 currentFlows.put(id, flow);
+-            } else if (flow.getProtocol() == ProtocolEnum.ICMP) {
++            } else if (flow.getProtocol() == ProtocolEnum.ICMP || flow.getProtocol() == ProtocolEnum.ICMPV6) {
+                 // create a new flow if the icmp code and types are different
+                 if (flow.getIcmpCode() != packet.getIcmpCode() &&
+                         flow.getIcmpType() != packet.getIcmpType()) {
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java	2026-10-31 17:48:30.104300364 +0200
++++ hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java	2026-11-02 12:22:23.000000000 +0200
+@@ -189,19 +189,11 @@
+ 					packetInfo.setProtocol(ProtocolEnum.SCTP);
+ 			}else {
+ 
+-					Ip4.Ip4Type ip4Type = this.ipv4.typeEnum();
+-
+-					switch (ip4Type) {
+-						case IGMP:
+-							packetInfo.setProtocol(ProtocolEnum.IGMP);
+-							break;
+-						default:
+-							/** Note, we are not supporting all protocols, just the ones we are interested in, and adding
+-							    them as desired. To be considered at a future point, if we want to include a lot more protocols,
+-							    it may be a lot cleaner to just use the Ip4.Ip4Type enum directly.
+-							 */
+-							logger.debug("Currently unsupported Ip4 protocol: {} --description: {} ", ip4Type.name(), ip4Type.getDescription());
+-							break;
++					int ip4Proto = packet.getUByte(this.ipv4.getOffset() + 9);
++					if (ip4Proto == 2) {
++						packetInfo.setProtocol(ProtocolEnum.IGMP);
++					} else {
++						logger.debug("Currently unsupported Ip4 protocol: {}", ip4Proto);
+ 					}
+ 
+ 
+@@ -242,27 +234,63 @@
+ 	private BasicPacketInfo getIpv6Info(PcapPacket packet){
+ 		BasicPacketInfo packetInfo = null;
+ 		try{
+-			if(packet.hasHeader(ipv6)){
++			if(packet.hasHeader(ipv6) && (packet.getUByte(this.ipv6.getOffset()) >> 4) == 6){
+ 				packetInfo = new BasicPacketInfo(this.generator);
+ 				packetInfo.setSrc(this.ipv6.source());
+ 				packetInfo.setDst(this.ipv6.destination());
+-				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMillis());			
++				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMicros());			
+ 
+ 				// set L3 header length
+ 				// getHeaderLength() from class JHeader is in the inherited methods list of class Ip6 in the javadoc of jnetpcap
+ 				packetInfo.setPacketHeaderBytes(this.ipv6.getHeaderLength());
+ 
+-				if(packet.hasHeader(this.tcp)){						
++				int nh = this.ipv6.next();
++				int l4 = this.ipv6.getOffset() + 40;
++				for (int i = 0; i < 8 && (nh == 0 || nh == 43 || nh == 60 || nh == 44) && l4 + 8 <= packet.size(); i++) {
++					if (nh == 44) {
++						if ((packet.getUShort(l4 + 2) & 0xFFF8) != 0) break; // non-first fragment: no L4 header
++						nh = packet.getUByte(l4);
++						l4 += 8;
++					} else {
++						int next = packet.getUByte(l4);
++						l4 += (packet.getUByte(l4 + 1) + 1) * 8;
++						nh = next;
++					}
++				}
++				if (nh == 44) {
++					// Non-first fragment: jnetpcap reads its payload as a TCP/UDP header. Protocol 0
++					// and no ports, as on IPv4.
++				} else if (nh == 58 && l4 + 2 <= packet.size()) {
++					// ICMPv6 first, as on IPv4: error messages embed the original TCP/UDP header.
++					int icmpOffset = l4;
++					packetInfo.setProtocol(ProtocolEnum.ICMPV6);
++					packetInfo.setSrcPort(0);
++					packetInfo.setDstPort(0);
++					packetInfo.setIcmpType(packet.getUByte(icmpOffset));
++					packetInfo.setIcmpCode(packet.getUByte(icmpOffset + 1));
++				} else if(packet.hasHeader(this.tcp)){						
+ 					packetInfo.setSrcPort(tcp.source());
+ 					packetInfo.setDstPort(tcp.destination());
+ 					packetInfo.setPayloadBytes(tcp.getPayloadLength());
+ 					packetInfo.setHeaderBytes(tcp.getHeaderLength());
+ 					packetInfo.setProtocol(ProtocolEnum.TCP);
++					packetInfo.setTCPWindow(tcp.window());
++					packetInfo.setFlagFIN(tcp.flags_FIN());
++					packetInfo.setFlagPSH(tcp.flags_PSH());
++					packetInfo.setFlagURG(tcp.flags_URG());
++					packetInfo.setFlagSYN(tcp.flags_SYN());
++					packetInfo.setFlagACK(tcp.flags_ACK());
++					packetInfo.setFlagECE(tcp.flags_ECE());
++					packetInfo.setFlagCWR(tcp.flags_CWR());
++					packetInfo.setFlagRST(tcp.flags_RST());
++					packetInfo.setTcpRetransmissionDTO(new TcpRetransmissionDTO(
++							this.ipv6.source(), tcp.seq(), tcp.ack(), tcp.getPayloadLength(),
++							tcp.window(), packet.getCaptureHeader().timestampInMicros()));
+ 				}else if(packet.hasHeader(this.udp)){
+ 					packetInfo.setSrcPort(udp.source());
+ 					packetInfo.setDstPort(udp.destination());
+ 					packetInfo.setPayloadBytes(udp.getPayloadLength());
+-					packetInfo.setHeaderBytes(tcp.getHeaderLength());
++					packetInfo.setHeaderBytes(udp.getHeaderLength());
+ 					packetInfo.setProtocol(ProtocolEnum.UDP);
+ 				}		
+ 			}
+@@ -420,7 +448,7 @@
+ 				packetInfo = new BasicPacketInfo(idGen);
+ 				packetInfo.setSrc(protocol.getIpv6().source());
+ 				packetInfo.setDst(protocol.getIpv6().destination());
+-				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMillis());			
++				packetInfo.setTimeStamp(packet.getCaptureHeader().timestampInMicros());			
+ 				
+ 				// set L3 header length
+ 				packetInfo.setPacketHeaderBytes(protocol.getIpv6().getHeaderLength());
+diff -ruN '--exclude=.git' '--exclude=build' '--exclude=.gradle' '--exclude=__pycache__' '--exclude=*.egg-info' '--exclude=bin' '--exclude=obj' hh/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java
+--- hh/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java	2026-10-31 17:48:19.483286672 +0200
++++ hhbr/src/main/java/cic/cs/unb/ca/jnetpcap/ProtocolEnum.java	2026-11-02 12:22:23.000000000 +0200
+@@ -7,7 +7,8 @@
+     IGMP(2),
+     TCP(6),
+     UDP(17),
+-    SCTP(132);
++    SCTP(132),
++    ICMPV6(58);
+ 
+     public final int val;
+ 

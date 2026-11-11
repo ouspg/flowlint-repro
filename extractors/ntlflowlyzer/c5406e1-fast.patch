@@ -1,0 +1,79 @@
+diff -ruN --strip-trailing-cr '--exclude=__pycache__' ntl-v1/NLFlowLyzer/net_layer_flow_analyzer.py ntl-v1-fast/NLFlowLyzer/net_layer_flow_analyzer.py
+--- ntl-v1/NLFlowLyzer/net_layer_flow_analyzer.py	2026-11-09 18:08:34.179856587 +0200
++++ ntl-v1-fast/NLFlowLyzer/net_layer_flow_analyzer.py	2026-11-10 15:18:27.618410713 +0200
+@@ -1,6 +1,7 @@
+ #!/usr/bin/python3
+ 
+ import dpkt
++import time
+ import multiprocessing
+ from multiprocessing import Process, Manager, Pool
+ from .net_layer_flow_capturer import NetLayerFlowCapturer
+@@ -78,9 +79,7 @@
+                     temp_flows.extend(self.__flows)
+                     self.__flows[:] = []
+                 print(f">> Extracting features of {len(temp_flows)} number of flows...")
+-                pool.starmap_async(feature_extractor.execute,
+-                        [(self.__data, self.__data_lock, temp_flows,
+-                        self.__config.features_ignore_list, self.__config.label)])
++                self.__submit(pool, feature_extractor, temp_flows)
+                 del temp_flows
+             if self.__capturer_thread_finish.get():
+                 if len(self.__flows) == 0:
+@@ -91,10 +90,15 @@
+                     temp_flows.extend(self.__flows)
+                     self.__flows[:] = []
+                 print(f">> Extracting features of the last {len(temp_flows)} number of flows...")
+-                pool.starmap_async(feature_extractor.execute,
+-                        [(self.__data, self.__data_lock, temp_flows,
+-                        self.__config.features_ignore_list, self.__config.label)])
++                self.__submit(pool, feature_extractor, temp_flows)
+                 del temp_flows
++            time.sleep(0.05)
++
++    def __submit(self, pool, feature_extractor, flows, chunk=2000):
++        pool.starmap_async(feature_extractor.execute,
++                [(self.__data, self.__data_lock, flows[i:i + chunk],
++                  self.__config.features_ignore_list, self.__config.label)
++                 for i in range(0, len(flows), chunk)])
+ 
+ 
+     def writer(self):
+@@ -127,6 +131,7 @@
+                 with self.__writed_rows_lock:
+                     self.__writed_rows.set(self.__writed_rows.get() + len(temp_data))
+                 del temp_data
++            time.sleep(0.05)
+             with self.__feature_extractor_watchdog_lock:
+                 if self.__extractor_thread_finish.get():
+                     print(">> Extracting finished, lets go for final writing")
+diff -ruN --strip-trailing-cr '--exclude=__pycache__' ntl-v1/NLFlowLyzer/net_layer_flow_capturer/net_layer_flow_capturer.py ntl-v1-fast/NLFlowLyzer/net_layer_flow_capturer/net_layer_flow_capturer.py
+--- ntl-v1/NLFlowLyzer/net_layer_flow_capturer/net_layer_flow_capturer.py	2026-11-09 18:08:34.180414370 +0200
++++ ntl-v1-fast/NLFlowLyzer/net_layer_flow_capturer/net_layer_flow_capturer.py	2026-11-10 15:18:27.617996940 +0200
+@@ -13,6 +13,7 @@
+                 check_flows_ending_min_flows: int, capturer_updating_flows_min_value: int,
+                 read_packets_count_value_log_info: int):
+         self.__finished_flows = []
++        self.__last_idle_scan = None
+         self.__ongoing_flows = {}
+         self.__max_flow_duration = max_flow_duration
+         self.__activity_timeout = activity_timeout
+@@ -104,11 +105,15 @@
+ 
+             if len(self.__finished_flows) >= self.__capturer_updating_flows_min_value:
+                 with flows_lock:
+-                    for ff in self.__finished_flows:
+-                        flows.append(ff)
++                    flows.extend(self.__finished_flows)
+                     self.__finished_flows.clear()
+ 
+-            if len(self.__ongoing_flows) >= self.__check_flows_ending_min_flows:
++            now = float(packet.get_timestamp())
++            if self.__last_idle_scan is None:
++                self.__last_idle_scan = now
++            if len(self.__ongoing_flows) >= self.__check_flows_ending_min_flows \
++                    and now - self.__last_idle_scan >= 60:
++                self.__last_idle_scan = now
+                 for oflow_id in self.__ongoing_flows:
+                     oflow = self.__ongoing_flows[oflow_id]
+                     if oflow.actvity_timeout(packet):

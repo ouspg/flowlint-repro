@@ -1,0 +1,20 @@
+Wednesday: published 766706 rows, Zeek 509378 connections
+clock: published + 4 h = UTC
+  assigned after the span's end: 28812
+rows assigned: 766706/766706 (100.00%)
+  unassigned by protocol: []
+TCP: 280298 connections with rows, 183283 written as more than one row, 297580 pieces
+  final ACK split off: 62583 pieces (21.0% of pieces); connections with both FINs: 116196
+  other pieces (packets, ack, fin, rst): [(1, 0, 0, 1, 144433), (2, 1, 0, 1, 59197), (1, 1, 0, 1, 7259), (2, 1, 1, 1, 6992), (2, 2, 0, 0, 4396), (3, 3, 1, 0, 3705)]
+capture time in packet_IAT_max: 219369 rows (28.6%), of them one-packet 219369; one-packet rows 219369
+  packet_IAT_max minus the row's start (UTC), median: 0.0 s
+Zeek connections with no row, by protocol and family: [('icmp', False, 27, 27), ('icmp', True, 23, 23), ('tcp', False, 297774, 17476), ('udp', False, 211029, 22201), ('udp', True, 525, 525)]
+attack connections by label: connections, with >= 2 rows, with exactly 2 rows:
+    ('Benign', 290969, 94678, 87704)
+    ('DoS_GoldenEye', 7842, 264, 7)
+    ('DoS_Hulk', 161041, 86330, 24681)
+    ('DoS_Slowhttptest', 5095, 1247, 727)
+    ('DoS_Slowloris', 4171, 760, 514)
+    ('Heartbleed', 8, 4, 4)
+no-row connections whose endpoint pair has a row (merged), by protocol: [('icmp', 50, 0), ('tcp', 17476, 16014), ('udp', 22726, 22201)]
+TCP no-row connections by history (top): [('S', 12847), ('F', 918), ('ShADadfFr', 750), ('ShADadcgR', 375), ('ShADacfgR', 359), ('ShADacdgR', 261), ('ShADadcfgR', 255), ('ShADadcgfFr', 191)]

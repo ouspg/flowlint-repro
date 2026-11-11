@@ -1,0 +1,31 @@
+dataset: Dataset-1__xss_newnew_kali.pcap_Flow
+lineage: CICFlowMeter (ahlashkari) or unknown fork
+mapped:  25/26 columns
+  fire   ipv6_present             0/16                 no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)
+  n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  clean  ipv6_protocol_0          0/0                  
+  clean  infinite_rates           0/16                 rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 0 rows
+  clean  offload_frames           0/16                 packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 1448 bytes
+  info   inferred_flow_timeout                         max duration 79.8 s; 99.99th pct 79.7 s
+  info   timestamp_resolution                          seconds
+  n/a    file_boundaries          0/0                  
+  clean  timeout_splits           0/14                 long connections cut at the 80 s flow timeout and continued as a new flow without a SYN
+  info   flow_id_order            0/16                 Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  clean  disordered_input         0/16                 0 flows with negative duration (0 of 1 ms or more), most negative 1.662 ms
+  clean  ipv4_frames_as_ipv6      0/0                  
+  clean  unsupported_traffic      0/16                 
+  fire   split_after_first_fin    7/14                 50.0% of TCP rows look like the closing packets of a connection cut at the first FIN
+  clean  split_syn_retries        0/14                 0.0% of TCP rows are a retried connection attempt split off as its own flow
+  clean  tcp_flag_counts          7/14                 SYN Flag Count 0 on 50.0% of IPv4 TCP rows
+  n/a    first_packet_twice       0/0                  0 of 0 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  n/a    single_packet_flows_missing 0/16                 0 one-packet flows (0.000%)
+  n/a    time_and_length_units                         time: too few flows with a gap; packet lengths: too few TCP rows
+  clean  post_processing          0/16                 0 exact duplicate rows; 0 empty rows; 43.8% of rows reuse a 5-tuple; no source-file column
+  info   timestamp_format                              dd/MM/yyyy hh:mm:ss AM/PM (Java CICFlowMeter)
+  clean  csv_format               0/1                  Line endings by file: CRLF 1
+  clean  rows_dropped_by_reader   0/16                 16 data lines in the files, 16 rows read (0 blank lines)
+  clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  clean  timestamps_out_of_range  0/16                 0 flows start more than 400 days from the median (2021-09-30)
+  clean  icmp_missing             0/16                 0 rows with protocol 1 (ICMP), 0 with protocol 0, 0 with protocol 58 (ICMPv6)
+  n/a    ipv6_milliseconds        0/16                 
+  n/a    ipv6_udp_header_length   0/0                  

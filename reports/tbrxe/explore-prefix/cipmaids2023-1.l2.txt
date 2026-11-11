@@ -1,0 +1,255 @@
+rows 258,070; labels 13: portscan 128,130, normal 70,709, DosHulk 15,931, DosSlowHttp 9,679, DosGoldenEye 9,137, DosSlowloris 5,683, FTPPatator 5,592, SSHPatator 5,407, DosLOIC 5,239, httpWebAttack 1,401, XssWeb 459, SqlInjWeb 456 ...
+reference label for risk ratio and difference: normal
+TCP rows with all flags and windows zero: 0, of them IPv6 0
+
+appendix (over TCP rows): 41,102 of 245,890 rows (16.72%); MI 0.2282 bits, U(flag|label) 0.350, U(label|flag) 0.105
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,000       310   0.24%       0.8%   52.1%  0.01 [0.01, 0.01], -38.21 [-38.61, -37.82]  CLEARLY DIFFERS  0.01 [0.01, 0.01], -34.36 [-34.63, -34.09]  CLEARLY DIFFERS
+  normal                              58,666    22,559  38.45%      54.9%   23.9%                                                3.88 [3.82, 3.95], +28.55 [+28.13, +28.97]  CLEARLY DIFFERS
+  DosHulk                             15,931     3,500  21.97%       8.5%    6.5%    0.57 [0.55, 0.59], -16.48 [-17.23, -15.72]       1.34 [1.30, 1.39], +5.62 [+4.96, +6.29]
+  DosSlowHttp                          9,679     2,909  30.05%       7.1%    3.9%       0.78 [0.76, 0.81], -8.40 [-9.39, -7.40]    1.86 [1.80, 1.92], +13.89 [+12.97, +14.82]
+  DosGoldenEye                         9,137     4,071  44.56%       9.9%    3.7%       1.16 [1.13, 1.19], +6.10 [+5.01, +7.20]  2.85 [2.78, 2.92], +28.91 [+27.89, +29.95]  CLEARLY DIFFERS
+  DosSlowloris                         5,683        20   0.35%       0.0%    2.3%  0.01 [0.01, 0.01], -38.10 [-38.51, -37.66]  CLEARLY DIFFERS  0.02 [0.01, 0.03], -16.75 [-16.95, -16.51]  CLEARLY DIFFERS
+  FTPPatator                           5,592     3,602  64.41%       8.8%    2.3%    1.68 [1.64, 1.71], +25.96 [+24.64, +27.27]  4.13 [4.04, 4.22], +48.81 [+47.54, +50.06]  CLEARLY DIFFERS
+  SSHPatator                           5,407     2,724  50.38%       6.6%    2.2%    1.31 [1.27, 1.35], +11.93 [+10.54, +13.31]  3.16 [3.07, 3.25], +34.42 [+33.08, +35.76]  CLEARLY DIFFERS
+  DosLOIC                              5,239       241   4.60%       0.6%    2.1%  0.12 [0.11, 0.14], -33.85 [-34.52, -33.13]  CLEARLY DIFFERS  0.27 [0.24, 0.31], -12.38 [-12.93, -11.76]  CLEARLY DIFFERS
+  httpWebAttack                        1,401       644  45.97%       1.6%    0.6%      1.20 [1.13, 1.27], +7.51 [+4.89, +10.16]  2.78 [2.62, 2.94], +29.42 [+26.82, +32.04]  CLEARLY DIFFERS
+  XssWeb                                 459       225  49.02%       0.5%    0.2%                                                                                            
+  SqlInjWeb                              456       224  49.12%       0.5%    0.2%                                                                                            
+  heartbleed                             240        73  30.42%       0.2%    0.1%                                                                                            
+  not-normal among flagged 45.1%, among unflagged 82.4%
+  starting in minutes :59-:01 of an hour: flagged 4.1%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 2 more, 1 less
+    192.168.20.3                 176,923 rows    12,592 flagged (  7.12%,  30.6% of flagged)  vs rest 0.17 [0.17, 0.18], -34.22 [-34.61, -33.84]  CLEARLY DIFFERS
+    192.168.1.2                   13,860 rows     6,611 flagged ( 47.70%,  16.1% of flagged)  vs rest 3.21 [3.15, 3.27], +32.83 [+31.99, +33.68]  CLEARLY DIFFERS
+    192.168.1.4                   18,462 rows     6,578 flagged ( 35.63%,  16.0% of flagged)  vs rest 2.35 [2.30, 2.40], +20.45 [+19.75, +21.16]  CLEARLY DIFFERS
+  by destination host: 7 with >= 1,000 rows; clearly differ: 4 more, 2 less
+    192.168.1.2                   53,766 rows    14,921 flagged ( 27.75%,  36.3% of flagged)  vs rest 2.04 [2.00, 2.07], +14.12 [+13.72, +14.53]  CLEARLY DIFFERS
+    192.168.1.4                   13,754 rows     6,181 flagged ( 44.94%,  15.0% of flagged)  vs rest 2.99 [2.93, 3.05], +29.90 [+29.05, +30.74]  CLEARLY DIFFERS
+    192.168.20.3                   9,970 rows     5,776 flagged ( 57.93%,  14.1% of flagged)  vs rest 3.87 [3.80, 3.94], +42.96 [+41.98, +43.94]  CLEARLY DIFFERS
+  by source network: 3 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.1.0                   44,236 rows    16,830 flagged ( 38.05%,  40.9% of flagged)  vs rest 3.16 [3.11, 3.21], +26.01 [+25.54, +26.48]  CLEARLY DIFFERS
+    192.168.20.0                 177,602 rows    12,915 flagged (  7.27%,  31.4% of flagged)  vs rest 0.18 [0.17, 0.18], -34.00 [-34.39, -33.62]  CLEARLY DIFFERS
+    111.68.99.0                    1,399 rows       372 flagged ( 26.59%,   0.9% of flagged)  vs rest 1.60 [1.46, 1.74], +9.93 [+7.68, +12.31]
+  by destination network: 8 with >= 1,000 rows; clearly differ: 3 more, 1 less
+    192.168.1.0                  202,368 rows    24,545 flagged ( 12.13%,  59.7% of flagged)  vs rest 0.32 [0.31, 0.32], -25.91 [-26.39, -25.44]  CLEARLY DIFFERS
+    192.168.20.0                  10,037 rows     5,828 flagged ( 58.07%,  14.2% of flagged)  vs rest 3.88 [3.81, 3.96], +43.11 [+42.13, +44.08]  CLEARLY DIFFERS
+    111.68.99.0                    2,107 rows       826 flagged ( 39.20%,   2.0% of flagged)  vs rest 2.37 [2.25, 2.50], +22.68 [+20.61, +24.79]  CLEARLY DIFFERS
+
+appendix_5s (over TCP rows): 33,490 of 245,890 rows (13.62%); MI 0.1851 bits, U(flag|label) 0.322, U(label|flag) 0.085
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,000       310   0.24%       0.9%   52.1%  0.01 [0.01, 0.01], -27.38 [-27.74, -27.02]  CLEARLY DIFFERS  0.01 [0.01, 0.01], -27.90 [-28.16, -27.65]  CLEARLY DIFFERS
+  normal                              58,666    16,203  27.62%      48.4%   23.9%                                                2.99 [2.93, 3.05], +18.39 [+18.00, +18.77]  CLEARLY DIFFERS
+  DosHulk                             15,931     3,326  20.88%       9.9%    6.5%       0.76 [0.73, 0.78], -6.74 [-7.46, -6.01]       1.59 [1.54, 1.64], +7.76 [+7.12, +8.41]
+  DosSlowHttp                          9,679     2,231  23.05%       6.7%    3.9%       0.83 [0.80, 0.87], -4.57 [-5.47, -3.65]      1.74 [1.68, 1.81], +9.82 [+8.98, +10.68]
+  DosGoldenEye                         9,137     3,752  41.06%      11.2%    3.7%    1.49 [1.45, 1.53], +13.44 [+12.38, +14.52]  3.27 [3.18, 3.36], +28.50 [+27.49, +29.52]  CLEARLY DIFFERS
+  DosSlowloris                         5,683         0   0.00%       0.0%    2.3%  0.00 [0.00, 0.01], -27.62 [-27.98, -27.25]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -13.94 [-14.08, -13.79]  CLEARLY DIFFERS
+  FTPPatator                           5,592     3,602  64.41%      10.8%    2.3%  2.33 [2.28, 2.39], +36.79 [+35.48, +38.09]  CLEARLY DIFFERS  5.18 [5.07, 5.29], +51.98 [+50.70, +53.23]  CLEARLY DIFFERS
+  SSHPatator                           5,407     2,724  50.38%       8.1%    2.2%    1.82 [1.77, 1.88], +22.76 [+21.38, +24.14]  3.94 [3.83, 4.05], +37.59 [+36.25, +38.92]  CLEARLY DIFFERS
+  DosLOIC                              5,239       205   3.91%       0.6%    2.1%  0.14 [0.12, 0.16], -23.71 [-24.32, -23.04]  CLEARLY DIFFERS  0.28 [0.25, 0.32], -9.92 [-10.43, -9.34]  CLEARLY DIFFERS
+  httpWebAttack                        1,401       629  44.90%       1.9%    0.6%    1.63 [1.53, 1.73], +17.28 [+14.66, +19.92]  3.34 [3.15, 3.54], +31.46 [+28.87, +34.07]  CLEARLY DIFFERS
+  XssWeb                                 459       222  48.37%       0.7%    0.2%                                                                                            
+  SqlInjWeb                              456       218  47.81%       0.7%    0.2%                                                                                            
+  heartbleed                             240        68  28.33%       0.2%    0.1%                                                                                            
+  not-normal among flagged 51.6%, among unflagged 80.0%
+  starting in minutes :59-:01 of an hour: flagged 4.2%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.20.3                 176,923 rows    11,632 flagged (  6.57%,  34.7% of flagged)  vs rest 0.21 [0.20, 0.21], -25.12 [-25.49, -24.75]  CLEARLY DIFFERS
+    192.168.1.2                   13,860 rows     6,052 flagged ( 43.67%,  18.1% of flagged)  vs rest 3.69 [3.61, 3.77], +31.84 [+31.01, +32.68]  CLEARLY DIFFERS
+    192.168.1.4                   18,462 rows     4,617 flagged ( 25.01%,  13.8% of flagged)  vs rest 1.97 [1.92, 2.02], +12.31 [+11.68, +12.96]
+  by destination host: 7 with >= 1,000 rows; clearly differ: 4 more, 3 less
+    192.168.1.2                   53,766 rows    13,677 flagged ( 25.44%,  40.8% of flagged)  vs rest 2.47 [2.42, 2.52], +15.13 [+14.73, +15.52]  CLEARLY DIFFERS
+    192.168.20.3                   9,970 rows     5,461 flagged ( 54.77%,  16.3% of flagged)  vs rest 4.61 [4.51, 4.71], +42.89 [+41.91, +43.88]  CLEARLY DIFFERS
+    192.168.1.4                   13,754 rows     4,814 flagged ( 35.00%,  14.4% of flagged)  vs rest 2.83 [2.76, 2.91], +22.65 [+21.84, +23.46]  CLEARLY DIFFERS
+  by source network: 3 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.1.0                   44,236 rows    12,782 flagged ( 28.90%,  38.2% of flagged)  vs rest 2.81 [2.76, 2.87], +18.63 [+18.18, +19.07]  CLEARLY DIFFERS
+    192.168.20.0                 177,602 rows    11,942 flagged (  6.72%,  35.7% of flagged)  vs rest 0.21 [0.21, 0.22], -24.83 [-25.20, -24.46]  CLEARLY DIFFERS
+    111.68.99.0                    1,399 rows       368 flagged ( 26.30%,   1.1% of flagged)  vs rest 1.94 [1.78, 2.12], +12.76 [+10.51, +15.13]
+  by destination network: 8 with >= 1,000 rows; clearly differ: 3 more, 1 less
+    192.168.1.0                  202,368 rows    20,959 flagged ( 10.36%,  62.6% of flagged)  vs rest 0.36 [0.35, 0.37], -18.44 [-18.88, -17.99]  CLEARLY DIFFERS
+    192.168.20.0                  10,037 rows     5,511 flagged ( 54.91%,  16.5% of flagged)  vs rest 4.63 [4.53, 4.73], +43.04 [+42.06, +44.02]  CLEARLY DIFFERS
+    111.68.99.0                    2,107 rows       786 flagged ( 37.30%,   2.3% of flagged)  vs rest 2.78 [2.63, 2.94], +23.89 [+21.84, +25.98]  CLEARLY DIFFERS
+
+continuation (over TCP rows): 1,014 of 245,890 rows (0.41%); MI 0.0078 bits, U(flag|label) 0.203, U(label|flag) 0.004
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,000         0   0.00%       0.0%   52.1%  0.00 [0.00, 0.00], -1.65 [-1.75, -1.55]  CLEARLY DIFFERS       0.00 [0.00, 0.01], -0.86 [-0.91, -0.81]
+  normal                              58,666       966   1.65%      95.3%   23.9%                                                64.23 [48.07, 85.81], +1.62 [+1.52, +1.73]  CLEARLY DIFFERS
+  DosHulk                             15,931         0   0.00%       0.0%    6.5%  0.00 [0.00, 0.03], -1.65 [-1.75, -1.54]  CLEARLY DIFFERS       0.00 [0.00, 0.11], -0.44 [-0.47, -0.41]
+  DosSlowHttp                          9,679        44   0.45%       4.3%    3.9%  0.28 [0.20, 0.37], -1.19 [-1.35, -1.01]  CLEARLY DIFFERS       1.11 [0.82, 1.50], +0.04 [-0.07, +0.20]
+  DosGoldenEye                         9,137         3   0.03%       0.3%    3.7%  0.02 [0.01, 0.06], -1.61 [-1.72, -1.50]  CLEARLY DIFFERS       0.08 [0.02, 0.24], -0.39 [-0.43, -0.33]
+  DosSlowloris                         5,683         1   0.02%       0.1%    2.3%  0.01 [0.00, 0.08], -1.63 [-1.74, -1.50]  CLEARLY DIFFERS       0.04 [0.01, 0.30], -0.40 [-0.43, -0.32]
+  FTPPatator                           5,592         0   0.00%       0.0%    2.3%  0.00 [0.00, 0.09], -1.65 [-1.75, -1.53]  CLEARLY DIFFERS       0.00 [0.00, 0.34], -0.42 [-0.45, -0.35]
+  SSHPatator                           5,407         0   0.00%       0.0%    2.2%  0.00 [0.00, 0.09], -1.65 [-1.75, -1.52]  CLEARLY DIFFERS       0.00 [0.00, 0.35], -0.42 [-0.45, -0.35]
+  DosLOIC                              5,239         0   0.00%       0.0%    2.1%  0.00 [0.00, 0.09], -1.65 [-1.75, -1.52]  CLEARLY DIFFERS       0.00 [0.00, 0.36], -0.42 [-0.45, -0.34]
+  httpWebAttack                        1,401         0   0.00%       0.0%    0.6%  0.00 [0.00, 0.35], -1.65 [-1.75, -1.36]  CLEARLY DIFFERS       0.00 [0.01, 1.37], -0.41 [-0.44, -0.14]
+  XssWeb                                 459         0   0.00%       0.0%    0.2%                                                                                            
+  SqlInjWeb                              456         0   0.00%       0.0%    0.2%                                                                                            
+  heartbleed                             240         0   0.00%       0.0%    0.1%                                                                                            
+  not-normal among flagged 4.7%, among unflagged 76.4%
+  starting in minutes :59-:01 of an hour: flagged 4.9%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.1.2                   13,860 rows       260 flagged (  1.88%,  25.6% of flagged)  vs rest 5.77 [5.02, 6.64], +1.55 [+1.34, +1.79]  CLEARLY DIFFERS
+    192.168.1.4                   18,462 rows       196 flagged (  1.06%,  19.3% of flagged)  vs rest 2.95 [2.53, 3.45], +0.70 [+0.56, +0.86]
+    192.168.20.3                 176,923 rows        63 flagged (  0.04%,   6.2% of flagged)  vs rest 0.03 [0.02, 0.03], -1.34 [-1.43, -1.26]  CLEARLY DIFFERS
+  by destination host: 7 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.4                   13,754 rows       163 flagged (  1.19%,  16.1% of flagged)  vs rest 3.23 [2.74, 3.82], +0.82 [+0.65, +1.01]
+    192.168.1.2                   53,766 rows       110 flagged (  0.20%,  10.8% of flagged)  vs rest 0.43 [0.36, 0.53], -0.27 [-0.31, -0.21]
+    192.168.1.3                   22,571 rows        93 flagged (  0.41%,   9.2% of flagged)  vs rest 1.00 [0.81, 1.24], -0.00 [-0.08, +0.10]
+  by source network: 3 with >= 1,000 rows; clearly differ: 0 more, 1 less
+    192.168.1.0                   44,236 rows       526 flagged (  1.19%,  51.9% of flagged)  vs rest 4.91 [4.35, 5.56], +0.95 [+0.85, +1.05]
+    192.168.20.0                 177,602 rows        63 flagged (  0.04%,   6.2% of flagged)  vs rest 0.03 [0.02, 0.03], -1.36 [-1.45, -1.27]  CLEARLY DIFFERS
+    111.68.99.0                    1,399 rows         1 flagged (  0.07%,   0.1% of flagged)  vs rest 0.17 [0.02, 1.23], -0.34 [-0.41, -0.01]
+  by destination network: 8 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.0                  202,368 rows       640 flagged (  0.32%,  63.1% of flagged)  vs rest 0.37 [0.32, 0.42], -0.54 [-0.64, -0.46]
+    23.63.110.0                    1,517 rows        11 flagged (  0.73%,   1.1% of flagged)  vs rest 1.77 [0.98, 3.19], +0.31 [-0.01, +0.88]
+    142.250.180.0                  1,246 rows         9 flagged (  0.72%,   0.9% of flagged)  vs rest 1.76 [0.91, 3.38], +0.31 [-0.03, +0.96]
+
+zero_dur_rate: 312 of 258,070 rows (0.12%); MI 0.0003 bits, U(flag|label) 0.019, U(label|flag) 0.000
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,130       158   0.12%      50.6%   49.6%       0.68 [0.54, 0.86], -0.06 [-0.10, -0.02]       1.04 [0.83, 1.30], +0.00 [-0.02, +0.03]
+  normal                              70,709       128   0.18%      41.0%   27.4%                                                     1.84 [1.47, 2.31], +0.08 [+0.05, +0.12]
+  DosHulk                             15,931         4   0.03%       1.3%    6.2%       0.14 [0.05, 0.38], -0.16 [-0.19, -0.11]       0.20 [0.07, 0.53], -0.10 [-0.12, -0.06]
+  DosSlowHttp                          9,679        11   0.11%       3.5%    3.8%       0.63 [0.34, 1.16], -0.07 [-0.13, +0.03]       0.94 [0.51, 1.71], -0.01 [-0.06, +0.08]
+  DosGoldenEye                         9,137         1   0.01%       0.3%    3.5%       0.06 [0.01, 0.43], -0.17 [-0.21, -0.11]       0.09 [0.01, 0.62], -0.11 [-0.13, -0.06]
+  DosSlowloris                         5,683         0   0.00%       0.0%    2.2%       0.00 [0.00, 0.78], -0.18 [-0.22, -0.11]       0.00 [0.00, 1.14], -0.12 [-0.14, -0.05]
+  FTPPatator                           5,592         5   0.09%       1.6%    2.2%       0.49 [0.20, 1.21], -0.09 [-0.15, +0.03]       0.74 [0.30, 1.78], -0.03 [-0.09, +0.09]
+  SSHPatator                           5,407         2   0.04%       0.6%    2.1%       0.20 [0.05, 0.83], -0.14 [-0.19, -0.04]       0.30 [0.08, 1.21], -0.09 [-0.12, +0.01]
+  DosLOIC                              5,239         0   0.00%       0.0%    2.0%       0.00 [0.00, 0.84], -0.18 [-0.22, -0.10]       0.00 [0.00, 1.24], -0.12 [-0.14, -0.05]
+  httpWebAttack                        1,401         0   0.00%       0.0%    0.5%       0.00 [0.01, 3.15], -0.18 [-0.22, +0.09]       0.00 [0.02, 4.69], -0.12 [-0.14, +0.15]
+  XssWeb                                 459         2   0.44%       0.6%    0.2%                                                                                            
+  SqlInjWeb                              456         1   0.22%       0.3%    0.2%                                                                                            
+  heartbleed                             247         0   0.00%       0.0%    0.1%                                                                                            
+  not-normal among flagged 59.0%, among unflagged 72.6%
+  starting in minutes :59-:01 of an hour: flagged 0.0%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.20.3                 176,971 rows       170 flagged (  0.10%,  54.5% of flagged)  vs rest 0.55 [0.44, 0.69], -0.08 [-0.11, -0.05]
+    192.168.1.2                   14,375 rows        72 flagged (  0.50%,  23.1% of flagged)  vs rest 5.09 [3.91, 6.61], +0.40 [+0.30, +0.53]
+    192.168.1.4                   22,060 rows        16 flagged (  0.07%,   5.1% of flagged)  vs rest 0.58 [0.35, 0.96], -0.05 [-0.08, -0.01]
+  by destination host: 10 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.7                   95,406 rows       124 flagged (  0.13%,  39.7% of flagged)  vs rest 1.12 [0.90, 1.41], +0.01 [-0.01, +0.04]
+    192.168.1.2                   53,898 rows        46 flagged (  0.09%,  14.7% of flagged)  vs rest 0.66 [0.48, 0.90], -0.04 [-0.07, -0.01]
+    192.168.1.3                   23,206 rows        19 flagged (  0.08%,   6.1% of flagged)  vs rest 0.66 [0.41, 1.04], -0.04 [-0.08, +0.01]
+  by source network: 4 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.20.0                 177,651 rows       172 flagged (  0.10%,  55.1% of flagged)  vs rest 0.56 [0.45, 0.70], -0.08 [-0.11, -0.05]
+    192.168.1.0                   52,223 rows        97 flagged (  0.19%,  31.1% of flagged)  vs rest 1.78 [1.40, 2.26], +0.08 [+0.04, +0.12]
+    142.250.185.0                  1,254 rows         1 flagged (  0.08%,   0.3% of flagged)  vs rest 0.66 [0.09, 4.69], -0.04 [-0.11, +0.33]
+  by destination network: 13 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.0                  204,607 rows       217 flagged (  0.11%,  69.6% of flagged)  vs rest 0.60 [0.47, 0.76], -0.07 [-0.11, -0.04]
+    192.168.20.0                  10,040 rows        13 flagged (  0.13%,   4.2% of flagged)  vs rest 1.07 [0.62, 1.87], +0.01 [-0.05, +0.10]
+    23.63.110.0                    1,517 rows         7 flagged (  0.46%,   2.2% of flagged)  vs rest 3.88 [1.84, 8.20], +0.34 [+0.10, +0.83]
+
+duplicate: 0 of 258,070 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,130         0   0.00%          -   49.6%      1.00 [0.01, 27.81], +0.00 [-0.01, +0.00]      1.00 [0.02, 51.11], +0.00 [-0.00, +0.00]
+  normal                              70,709         0   0.00%          -   27.4%                                                   1.00 [0.05, 133.55], +0.00 [-0.00, +0.01]
+  DosHulk                             15,931         0   0.00%          -    6.2%     1.00 [0.09, 223.68], +0.00 [-0.01, +0.02]     1.00 [0.30, 765.98], +0.00 [-0.00, +0.02]
+  DosSlowHttp                          9,679         0   0.00%          -    3.8%     1.00 [0.14, 368.14], +0.00 [-0.01, +0.04]    1.00 [0.51, 1293.22], +0.00 [-0.00, +0.04]
+  DosGoldenEye                         9,137         0   0.00%          -    3.5%     1.00 [0.15, 389.98], +0.00 [-0.01, +0.04]    1.00 [0.54, 1372.91], +0.00 [-0.00, +0.04]
+  DosSlowloris                         5,683         0   0.00%          -    2.2%     1.00 [0.25, 626.93], +0.00 [-0.01, +0.07]    1.00 [0.88, 2237.75], +0.00 [-0.00, +0.07]
+  FTPPatator                           5,592         0   0.00%          -    2.2%     1.00 [0.25, 637.13], +0.00 [-0.01, +0.07]    1.00 [0.90, 2274.97], +0.00 [-0.00, +0.07]
+  SSHPatator                           5,407         0   0.00%          -    2.1%     1.00 [0.26, 658.93], +0.00 [-0.01, +0.07]    1.00 [0.93, 2354.51], +0.00 [-0.00, +0.07]
+  DosLOIC                              5,239         0   0.00%          -    2.0%     1.00 [0.27, 680.05], +0.00 [-0.01, +0.07]    1.00 [0.96, 2431.61], +0.00 [-0.00, +0.07]
+  httpWebAttack                        1,401         0   0.00%          -    0.5%    1.00 [1.00, 2541.05], +0.00 [-0.01, +0.27]    1.00 [3.63, 9223.78], +0.00 [-0.00, +0.27]
+  XssWeb                                 459         0   0.00%          -    0.2%                                                                                            
+  SqlInjWeb                              456         0   0.00%          -    0.2%                                                                                            
+  heartbleed                             247         0   0.00%          -    0.1%                                                                                            
+
+proto0: 713 of 258,070 rows (0.28%); MI 0.0044 bits, U(flag|label) 0.159, U(label|flag) 0.002
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,130        30   0.02%       4.2%   49.6%       0.02 [0.02, 0.03], -0.94 [-1.02, -0.87]       0.04 [0.03, 0.06], -0.50 [-0.54, -0.46]
+  normal                              70,709       683   0.97%      95.8%   27.4%                                                  60.33 [41.86, 86.95], +0.95 [+0.88, +1.02]
+  DosHulk                             15,931         0   0.00%       0.0%    6.2%       0.00 [0.00, 0.05], -0.97 [-1.04, -0.89]       0.00 [0.00, 0.17], -0.29 [-0.32, -0.26]
+  DosSlowHttp                          9,679         0   0.00%       0.0%    3.8%       0.00 [0.00, 0.09], -0.97 [-1.04, -0.89]       0.00 [0.00, 0.29], -0.29 [-0.31, -0.24]
+  DosGoldenEye                         9,137         0   0.00%       0.0%    3.5%       0.00 [0.00, 0.09], -0.97 [-1.04, -0.88]       0.00 [0.00, 0.31], -0.29 [-0.31, -0.24]
+  DosSlowloris                         5,683         0   0.00%       0.0%    2.2%       0.00 [0.00, 0.15], -0.97 [-1.04, -0.87]       0.00 [0.00, 0.50], -0.28 [-0.30, -0.21]
+  FTPPatator                           5,592         0   0.00%       0.0%    2.2%       0.00 [0.00, 0.15], -0.97 [-1.04, -0.87]       0.00 [0.00, 0.51], -0.28 [-0.30, -0.21]
+  SSHPatator                           5,407         0   0.00%       0.0%    2.1%       0.00 [0.00, 0.15], -0.97 [-1.04, -0.87]       0.00 [0.00, 0.52], -0.28 [-0.30, -0.21]
+  DosLOIC                              5,239         0   0.00%       0.0%    2.0%       0.00 [0.00, 0.16], -0.97 [-1.04, -0.86]       0.00 [0.00, 0.54], -0.28 [-0.30, -0.21]
+  httpWebAttack                        1,401         0   0.00%       0.0%    0.5%       0.00 [0.00, 0.59], -0.97 [-1.04, -0.68]       0.00 [0.01, 2.05], -0.28 [-0.30, -0.00]
+  XssWeb                                 459         0   0.00%       0.0%    0.2%                                                                                            
+  SqlInjWeb                              456         0   0.00%       0.0%    0.2%                                                                                            
+  heartbleed                             247         0   0.00%       0.0%    0.1%                                                                                            
+  not-normal among flagged 4.2%, among unflagged 72.8%
+  starting in minutes :59-:01 of an hour: flagged 5.0%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.20.3                 176,971 rows        44 flagged (  0.02%,   6.2% of flagged)  vs rest 0.03 [0.02, 0.04], -0.80 [-0.86, -0.74]
+    192.168.1.2                   14,375 rows        27 flagged (  0.19%,   3.8% of flagged)  vs rest 0.67 [0.45, 0.98], -0.09 [-0.16, -0.01]
+    192.168.1.3                   12,549 rows        16 flagged (  0.13%,   2.2% of flagged)  vs rest 0.45 [0.27, 0.74], -0.16 [-0.21, -0.07]
+  by destination host: 10 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.2                   53,898 rows        37 flagged (  0.07%,   5.2% of flagged)  vs rest 0.21 [0.15, 0.29], -0.26 [-0.29, -0.23]
+    192.168.1.7                   95,406 rows        11 flagged (  0.01%,   1.5% of flagged)  vs rest 0.03 [0.01, 0.05], -0.42 [-0.45, -0.39]
+    192.168.1.3                   23,206 rows         6 flagged (  0.03%,   0.8% of flagged)  vs rest 0.09 [0.04, 0.19], -0.28 [-0.30, -0.24]
+  by source network: 4 with >= 1,000 rows; clearly differ: 0 more, 0 less
+    192.168.1.0                   52,223 rows        63 flagged (  0.12%,   8.8% of flagged)  vs rest 0.38 [0.30, 0.49], -0.20 [-0.23, -0.15]
+    192.168.20.0                 177,651 rows        45 flagged (  0.03%,   6.3% of flagged)  vs rest 0.03 [0.02, 0.04], -0.81 [-0.87, -0.74]
+    111.68.99.0                    1,399 rows         0 flagged (  0.00%,   0.0% of flagged)  vs rest 0.00 [0.01, 2.06], -0.28 [-0.30, -0.00]
+  by destination network: 13 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    224.0.0.0                      1,175 rows       379 flagged ( 32.26%,  53.2% of flagged)  vs rest 248.09 [216.66, 284.08], +32.13 [+29.51, +34.85]  CLEARLY DIFFERS
+    192.168.1.0                  204,607 rows        65 flagged (  0.03%,   9.1% of flagged)  vs rest 0.03 [0.02, 0.03], -1.18 [-1.28, -1.09]  CLEARLY DIFFERS
+    111.68.99.0                    2,113 rows         6 flagged (  0.28%,   0.8% of flagged)  vs rest 1.03 [0.46, 2.29], +0.01 [-0.15, +0.34]
+
+oversized: 1,853 of 258,070 rows (0.72%); MI 0.0108 bits, U(flag|label) 0.176, U(label|flag) 0.005
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,130         4   0.00%       0.2%   49.6%  0.00 [0.00, 0.00], -1.99 [-2.09, -1.89]  CLEARLY DIFFERS  0.00 [0.00, 0.01], -1.42 [-1.49, -1.36]  CLEARLY DIFFERS
+  normal                              70,709     1,407   1.99%      75.9%   27.4%                                                8.36 [7.52, 9.30], +1.75 [+1.65, +1.86]  CLEARLY DIFFERS
+  DosHulk                             15,931        54   0.34%       2.9%    6.2%  0.17 [0.13, 0.22], -1.65 [-1.78, -1.51]  CLEARLY DIFFERS       0.46 [0.35, 0.60], -0.40 [-0.49, -0.30]
+  DosSlowHttp                          9,679         3   0.03%       0.2%    3.8%  0.02 [0.01, 0.05], -1.96 [-2.07, -1.84]  CLEARLY DIFFERS       0.04 [0.01, 0.13], -0.71 [-0.75, -0.65]
+  DosGoldenEye                         9,137        97   1.06%       5.2%    3.5%       0.53 [0.43, 0.65], -0.93 [-1.15, -0.68]       1.50 [1.23, 1.84], +0.36 [+0.16, +0.59]
+  DosSlowloris                         5,683         0   0.00%       0.0%    2.2%  0.00 [0.00, 0.07], -1.99 [-2.10, -1.87]  CLEARLY DIFFERS       0.00 [0.00, 0.19], -0.73 [-0.77, -0.66]
+  FTPPatator                           5,592         0   0.00%       0.0%    2.2%  0.00 [0.00, 0.07], -1.99 [-2.10, -1.87]  CLEARLY DIFFERS       0.00 [0.00, 0.19], -0.73 [-0.77, -0.66]
+  SSHPatator                           5,407         0   0.00%       0.0%    2.1%  0.00 [0.00, 0.07], -1.99 [-2.10, -1.87]  CLEARLY DIFFERS       0.00 [0.00, 0.20], -0.73 [-0.77, -0.66]
+  DosLOIC                              5,239       184   3.51%       9.9%    2.0%       1.77 [1.52, 2.05], +1.52 [+1.05, +2.07]  5.32 [4.58, 6.18], +2.85 [+2.39, +3.39]  CLEARLY DIFFERS
+  httpWebAttack                        1,401        20   1.43%       1.1%    0.5%       0.72 [0.46, 1.11], -0.56 [-1.07, +0.21]       2.00 [1.29, 3.10], +0.71 [+0.21, +1.48]
+  XssWeb                                 459        10   2.18%       0.5%    0.2%                                                                                            
+  SqlInjWeb                              456        56  12.28%       3.0%    0.2%                                                                                            
+  heartbleed                             247        18   7.29%       1.0%    0.1%                                                                                            
+  not-normal among flagged 24.1%, among unflagged 73.0%
+  starting in minutes :59-:01 of an hour: flagged 3.6%, all rows 2.2% (even spread 5.0%)
+  by source host: 6 with >= 1,000 rows; clearly differ: 4 more, 1 less
+    192.168.1.4                   22,060 rows       548 flagged (  2.48%,  29.6% of flagged)  vs rest 4.49 [4.07, 4.96], +1.93 [+1.73, +2.15]  CLEARLY DIFFERS
+    192.168.20.3                 176,971 rows       377 flagged (  0.21%,  20.3% of flagged)  vs rest 0.12 [0.10, 0.13], -1.61 [-1.70, -1.51]  CLEARLY DIFFERS
+    192.168.1.2                   14,375 rows       324 flagged (  2.25%,  17.5% of flagged)  vs rest 3.59 [3.19, 4.05], +1.63 [+1.39, +1.88]  CLEARLY DIFFERS
+  by destination host: 10 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.1.2                   53,898 rows       466 flagged (  0.86%,  25.1% of flagged)  vs rest 1.27 [1.15, 1.41], +0.19 [+0.10, +0.27]
+    192.168.1.4                   14,739 rows       240 flagged (  1.63%,  13.0% of flagged)  vs rest 2.46 [2.15, 2.81], +0.97 [+0.77, +1.19]
+    111.68.99.199                  2,056 rows       221 flagged ( 10.75%,  11.9% of flagged)  vs rest 16.86 [14.75, 19.27], +10.11 [+8.84, +11.52]  CLEARLY DIFFERS
+  by source network: 4 with >= 1,000 rows; clearly differ: 2 more, 1 less
+    192.168.1.0                   52,223 rows     1,053 flagged (  2.02%,  56.8% of flagged)  vs rest 5.19 [4.73, 5.68], +1.63 [+1.51, +1.75]  CLEARLY DIFFERS
+    192.168.20.0                 177,651 rows       422 flagged (  0.24%,  22.8% of flagged)  vs rest 0.13 [0.12, 0.15], -1.54 [-1.64, -1.45]  CLEARLY DIFFERS
+    111.68.99.0                    1,399 rows        87 flagged (  6.22%,   4.7% of flagged)  vs rest 9.04 [7.34, 11.14], +5.53 [+4.38, +6.92]  CLEARLY DIFFERS
+  by destination network: 13 with >= 1,000 rows; clearly differ: 1 more, 1 less
+    192.168.1.0                  204,607 rows       810 flagged (  0.40%,  43.7% of flagged)  vs rest 0.20 [0.19, 0.22], -1.56 [-1.68, -1.44]  CLEARLY DIFFERS
+    111.68.99.0                    2,113 rows       228 flagged ( 10.79%,  12.3% of flagged)  vs rest 17.00 [14.90, 19.39], +10.16 [+8.90, +11.55]  CLEARLY DIFFERS
+    192.168.20.0                  10,040 rows        36 flagged (  0.36%,   1.9% of flagged)  vs rest 0.49 [0.35, 0.68], -0.37 [-0.48, -0.23]
+
+v6_zero_flags (over TCP rows): 0 of 245,890 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,000         0   0.00%          -   52.1%      1.00 [0.01, 23.10], +0.00 [-0.01, +0.00]      1.00 [0.02, 46.42], +0.00 [-0.00, +0.00]
+  normal                              58,666         0   0.00%          -   23.9%                                                   1.00 [0.06, 160.84], +0.00 [-0.00, +0.01]
+  DosHulk                             15,931         0   0.00%          -    6.5%     1.00 [0.07, 185.58], +0.00 [-0.01, +0.02]     1.00 [0.29, 727.45], +0.00 [-0.00, +0.02]
+  DosSlowHttp                          9,679         0   0.00%          -    3.9%     1.00 [0.12, 305.44], +0.00 [-0.01, +0.04]    1.00 [0.48, 1229.81], +0.00 [-0.00, +0.04]
+  DosGoldenEye                         9,137         0   0.00%          -    3.7%     1.00 [0.13, 323.56], +0.00 [-0.01, +0.04]    1.00 [0.51, 1305.74], +0.00 [-0.00, +0.04]
+  DosSlowloris                         5,683         0   0.00%          -    2.3%     1.00 [0.20, 520.16], +0.00 [-0.01, +0.07]    1.00 [0.84, 2129.75], +0.00 [-0.00, +0.07]
+  FTPPatator                           5,592         0   0.00%          -    2.3%     1.00 [0.21, 528.62], +0.00 [-0.01, +0.07]    1.00 [0.85, 2165.22], +0.00 [-0.00, +0.07]
+  SSHPatator                           5,407         0   0.00%          -    2.2%     1.00 [0.22, 546.70], +0.00 [-0.01, +0.07]    1.00 [0.88, 2241.01], +0.00 [-0.00, +0.07]
+  DosLOIC                              5,239         0   0.00%          -    2.1%     1.00 [0.22, 564.23], +0.00 [-0.01, +0.07]    1.00 [0.91, 2314.47], +0.00 [-0.00, +0.07]
+  httpWebAttack                        1,401         0   0.00%          -    0.6%    1.00 [0.83, 2108.26], +0.00 [-0.01, +0.27]    1.00 [3.46, 8786.07], +0.00 [-0.00, +0.27]
+  XssWeb                                 459         0   0.00%          -    0.2%                                                                                            
+  SqlInjWeb                              456         0   0.00%          -    0.2%                                                                                            
+  heartbleed                             240         0   0.00%          -    0.1%                                                                                            
+
+iat_ts: 0 of 258,070 rows (0.00%); MI 0.0000 bits, U(flag|label) n/a (flag absent), U(label|flag) n/a
+  label                                 rows   flagged   share of flagged  of all                    vs normal: RR, RD (points)                      vs rest: RR, RD (points)
+  portscan                           128,130         0   0.00%          -   49.6%      1.00 [0.01, 27.81], +0.00 [-0.01, +0.00]      1.00 [0.02, 51.11], +0.00 [-0.00, +0.00]
+  normal                              70,709         0   0.00%          -   27.4%                                                   1.00 [0.05, 133.55], +0.00 [-0.00, +0.01]
+  DosHulk                             15,931         0   0.00%          -    6.2%     1.00 [0.09, 223.68], +0.00 [-0.01, +0.02]     1.00 [0.30, 765.98], +0.00 [-0.00, +0.02]
+  DosSlowHttp                          9,679         0   0.00%          -    3.8%     1.00 [0.14, 368.14], +0.00 [-0.01, +0.04]    1.00 [0.51, 1293.22], +0.00 [-0.00, +0.04]
+  DosGoldenEye                         9,137         0   0.00%          -    3.5%     1.00 [0.15, 389.98], +0.00 [-0.01, +0.04]    1.00 [0.54, 1372.91], +0.00 [-0.00, +0.04]
+  DosSlowloris                         5,683         0   0.00%          -    2.2%     1.00 [0.25, 626.93], +0.00 [-0.01, +0.07]    1.00 [0.88, 2237.75], +0.00 [-0.00, +0.07]
+  FTPPatator                           5,592         0   0.00%          -    2.2%     1.00 [0.25, 637.13], +0.00 [-0.01, +0.07]    1.00 [0.90, 2274.97], +0.00 [-0.00, +0.07]
+  SSHPatator                           5,407         0   0.00%          -    2.1%     1.00 [0.26, 658.93], +0.00 [-0.01, +0.07]    1.00 [0.93, 2354.51], +0.00 [-0.00, +0.07]
+  DosLOIC                              5,239         0   0.00%          -    2.0%     1.00 [0.27, 680.05], +0.00 [-0.01, +0.07]    1.00 [0.96, 2431.61], +0.00 [-0.00, +0.07]
+  httpWebAttack                        1,401         0   0.00%          -    0.5%    1.00 [1.00, 2541.05], +0.00 [-0.01, +0.27]    1.00 [3.63, 9223.78], +0.00 [-0.00, +0.27]
+  XssWeb                                 459         0   0.00%          -    0.2%                                                                                            
+  SqlInjWeb                              456         0   0.00%          -    0.2%                                                                                            
+  heartbleed                             247         0   0.00%          -    0.1%                                                                                            
