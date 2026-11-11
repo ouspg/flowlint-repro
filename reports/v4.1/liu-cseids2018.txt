@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "~/datasets/flowlint/r5/flowlint-v4.1/flowlint.py", line 457, in <module>
+    main()
+    ~~~~^^
+  File "~/datasets/flowlint/r5/flowlint-v4.1/flowlint.py", line 402, in main
+    post_tools(con, a.sources, cols, mapped)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/datasets/flowlint/r5/flowlint-v4.1/flowlint.py", line 199, in post_tools
+    con.execute("insert into numfmt " + " union all ".join(parts))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 30.5 MiB (14.8 GiB/14.9 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads

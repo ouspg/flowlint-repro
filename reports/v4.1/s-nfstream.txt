@@ -1,0 +1,41 @@
+dataset: s-nfstream
+lineage: not CICFlowMeter-like
+mapped:  5/27 columns
+  F1   n/a    timestamp_format                              lineage is not CICFlowMeter: this check assumes its column meanings
+  F2   n/a    time_and_length_units                         lineage is not CICFlowMeter: this check assumes its column meanings
+  F3   n/a    inferred_flow_timeout                         lineage is not CICFlowMeter: this check assumes its column meanings
+  F4   n/a    timestamp_resolution                          lineage is not CICFlowMeter: this check assumes its column meanings
+  F5   n/a    flow_id_order                                 lineage is not CICFlowMeter: this check assumes its column meanings
+  C1   n/a    offload_frames                                lineage is not CICFlowMeter: this check assumes its column meanings
+  C2   n/a    disordered_input                              lineage is not CICFlowMeter: this check assumes its column meanings
+  C3   n/a    timestamps_out_of_range  0/0                  
+  C4   n/a    file_boundaries          0/0                  
+  D1   n/a    timeout_splits                                lineage is not CICFlowMeter: this check assumes its column meanings
+  D2   n/a    split_syn_retries                             lineage is not CICFlowMeter: this check assumes its column meanings
+  V1   clean  ipv6_present             1900/4100            
+  V2   n/a    icmp_missing                                  lineage is not CICFlowMeter: this check assumes its column meanings
+  V3   clean  udp_present              900/4100             
+  V4   n/a    unsupported_traffic                           lineage is not CICFlowMeter: this check assumes its column meanings
+  V5   n/a    single_packet_flows_missing                      lineage is not CICFlowMeter: this check assumes its column meanings
+  E1   n/a    ipv6_zero_flags                               lineage is not CICFlowMeter: this check assumes its column meanings
+  E2   n/a    ipv6_protocol_0                               lineage is not CICFlowMeter: this check assumes its column meanings
+  E3   n/a    ipv4_frames_as_ipv6                           lineage is not CICFlowMeter: this check assumes its column meanings
+  E4   n/a    ipv6_milliseconds                             lineage is not CICFlowMeter: this check assumes its column meanings
+  E5   n/a    ipv6_udp_header_length                        lineage is not CICFlowMeter: this check assumes its column meanings
+  E6   n/a    tcp_flag_counts                               lineage is not CICFlowMeter: this check assumes its column meanings
+  E7   n/a    split_after_first_fin                         lineage is not CICFlowMeter: this check assumes its column meanings
+  E8   n/a    split_after_fin_exchange                      lineage is not CICFlowMeter: this check assumes its column meanings
+  E9   n/a    first_packet_twice                            lineage is not CICFlowMeter: this check assumes its column meanings
+  E10  n/a    infinite_rates                                lineage is not CICFlowMeter: this check assumes its column meanings
+  E11  n/a    iat_timestamp            0/0                  
+  E12  n/a    time_in_features         0/0                  
+  H1   clean  post_processing          0/4100               0 exact duplicate rows; 0 empty rows; 0.0% of rows reuse a 5-tuple; no source-file column
+  H2   clean  csv_format               0/1                  Line endings by file: CRLF 1
+  H3   clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  H4   clean  rows_dropped_by_reader   0/4100               4100 data lines in the files, 4100 rows read (0 blank lines)
+  H5   clean  post_processing_tools    0/4                  no trace of a spreadsheet, pandas, concatenation or deduplication
+  H6   n/a    pandas_index                                  no saved index column
+  H7   clean  number_rewritten         0/0                  no doubles >= 1e7 (smaller ones look the same from every writer)
+  G1   clean  address_family                                clean (0 columns; address column src_ip, protocol column protocol, IPv6 share 0.46) | two-way rows: dst2src_packets > 0
+  G2   clean  split_gap                                     clean (0/1800 TCP rows start within 0.1 s of the previous row's end on their 5-tuple, 0.0%; duration unit 1/1000 s) | columns: src_ip src_port -> dst_ip dst_port, protocol protocol, start "bidirectional_first_seen_ms"::double / 1000.0, duration bidirectional_last_seen_ms"::double - "bidirectional_first_seen_ms | rows within 0.1 s that start with a SYN (attempts, not pieces; v4.1): 0, SYN from bidirectional_syn_packets | timeout cuts 0; within 10 ms 0.00% of TCP rows, 0/0 against 10-100 ms | rows overlapping the previous row on their 5-tuple by up to 1 s: 0.0% of repeats (the same connection written twice?) | gap to previous row on the 5-tuple: <=10 ms 0, <=0.1 s 0, <=1 s 0, <=5 s 0, <=2 min 0, longer 0, first row 1800
+  G3   n/a    ecn_order                                     cwr ['bidirectional_cwr_packets'], ece ['bidirectional_ece_packets'], syn ['bidirectional_syn_packets'], pkts ['bidirectional_packets'] | 1800 TCP rows, 900 handshake-only, 0 of them with ECN flags, 0 with CWR > ECE | verdict: n/a

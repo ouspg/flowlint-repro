@@ -1,0 +1,50 @@
+A-fmn: < G1 fire address_family < G2 fire split_gap > G1 clean address_family > G2 clean split_gap 
+A-hplus: < G1 fire address_family > G1 clean address_family 
+A-v3: same
+A-zeek: < G1 fire address_family < G2 fire split_gap > G1 clean address_family > G2 clean split_gap 
+A-zfmfix: < G1 fire address_family < G2 fire split_gap > G1 clean address_family > G2 clean split_gap 
+A-zfmstock: < G1 fire address_family < G2 fire split_gap > G1 clean address_family > G2 clean split_gap 
+bccc-cic-ids2017: same
+cicddos2019: same
+cicids2017-orig: same
+ciciot2023: same
+cipmaids2023-1: same
+cipmaids2023-2: same
+crcddos2022: same
+cse-cic-ids2018: same
+D-hikari2021: < G1 fire address_family > G1 n/a address_family 
+engelen: same
+insdn: same
+liu-cicids2017: same
+liu-cseids2018: same
+ls23pr: same
+lspr24: same
+lycos-monday: same
+m-argus: same
+m-fmn: same
+m-huang-ref: same
+m-huang-v6c: same
+m-nfm: same
+m-nfstream: same
+m-ntl: same
+m-pycic: same
+m-stock-fixed: same
+m-stock-v6on: same
+m-v3: same
+m-zeek: same
+m-zfm: same
+s-argus: same
+s-fmn: same
+s-huang-ref: same
+s-huang-v6c: same
+s-nfm: same
+s-nfstream: same
+s-ntl: same
+s-pycic: same
+s-stock-fixed: same
+s-stock-v6on: same
+s-v3: same
+s-zeek: same
+s-zfm: same
+trustlab: same
+DONE

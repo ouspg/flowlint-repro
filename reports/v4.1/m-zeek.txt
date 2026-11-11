@@ -1,0 +1,9 @@
+dataset: m-zeek
+lineage: Zeek conn log
+mapped:  7/27 columns
+  C4   clean  file_boundaries          0/11                 
+  C5   clean  capture_loss             3731/431290          0.87% of TCP connections have sequence gaps
+  D3   info   direction_guessed        40236/431290         9.33% of TCP connections flipped by heuristic
+  G1   clean  address_family                                clean (0 columns; address column id.orig_h, protocol column proto, IPv6 share 0.04) | two-way rows: resp_pkts > 0
+  G2   clean  split_gap                                     clean (212/431290 TCP rows start within 0.1 s of the previous row's end on their 5-tuple, 0.0%; duration unit 1/1 s) | columns: id.orig_h id.orig_p -> id.resp_h id.resp_p, protocol proto, start "ts"::double / 1, duration duration | rows within 0.1 s that start with a SYN (attempts, not pieces; v4.1): 281, SYN from history | timeout cuts 0; within 10 ms 0.05% of TCP rows, 205/7 against 10-100 ms | rows overlapping the previous row on their 5-tuple by up to 1 s: 0.0% of repeats (the same connection written twice?) | gap to previous row on the 5-tuple: <=10 ms 205, <=0.1 s 7, <=1 s 266, <=5 s 3985, <=2 min 1772, longer 0, first row 424774
+  G3   n/a    ecn_order                                     n/a (columns cwr [] ece [] syn [] pkts [])

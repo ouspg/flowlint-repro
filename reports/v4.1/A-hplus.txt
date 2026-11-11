@@ -1,0 +1,41 @@
+dataset: A-hplus
+lineage: Huang et al. (fix/packet-segment-lengths)
+mapped:  25/27 columns
+  F1   info   timestamp_format                              epoch numbers (patched build, LSPR fork, or post-processing)
+  F2   info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: IP lengths, 1st percentile of TCP minimum 40 bytes (Huang et al.'s packet-length fix)
+  F3   info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  F4   info   timestamp_resolution                          sub-second
+  F5   info   flow_id_order            275/2112088          Flow ID starts with the destination on 0.01% of rows (follows the flow direction)
+  C1   fire   offload_frames           469844/2112088       packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 24860 bytes
+  C2   info   disordered_input         31/2112088           31 flows with negative duration (0 of 1 ms or more), most negative -0.013 ms
+  C3   clean  timestamps_out_of_range  0/2112088            0 flows start more than 400 days from the median (2017-07-05)
+  C4   clean  file_boundaries          0/42                 0 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): none
+  D1   fire   timeout_splits           2347/1102533         long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  D2   clean  split_syn_retries        14382/1102533        1.3% of TCP rows are a retried connection attempt split off as its own flow
+  V1   clean  ipv6_present             2585/2112088         
+  V2   clean  icmp_missing             264/2112088          634 rows with protocol 1 (ICMP), 264 with protocol 0, 222 with protocol 58 (ICMPv6)
+  V3   clean  udp_present              1001872/2112088      
+  V4   fire   unsupported_traffic      6673/2112088         garbage 6409 rows/176534 pkts (0.31% of packets), fragment 264 rows/1030 pkts (0.0% of packets)
+  V5   clean  single_packet_flows_missing 3860/2112088         3860 one-packet flows (0.183%)
+  E1   n/a    ipv6_zero_flags          0/0                  TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%
+  E2   clean  ipv6_protocol_0          0/2585               
+  E3   clean  ipv4_frames_as_ipv6      0/2585               
+  E4   clean  ipv6_milliseconds        2363/2104405         raw start times IPv6 ~1e15, IPv4 ~1e15; median start IPv6 2017-07-05, IPv4 2017-07-05; median duration of multi-packet TCP/UDP flows IPv6 63002173 us, IPv4 162998 us
+  E5   clean  ipv6_udp_header_length   0/2363               UDP header bytes per forward packet (median): IPv6 8.0, IPv4 8.0; 0 IPv6 UDP rows differ from the IPv4 value
+  E6   clean  tcp_flag_counts          66390/1102533        SYN Flag Count 0 on 6.0% of IPv4 TCP rows
+  E7   clean  split_after_first_fin    12350/1102533        1.1% of TCP rows look like the closing packets of a connection cut at the first FIN
+  E8   clean  split_after_fin_exchange 6/1102533            0.0% of TCP rows are the final ACK of a connection, split off after both FINs; 930 more are a lone RST after both FINs
+  E9   clean  first_packet_twice       146/38186            146 of 38186 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  E10  fire   infinite_rates           4431/2112088         rates over a zero duration: NaN 0, infinite 0; negative placeholder on zero-duration rows 4400; negative rate with a nonzero duration 31; duration 0 in 4400 rows
+  E11  clean  iat_timestamp            0/2112088            
+  E12  clean  time_in_features         0/200000             
+  H1   clean  post_processing          0/2112088            0 exact duplicate rows; 0 empty rows; 48.6% of rows reuse a 5-tuple; no source-file column
+  H2   clean  csv_format               0/5                  Line endings by file: LF 5
+  H3   clean  spreadsheet_row_cap      0/5                  0 of 5 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  H4   clean  rows_dropped_by_reader   0/2112088            2112088 data lines in the files, 2112088 rows read (0 blank lines)
+  H5   clean  post_processing_tools    0/4                  no trace of a spreadsheet, pandas, concatenation or deduplication
+  H6   n/a    pandas_index                                  no saved index column
+  H7   clean  number_rewritten         0/355469             doubles >= 1e7: 355469 Java (2.9999E7), 0 Python (29999000.0), 0 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 0 other decimals (can't say); as written by Java: Flow Bytes/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min
+  G1   clean  address_family                                clean (0 columns; address column Src IP, protocol column Protocol, IPv6 share 0.00) | two-way rows: Total Bwd packets > 0
+  G2   fire   split_gap                                     fire (812/1102533 TCP rows start within 0.1 s of the previous row's end on their 5-tuple, 0.1%; duration unit 1/1e+06 s) | columns: Src IP Src Port -> Dst IP Dst Port, protocol Protocol, start "Timestamp"::double / 1000000.0, duration Flow Duration | rows within 0.1 s that start with a SYN (attempts, not pieces; v4.1): 8202, SYN from SYN Flag Count | timeout cuts 812 (previous row lasted ~120 s); within 10 ms 0.01% of TCP rows, 56/756 against 10-100 ms | rows overlapping the previous row on their 5-tuple by up to 1 s: 0.0% of repeats (the same connection written twice?) | gap to previous row on the 5-tuple: <=10 ms 56, <=0.1 s 756, <=1 s 5944, <=5 s 3482, <=2 min 232715, longer 55530, first row 795848
+  G3   clean  ecn_order                                     cwr ['CWR Flag Count'], ece ['ECE Flag Count'], syn ['SYN Flag Count'], pkts ['Total Fwd Packet', 'Total Bwd packets'] | 1102533 TCP rows, 39726 handshake-only, 20 of them with ECN flags, 0 with CWR > ECE | verdict: clean

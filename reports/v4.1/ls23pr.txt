@@ -1,0 +1,41 @@
+dataset: ls23pr
+lineage: LSPR fork (Dijk et al.)
+mapped:  25/27 columns
+  F1   info   timestamp_format                              epoch numbers (patched build, LSPR fork, or post-processing)
+  F2   info   time_and_length_units                         time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: IPv4: payload plus TCP header, 1st percentile of TCP minimum 20 bytes; IPv6: payload bytes (minimum 0 on 100% of TCP rows; Java CICFlowMeter-like) (the families differ)
+  F3   info   inferred_flow_timeout                         max duration 120.0 s; 99.99th pct 120.0 s
+  F4   info   timestamp_resolution                          sub-second
+  F5   info   flow_id_order            0/16353511           Flow ID starts with the destination on 0.00% of rows (follows the flow direction)
+  C1   clean  offload_frames           0/16353511           packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 1442 bytes
+  C2   clean  disordered_input         0/16353511           0 flows with negative duration (0 of 1 ms or more), most negative 0.000 ms
+  C3   clean  timestamps_out_of_range  0/16353511           0 flows start more than 400 days from the median (2023-03-09)
+  C4   info   file_boundaries          21/12665             21 spike events (seconds >=20x median 1): at full/half hour: none; grid: none; others (traffic bursts?): 2023-03-09 10:43:19Z, 2023-03-09 00:44:50Z, 2023-03-09 01:15:54Z, 2023-03-08 19:37:25Z, 2023-03-08 20:48:14Z, 2023-03-08 23:33:53Z, 2023-03-09 00:25:43Z, 2023-03-09 09:49:54Z, 2023-03-08 23:47:05Z, 2023-03-09 09:47:13Z, 2023-03-09 09:43:19Z, 2023-03-09 09:49:27Z, 2023-03-09 09:41:54Z, 2023-03-09 09:43:31Z, 2023-03-09 09:44:26Z, 2023-03-09 09:45:14Z, 2023-03-09 09:50:40Z, 2023-03-09 09:51:27Z, 2023
+  D1   fire   timeout_splits           41514/6298090        long connections cut at the 120 s flow timeout and continued as a new flow without a SYN
+  D2   clean  split_syn_retries        70220/6298090        1.1% of TCP rows are a retried connection attempt split off as its own flow
+  V1   clean  ipv6_present             4320356/16353511     
+  V2   clean  icmp_missing             11784/16353511       31295 rows with protocol 1 (ICMP), 11784 with protocol 0, 218080 with protocol 58 (ICMPv6)
+  V3   clean  udp_present              9783450/16353511     
+  V4   fire   unsupported_traffic      15855/16353511       mld 11773 rows/144150 pkts (0.03% of packets), routing 4071 rows/140970 pkts (0.03% of packets), other 11 rows/11 pkts (0.0% of packets)
+  V5   clean  single_packet_flows_missing 3042190/16353511     3042190 one-packet flows (18.603%)
+  E1   fire   ipv6_zero_flags          1959768/1959768      TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 100.0%, IPv4 TCP 0.0%
+  E2   fire   ipv6_protocol_0          11784/4320356        IPv6 rows with protocol 0: the extractor did not identify the protocol (see unsupported_traffic for what they are)
+  E3   clean  ipv4_frames_as_ipv6      0/4320356            
+  E4   clean  ipv6_milliseconds        4087527/16081540     raw start times IPv6 ~1e15, IPv4 ~1e15; median start IPv6 2023-03-09, IPv4 2023-03-09; median duration of multi-packet TCP/UDP flows IPv6 5131 us, IPv4 5342 us
+  E5   clean  ipv6_udp_header_length   0/2127759            UDP header bytes per forward packet (median): IPv6 8.0, IPv4 8.0; 0 IPv6 UDP rows differ from the IPv4 value
+  E6   clean  tcp_flag_counts          185821/4338322       SYN Flag Count 0 on 4.3% of IPv4 TCP rows
+  E7   clean  split_after_first_fin    41297/6298090        0.7% of TCP rows look like the closing packets of a connection cut at the first FIN
+  E8   clean  split_after_fin_exchange 20/6298090           0.0% of TCP rows are the final ACK of a connection, split off after both FINs; 11 more are a lone RST after both FINs
+  E9   clean  first_packet_twice       8982/418943          8982 of 418943 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)
+  E10  fire   infinite_rates           3055257/16353511     rates over a zero duration: NaN 1205, infinite 3054052; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 0; duration 0 in 3054052 rows
+  E11  clean  iat_timestamp            0/16353511           
+  E12  clean  time_in_features         0/200000             
+  H1   fire   post_processing          235156/16353511      235156 exact duplicate rows; 0 empty rows; 64.2% of rows reuse a 5-tuple; no source-file column
+  H2   clean  csv_format               0/1                  Line endings by file: LF 1
+  H3   clean  spreadsheet_row_cap      0/1                  0 of 1 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)
+  H4   clean  rows_dropped_by_reader   0/16353511           16353511 data lines in the files, 16353511 rows read (0 blank lines)
+  H5   clean  post_processing_tools    0/4                  no trace of a spreadsheet, pandas, concatenation or deduplication
+  H6   n/a    pandas_index                                  no saved index column
+  H7   clean  number_rewritten         0/2406912            doubles >= 1e7: 2406912 Java (2.9999E7), 0 Python (29999000.0), 0 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 0 other decimals (can't say); as written by Java: Flow Bytes/s, Flow IAT Max, Flow IAT Mean, Flow IAT Min
+  G1   fire   address_family                                fire (8 columns; address column SrcIP, protocol column Protocol, IPv6 share 0.26) | two-way rows: Tot Bwd Pkts > 0 | tcp Fwd Packet Length Min: zero on 100% of IPv6 rows, 0% of IPv4 | tcp Bwd Packet Length Min: zero on 99% of IPv6 rows, 0% of IPv4 | tcp Packet Length Min: zero on 100% of IPv6 rows, 0% of IPv4 | tcp SYN Flag Cnt: zero on 100% of IPv6 rows, 4% of IPv4 | tcp PSH Flag Cnt: zero on 100% of IPv6 rows, 10% of IPv4 | tcp ACK Flag Cnt: zero on 100% of IPv6 rows, 0% of IPv4 | tcp FWD Init Win Bytes: zero on 100% of IPv6 rows, 0% of IPv4 | protocol 0 on 0.3% of IPv6 rows, 0.0% of IPv4
+  G2   fire   split_gap                                     fire (11618/6298090 TCP rows start within 0.1 s of the previous row's end on their 5-tuple, 0.2%; duration unit 1/1e+06 s) | columns: SrcIP SrcPort -> DstIP DstPort, protocol Protocol, start "mTimestampStart"::double / 1000000.0, duration mTimestampLast"::double - "mTimestampStart | rows within 0.1 s that start with a SYN (attempts, not pieces; v4.1): 1690, SYN from SYN Flag Cnt | timeout cuts 11579 (previous row lasted ~120 s); within 10 ms 0.12% of TCP rows, 7363/4255 against 10-100 ms | rows overlapping the previous row on their 5-tuple by up to 1 s: 8.4% of repeats (the same connection written twice?) | gap to previous row on the 5-tuple: <=10 ms 7363, <=0.1 s 4255, <=1 s 6509, <=5 s 34093, <=2 min 165784, longer 2303870, first row 3541604
+  G3   clean  ecn_order                                     cwr ['CWR Flag Cnt'], ece ['ECE Flag Cnt'], syn ['SYN Flag Cnt'], pkts ['Tot Fwd Pkts', 'Tot Bwd Pkts'] | 6298090 TCP rows, 24077 handshake-only, 1089 of them with ECN flags, 0 with CWR > ECE | verdict: clean
