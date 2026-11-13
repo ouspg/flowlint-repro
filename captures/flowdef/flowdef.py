@@ -10,6 +10,7 @@ Case N uses its own address pair, client 10.9.N.1 and server 10.9.N.2
 (2001:db8:9:N::1/2 for IPv6), so every row an extractor writes maps back to
 its case by address alone, ICMP included. The client sends from port 40000+N.
 """
+import os
 import csv
 import sys
 
@@ -105,7 +106,8 @@ c = Conn(8); c.handshake(t); c.exchange(t + 0.003); c.exchange(t + 400); c.close
 
 # Cases 9 and 10 judge direction, so the ports must not tell: the server
 # listens on 50000, above the client's port and outside the well-known range.
-SRV = 50000
+# FLOWDEF_SRV=80 gives the variant where the port does tell (port80/).
+SRV = int(os.environ.get("FLOWDEF_SRV", "50000"))
 
 # 9. Mid-stream: no handshake seen; the server's packet comes first.
 t = case(9, "mid-stream, server first", "server data, client data, server data, client ACK (4 packets)")
