@@ -14,5 +14,5 @@ registrations.
 
 Point releases between registrations (v1.0.1 311b6db, v2.0.1 ea817e1, v2.0.2 18f2599) fixed
 readers and resource limits; the paper's supplement lists what each changed and which reruns
-used them. v4.1 (branch `v4.1`) is unregistered: the fixes found by osf.io/tbrxe, tested
+used them. v4.1 (tag `v4.1`, 2fafef1) is unregistered: the fixes found by osf.io/tbrxe, tested
 afterward (`reports/v4.1/verdict-diff-vs-v4.0.txt`).
