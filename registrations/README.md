@@ -1,7 +1,7 @@
 # Preregistrations
 
 Each registration froze a flowlint release before the datasets it names were opened. The
-releases are tags of ppietikainen/flowlint; the tarball sums are those filed with the
+releases are tags of ouspg/flowlint; the tarball sums are those filed with the
 registrations.
 
 | Record | Date | flowlint | Commit | Tarball sha256 | Opened |

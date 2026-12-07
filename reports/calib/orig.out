@@ -1,0 +1,5 @@
+tcp=1829554 fin_nonzero=100151 syn_zero=1698076
+label 'Web Attack – Brute Force' 1507
+label 'Web Attack – Sql Injection' 21
+label 'Web Attack – XSS' 652
+web_raw=2180 web_raw_cp1252_dash=2180

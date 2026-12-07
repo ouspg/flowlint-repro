@@ -1,0 +1,1 @@
+[(119, 100, 2453288, ['4.47E+07', '5.56E+07', '5.57E+07', '1.62E+15', '7.03E+07', '1.97E+07'])]  # numeric labels, of them E+ form, all rows; desktop machine reserve/crcddos2022, duckdb 2.0.0, 2026-12-07; l2conf/crcddos2022.txt keeps 2,453,169

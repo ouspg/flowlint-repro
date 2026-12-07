@@ -1,0 +1,36 @@
+# start 2026-12-06T14:47:51+02:00 on the desktop machine, 12 cores; load 0.43 0.28 0.11
+ntlflowlyzer 0.1.0
+ae6056b499e08fcad0fcedf95f97bc20d84899d4662ac73ccdf22bcdd512df88  ~/work/pilot/bench/in/merged.pcap
+# slice-fast-4 start 2026-12-06T14:47:52+02:00 load 0.43 0.28 0.11
+# build: ~/work/ntl-src at d99cd53, venv dpkt 1.9.8 numpy 2.5.4 scipy 1.18.1, python 3.14.8; ntl-fast = d99cd53-fast.patch (flowlint-repro); smoke test Monday-first-600 fast: 607 rows
+# 2026-12-06T14:54:38+02:00 note: CIC Monday capture downloading (unit cic-monday-dl) during slice-fast-4; that run is repeated at the end
+slice-fast-4 rc=0 rc=0 wall=1962.370 user=34.855 sys=4.109 maxrss_kb=2353184 cg_peak=6533443584 rows=428479
+# slice-stock-4 start 2026-12-06T15:20:35+02:00 load 1.30 2.42 2.52
+slice-stock-4 rc=0 rc=0 wall=7535.994 user=883.643 sys=345.940 maxrss_kb=2726468 cg_peak=26495692800 rows=428479
+slice stock vs fast, 4 threads: rows 428479 428479 identical_sorted=yes only_a=0 only_b=0
+slice stock vs fast, 4 threads (no flow_id): identical_sorted=yes only_a=0
+# slice-stock-8 start 2026-12-06T17:26:27+02:00 load 1.29 1.96 2.20
+slice-stock-8 rc=0 rc=0 wall=7601.865 user=868.421 sys=345.103 maxrss_kb=2726332 cg_peak=27147825152 rows=428479
+# slice-stock-12 start 2026-12-06T19:33:09+02:00 load 1.19 1.90 2.14
+slice-stock-12 rc=0 rc=0 wall=7643.382 user=887.074 sys=347.001 maxrss_kb=2726780 cg_peak=26498228224 rows=428479
+# DONE 2026-12-06T21:40:32+02:00
+# after 2026-12-06T21:45:27+02:00: download status 0, 10822507416 bytes, sha256 f6eac599358f216b074338813a1cf7be3cc4e91d116e13efc0dc71f2cca11972
+# Monday-WorkingHours.pcap sha256 e17f020123d1d1996ae388abf6dbf412cf05c0bb1bc70dc1c5bc9855b4dbc1f0 matches Monday-WorkingHours.info
+# Monday-first-3600.pcap sha256 dbedb956f5de795694adf85359acbfcd89c14432b93e2bcbfc3f4a00ec450e35 matches Monday-first-3600.info
+# start 2026-12-06T21:46:46+02:00 on the desktop machine, 12 cores; load 1.06 0.92 1.55
+ntlflowlyzer 0.1.0
+ae6056b499e08fcad0fcedf95f97bc20d84899d4662ac73ccdf22bcdd512df88  ~/work/pilot/bench/in/merged.pcap
+# slice-fast-4b start 2026-12-06T21:46:46+02:00 load 1.06 0.92 1.55
+slice-fast-4b rc=0 rc=0 wall=1875.221 user=34.786 sys=3.772 maxrss_kb=2353164 cg_peak=6200713216 rows=428479
+# DONE 2026-12-06T22:18:02+02:00
+# start 2026-12-06T22:18:02+02:00 on the desktop machine, 12 cores; load 1.97 2.77 2.79
+ntlflowlyzer 0.1.0
+ae6056b499e08fcad0fcedf95f97bc20d84899d4662ac73ccdf22bcdd512df88  ~/work/pilot/bench/in/merged.pcap
+dbedb956f5de795694adf85359acbfcd89c14432b93e2bcbfc3f4a00ec450e35  ~/datasets/flowlint/r5/E/in/Monday-first-3600.pcap
+# hour1-fast-4 start 2026-12-06T22:18:16+02:00 load 1.75 2.68 2.76
+hour1-fast-4 rc=0 rc=0 wall=661.527 user=41.839 sys=3.996 maxrss_kb=5292516 cg_peak=11793313792 rows=31216
+# hour1-stock-4 start 2026-12-06T22:29:18+02:00 load 1.25 2.25 2.57
+hour1-stock-4 rc=0 rc=0 wall=1287.608 user=176.393 sys=54.403 maxrss_kb=6028244 cg_peak=11671162880 rows=31216
+hour1 stock vs fast, 4 threads: rows 31216 31216 identical_sorted=yes only_a=0 only_b=0
+hour1 stock vs fast, 4 threads (no flow_id): identical_sorted=yes only_a=0
+# DONE 2026-12-06T22:50:47+02:00

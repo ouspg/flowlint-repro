@@ -1,0 +1,15 @@
+# zeek 6.0.4 on mawi-slice.pcap (sha256 00d62223...), conn.log proto counts
+ 347811 icmp
+ 429205 tcp
+  69363 udp
+# mawi_proto.py (wire length)
+wire_bytes=4771821540 captured_bytes=214947687 packets=3760257
+proto=6 wire=3847412807 wire_share=80.628 captured=148370120 packets=2261433
+proto=17 wire=772211714 wire_share=16.183 captured=40008020 packets=866792
+proto=50 wire=113332964 wire_share=2.375 captured=3735886 packets=109879
+proto=1 wire=35279133 wire_share=0.739 captured=21588963 packets=499300
+proto=58 wire=2097353 wire_share=0.044 captured=914560 packets=14160
+proto=47 wire=1234895 wire_share=0.026 captured=156162 packets=4593
+proto=non-IP wire=244808 wire_share=0.005 captured=169176 packets=4028
+proto=0 wire=7590 wire_share=0.000 captured=4554 packets=69
+proto=41 wire=276 wire_share=0.000 captured=246 packets=3

@@ -22,7 +22,7 @@ with `git diff` or `diff -ruN`. The `patch_*.py` scripts are what made those cha
 | `zeek` | zeek/zeek 8.2.0 image, GNU time added (`Containerfile.timewrap`) | none | pilot-zeek:kit9, 21d4a446 | `m-zeek`, `s-zeek` |
 | `zeek` | docker.io/zeek/zeek:9.0.1@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0 | none | (pulled) | `A-zeek` |
 | `zeek-flowmeter` | zeek-flowmeter/zeek-flowmeter 047f297 (stock); ppietikainen/zeek-flowmeter 24555bd (fixed) | fixed: IPv6 extension headers out of the payload size, CWR and ECE in their own columns | scripts mounted into zeek:9.0.1 | `A-zfmstock`, `A-zfmfix`; `m-zfm`, `s-zfm` (stock, run 4 Nov 2026, before the first fix) |
-| Flow::Meter | ppietikainen/zeek-flowmeter-native 080c7c3 on zeek:9.0.1 | (our plugin) | flowmeter:0.1.0, 9615945a | `A-fmn`; `m-fmn`, `s-fmn`: a development build (working tree at 6c37c2d, on a Zeek 9.0.0 image, `runs/earlier/fmn-dev.sh`) |
+| Flow::Meter | ouspg/zeek-flowmeter-native 080c7c3 on zeek:9.0.1 | (our plugin) | flowmeter:0.1.0, 9615945a | `A-fmn`; `m-fmn`, `s-fmn`: a development build (working tree at 6c37c2d, on a Zeek 9.0.0 image, `runs/earlier/fmn-dev.sh`) |
 | `ntlflowlyzer` | ahlashkari/NTLFlowLyzer c5406e1 (V1.0, package NLFlowLyzer) and d99cd53 (current) | `*-fast.patch`: speed only (`ntlfast_patch.py`, sha256 a7747d2e...); `c5406e1-fast-udp.patch`: the same plus the commented-out UDP test re-enabled (`dpkt.udp.UDP`) | Python venv: dpkt 1.9.8, numpy 2.5.4, scipy 1.18.1 | registration 5 part E; `m-ntl`, `s-ntl` (stock d99cd53, before the speed patch) |
 | `python-cicflowmeter` | cicflowmeter 0.5.0 (PyPI), scapy 2.8.0 | none | Python venv | `m-pycic`, `s-pycic` |
 

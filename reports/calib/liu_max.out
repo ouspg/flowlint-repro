@@ -1,0 +1,27 @@
+'BENIGN' rows=1582566 over1514=199217 median_all=128.0 median_over=2820.0
+'Portscan' rows=159066 over1514=84 median_all=0.0 median_over=5792.0
+'DoS Hulk' rows=158468 over1514=158442 median_all=5792.0 median_over=5792.0
+'DDoS' rows=95144 over1514=95123 median_all=7215.0 median_over=7215.0
+'Infiltration - Portscan' rows=71767 over1514=24 median_all=0.0 median_over=2920.0
+'DoS GoldenEye' rows=7567 over1514=7558 median_all=5792.0 median_over=5792.0
+'Botnet - Attempted' rows=4067 over1514=0 median_all=0.0 median_over=None
+'FTP-Patator' rows=3972 over1514=0 median_all=34.0 median_over=None
+'DoS Slowloris' rows=3859 over1514=0 median_all=231.0 median_over=None
+'DoS Slowhttptest - Attempted' rows=3368 over1514=420 median_all=0.0 median_over=1983.0
+'SSH-Patator' rows=2961 over1514=0 median_all=976.0 median_over=None
+'DoS Slowloris - Attempted' rows=1847 over1514=3 median_all=0.0 median_over=3524.0
+'DoS Slowhttptest' rows=1740 over1514=408 median_all=520.0 median_over=1983.0
+'Web Attack - Brute Force - Attempted' rows=1292 over1514=3 median_all=0.0 median_over=4344.0
+'Botnet' rows=736 over1514=52 median_all=195.0 median_over=12564.0
+'Web Attack - XSS - Attempted' rows=655 over1514=4 median_all=0.0 median_over=6285.0
+'DoS Hulk - Attempted' rows=581 over1514=1 median_all=0.0 median_over=3525.0
+'DoS GoldenEye - Attempted' rows=80 over1514=0 median_all=0.0 median_over=None
+'Web Attack - Brute Force' rows=73 over1514=3 median_all=1068.0 median_over=7240.0
+'Infiltration - Attempted' rows=45 over1514=0 median_all=0.0 median_over=None
+'Infiltration' rows=36 over1514=2 median_all=1271.0 median_over=2896.0
+'SSH-Patator - Attempted' rows=27 over1514=0 median_all=24.0 median_over=None
+'Web Attack - XSS' rows=18 over1514=18 median_all=1869.0 median_over=1869.0
+'Web Attack - SQL Injection' rows=13 over1514=11 median_all=1881.0 median_over=2021.0
+'FTP-Patator - Attempted' rows=12 over1514=0 median_all=14.0 median_over=None
+'Heartbleed' rows=11 over1514=11 median_all=14480.0 median_over=14480.0
+'Web Attack - SQL Injection - Attempted' rows=5 over1514=3 median_all=1808.0 median_over=3076.0

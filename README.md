@@ -1,7 +1,7 @@
 # flowlint-repro
 
 Reproduction material for "flowlint: Auditing network intrusion detection datasets from the
-feature table alone". flowlint itself is in [ppietikainen/flowlint](https://github.com/ppietikainen/flowlint),
+feature table alone". flowlint itself is in [ouspg/flowlint](https://github.com/ouspg/flowlint),
 included here as a submodule.
 
 The tag `paper-v1` is the state the paper reports: flowlint v4.0 (f8b63fc), the version
@@ -9,7 +9,7 @@ registered at osf.io/tbrxe. `main` moves on. A newer flowlint gets new reports i
 directory, and the old ones stay in git history and under their version. Nothing here
 promises maintenance; the point is that a rerun can be diffed against what we saw.
 
-    git clone --recurse-submodules https://github.com/ppietikainen/flowlint-repro
+    git clone --recurse-submodules https://github.com/ouspg/flowlint-repro
     pip install duckdb==2.0.0
     python3 flowlint/flowlint.py 'path/to/dataset/*.csv' --name MyDataset
 
@@ -39,3 +39,13 @@ the working directory renamed to `~/work`; the datasets lived under `~/datasets/
 `tools/leakcheck.py` runs on every push. It fails on local paths and internal names in text
 files, and on any capture whose Ethernet addresses are not documentation addresses
 (RFC 7042) or the fixed ones our generators set.
+
+## Citing
+
+The paper is under review; a link to its arXiv version and this material's Zenodo DOI will be
+added here.
+
+## License
+
+Apache License 2.0; see `LICENSE`. The datasets themselves are not included and keep their own
+terms.
