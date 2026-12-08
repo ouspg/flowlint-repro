@@ -4,7 +4,7 @@ Reproduction material for "flowlint: Auditing network intrusion detection datase
 feature table alone". flowlint itself is in [ouspg/flowlint](https://github.com/ouspg/flowlint),
 included here as a submodule.
 
-The tag `paper-v1` is the state the paper reports: flowlint v4.0 (f8b63fc), the version
+The tag `paper-v1.1` is the state the paper reports: flowlint v4.0 (f8b63fc), the version
 registered at osf.io/tbrxe. `main` moves on. A newer flowlint gets new reports in a new
 directory, and the old ones stay in git history and under their version. Nothing here
 promises maintenance; the point is that a rerun can be diffed against what we saw.
@@ -42,8 +42,9 @@ files, and on any capture whose Ethernet addresses are not documentation address
 
 ## Citing
 
-This material is archived on Zenodo: release `paper-v1`,
-[10.5281/zenodo.24966251](https://doi.org/10.5281/zenodo.24966251). flowlint v4.0 itself is
+This material is archived on Zenodo: release `paper-v1.1`, under
+[10.5281/zenodo.24966250](https://doi.org/10.5281/zenodo.24966250), which resolves to the newest
+release. flowlint v4.0 itself is
 [10.5281/zenodo.24966106](https://doi.org/10.5281/zenodo.24966106). The paper is under review; a
 link to its arXiv version will be added here.
 
