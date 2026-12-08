@@ -1,0 +1,18 @@
+{
+  "title": "flowlint-repro: reproduction material for \"flowlint: Auditing network intrusion detection datasets from the feature table alone\"",
+  "upload_type": "dataset",
+  "description": "Reports, inputs, extractor builds, test captures and scripts behind the flowlint paper: flowlint v4.0 (registered at osf.io/tbrxe) on every input, the five OSF preregistrations and the release each froze, SHA-256 sums of every dataset file read, and the reruns. The datasets themselves are not included.",
+  "creators": [
+    {
+      "name": "Pietikäinen, Pekka",
+      "affiliation": "Oulu University Secure Programming Group, University of Oulu",
+      "orcid": "0000-0002-0878-3973"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["network flows", "intrusion detection datasets", "CICFlowMeter", "dataset provenance", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/ouspg/flowlint", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://osf.io/tbrxe", "relation": "references", "scheme": "url"}
+  ]
+}
