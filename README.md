@@ -42,8 +42,10 @@ files, and on any capture whose Ethernet addresses are not documentation address
 
 ## Citing
 
-The paper is under review; a link to its arXiv version and this material's Zenodo DOI will be
-added here.
+This material is archived on Zenodo: release `paper-v1`,
+[10.5281/zenodo.24966251](https://doi.org/10.5281/zenodo.24966251). flowlint v4.0 itself is
+[10.5281/zenodo.24966106](https://doi.org/10.5281/zenodo.24966106). The paper is under review; a
+link to its arXiv version will be added here.
 
 ## License
 
