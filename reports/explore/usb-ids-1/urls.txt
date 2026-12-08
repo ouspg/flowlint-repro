@@ -1,0 +1,17 @@
+https://idsdata.ding.unisannio.it/datasets/Hulk-NoDefense.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Hulk-Reqtimeout.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Hulk-Evasive.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Hulk-Security2.csv.gz
+https://idsdata.ding.unisannio.it/datasets/TCPFlood-NoDefense.csv.gz
+https://idsdata.ding.unisannio.it/datasets/TCPFlood-Reqtimeout.csv.gz
+https://idsdata.ding.unisannio.it/datasets/TCPFlood-Evasive.csv.gz
+https://idsdata.ding.unisannio.it/datasets/TCPFlood-Security2.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowloris-NoDefense.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowloris-Reqtimeout.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowloris-Evasive.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowloris-Security2.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowhttptest-NoDefense.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowhttptest-Reqtimeout.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowhttptest-Evasive.csv.gz
+https://idsdata.ding.unisannio.it/datasets/Slowhttptest-Security2.csv.gz
+https://idsdata.ding.unisannio.it/datasets/REGULAR.csv.gz
