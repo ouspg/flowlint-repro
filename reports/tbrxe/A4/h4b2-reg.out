@@ -1,0 +1,123 @@
+######## Monday-WorkingHours match=auto
+Flow::Meter 375401 rows, zeek-flowmeter 375401, matched 375401 on uid
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 374346 rows
+ROWS 374346: packet/flag/length differ on 3; timing beyond 0.25 us/packet on 2079
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 42, 3)
+  plf e.g. ('icmp', None, 3, 3)
+  time e.g. ('tcp', 'ShADadgcgcgcttgcWtgcgr', 115727, 147504)
+  time e.g. ('tcp', 'ShADadFR', 11, 4)
+  time e.g. ('tcp', 'ShADacgdr', 16, 11)
+  time e.g. ('tcp', 'ShADadgcr', 16, 17)
+######## Monday-WorkingHours match=key
+Flow::Meter 375401 rows, zeek-flowmeter 375401, matched 375401 on proto, 5-tuple, start time and history; 0 rows sharing a key left out
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 374346 rows
+ROWS 374346: packet/flag/length differ on 3; timing beyond 0.25 us/packet on 2079
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 42, 3)
+  plf e.g. ('icmp', None, 3, 3)
+  time e.g. ('tcp', 'ShADadgcr', 16, 17)
+  time e.g. ('tcp', 'ShADdcgar', 7, 9)
+  time e.g. ('udp', 'Dd', 2, 2)
+  time e.g. ('tcp', 'ShADadR', 7, 4)
+######## Tuesday-WorkingHours match=auto
+Flow::Meter 323331 rows, zeek-flowmeter 323331, matched 323331 on uid
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 322136 rows
+ROWS 322136: packet/flag/length differ on 0; timing beyond 0.25 us/packet on 1911
+  time e.g. ('tcp', 'ShADadr', 7, 8)
+  time e.g. ('tcp', 'ShADadgcgcr', 79, 113)
+  time e.g. ('tcp', 'ShADdgar', 28, 29)
+  time e.g. ('tcp', 'ShADadTr', 10, 10)
+######## Tuesday-WorkingHours match=key
+Flow::Meter 323331 rows, zeek-flowmeter 323331, matched 323331 on proto, 5-tuple, start time and history; 0 rows sharing a key left out
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 322136 rows
+ROWS 322136: packet/flag/length differ on 0; timing beyond 0.25 us/packet on 1911
+  time e.g. ('udp', 'Dd', 2, 2)
+  time e.g. ('tcp', 'ShADadr', 11, 9)
+  time e.g. ('tcp', 'ShACaGcgr', 14, 14)
+  time e.g. ('tcp', 'Sh', 1, 5)
+######## Wednesday-workingHours match=auto
+Flow::Meter 509378 rows, zeek-flowmeter 509378, matched 509378 on uid
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 505789 rows
+ROWS 505789: packet/flag/length differ on 9; timing beyond 0.25 us/packet on 7302
+  plf e.g. ('icmp', None, 24, 24)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 13, 0)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 6, 6)
+  time e.g. ('tcp', 'ShADdaCGTr', 12, 14)
+  time e.g. ('tcp', 'ShADdaCGTr', 12, 14)
+  time e.g. ('tcp', 'ShADdaCGcgTr', 12, 14)
+  time e.g. ('tcp', 'ShADdgaCGr', 11, 11)
+######## Wednesday-workingHours match=key
+Flow::Meter 509378 rows, zeek-flowmeter 509378, matched 509378 on proto, 5-tuple, start time and history; 0 rows sharing a key left out
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 505789 rows
+ROWS 505789: packet/flag/length differ on 9; timing beyond 0.25 us/packet on 7302
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 6, 6)
+  plf e.g. ('icmp', None, 17, 0)
+  plf e.g. ('icmp', None, 6, 0)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 24, 24)
+  time e.g. ('tcp', 'ShADadcgTr', 12, 13)
+  time e.g. ('tcp', 'ShAFR', 9, 1)
+  time e.g. ('tcp', 'ShADadTr', 7, 8)
+  time e.g. ('tcp', 'ShADdgacr', 21, 22)
+######## Thursday-WorkingHours match=auto
+Flow::Meter 363758 rows, zeek-flowmeter 363758, matched 363758 on uid
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 362887 rows
+ROWS 362887: packet/flag/length differ on 73; timing beyond 0.25 us/packet on 1946
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 32, 0)
+  plf e.g. ('icmp', None, 32, 0)
+  plf e.g. ('icmp', None, 8, 8)
+  time e.g. ('udp', 'Dd', 2, 2)
+  time e.g. ('tcp', 'ShADdr', 7, 7)
+  time e.g. ('tcp', 'ShADdar', 11, 11)
+  time e.g. ('tcp', 'ShADadcggcgcttgcr', 3203, 4814)
+######## Thursday-WorkingHours match=key
+Flow::Meter 363758 rows, zeek-flowmeter 363758, matched 363750 on proto, 5-tuple, start time and history; 16 rows sharing a key left out
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 362879 rows
+ROWS 362879: packet/flag/length differ on 73; timing beyond 0.25 us/packet on 1946
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 9, 9)
+  plf e.g. ('icmp', None, 16, 0)
+  plf e.g. ('icmp', None, 8, 8)
+  plf e.g. ('icmp', None, 32, 0)
+  plf e.g. ('icmp', None, 4, 4)
+  time e.g. ('tcp', 'ShADadfR', 6, 4)
+  time e.g. ('tcp', 'ShADacgCGdr', 26, 23)
+  time e.g. ('tcp', 'ShADadR', 6, 4)
+  time e.g. ('tcp', 'ShADadr', 5, 4)
+######## Friday-WorkingHours match=auto
+Flow::Meter 547341 rows, zeek-flowmeter 547341, matched 547341 on uid
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 545229 rows
+ROWS 545229: packet/flag/length differ on 7; timing beyond 0.25 us/packet on 57145
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 2, 2)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 10, 10)
+  plf e.g. ('icmp', None, 2, 2)
+  plf e.g. ('icmp', None, 5, 5)
+  time e.g. ('tcp', 'ShADadTr', 5, 5)
+  time e.g. ('tcp', 'Sh', 1, 5)
+  time e.g. ('tcp', 'ShADadgcr', 8, 12)
+  time e.g. ('udp', 'Dd', 1, 1)
+######## Friday-WorkingHours match=key
+Flow::Meter 547341 rows, zeek-flowmeter 547341, matched 547341 on proto, 5-tuple, start time and history; 0 rows sharing a key left out
+selection orig_truncated + resp_truncated = 0 and coalesce(history, '') not like '%^%': 545229 rows
+ROWS 545229: packet/flag/length differ on 7; timing beyond 0.25 us/packet on 57145
+  plf e.g. ('icmp', None, 4, 4)
+  plf e.g. ('icmp', None, 2, 2)
+  plf e.g. ('icmp', None, 5, 5)
+  plf e.g. ('icmp', None, 10, 10)
+  plf e.g. ('icmp', None, 2, 2)
+  plf e.g. ('icmp', None, 5, 5)
+  time e.g. ('tcp', 'ShADdR', 8, 6)
+  time e.g. ('tcp', 'ShADadgcgcgcttWtR', 1036, 1304)
+  time e.g. ('tcp', 'ShADdgar', 10, 11)
+  time e.g. ('tcp', 'ShADdacgr', 12, 14)
+DONE
