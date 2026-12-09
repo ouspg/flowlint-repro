@@ -42,11 +42,15 @@ files, and on any capture whose Ethernet addresses are not documentation address
 
 ## Citing
 
-This material is archived on Zenodo: release `paper-v1.1`, under
-[10.5281/zenodo.24966250](https://doi.org/10.5281/zenodo.24966250), which resolves to the newest
-release. flowlint v4.0 itself is
-[10.5281/zenodo.24966106](https://doi.org/10.5281/zenodo.24966106). The paper is under review; a
-link to its arXiv version will be added here.
+If you use this material, please cite the paper:
+
+> Pekka Pietikäinen. flowlint: Auditing network intrusion detection datasets from the feature
+> table alone. arXiv:2612.12931, 2026. <https://arxiv.org/abs/2612.12931>
+
+`CITATION.cff` has the same in machine-readable form. This material is archived on Zenodo:
+release `paper-v1.1`, under [10.5281/zenodo.24966250](https://doi.org/10.5281/zenodo.24966250),
+which resolves to the newest release. flowlint v4.0 itself is
+[10.5281/zenodo.24966106](https://doi.org/10.5281/zenodo.24966106). The paper is under review.
 
 ## License
 

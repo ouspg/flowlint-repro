@@ -13,6 +13,7 @@
   "keywords": ["network flows", "intrusion detection datasets", "CICFlowMeter", "dataset provenance", "reproducibility"],
   "related_identifiers": [
     {"identifier": "https://github.com/ouspg/flowlint", "relation": "isSupplementTo", "scheme": "url"},
-    {"identifier": "https://osf.io/tbrxe", "relation": "references", "scheme": "url"}
+    {"identifier": "https://osf.io/tbrxe", "relation": "references", "scheme": "url"},
+    {"identifier": "arXiv:2612.12931", "relation": "isSupplementTo", "scheme": "arxiv"}
   ]
 }

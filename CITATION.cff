@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper below."
+type: dataset
+title: "flowlint-repro: reproduction material for \"flowlint: Auditing network intrusion detection datasets from the feature table alone\""
+abstract: >-
+  The reports, inputs and scripts behind the flowlint paper: the flowlint runs on
+  every dataset the paper examines, the synthetic captures and extractor builds
+  used to calibrate the checks, and the scripts that produce the paper's numbers.
+authors:
+  - family-names: Pietikäinen
+    given-names: Pekka
+    affiliation: University of Oulu
+    orcid: "https://orcid.org/0000-0002-0878-3973"
+version: "paper-v1.1"
+doi: 10.5281/zenodo.24966250
+license: Apache-2.0
+repository-code: https://github.com/ouspg/flowlint-repro
+keywords:
+  - network intrusion detection
+  - flow datasets
+  - CICFlowMeter
+  - data quality
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "flowlint: Auditing network intrusion detection datasets from the feature table alone"
+  authors:
+    - family-names: Pietikäinen
+      given-names: Pekka
+      orcid: "https://orcid.org/0000-0002-0878-3973"
+  year: 2026
+  journal: arXiv
+  identifiers:
+    - type: other
+      value: "arXiv:2612.12931"
+    - type: doi
+      value: "10.48550/arXiv.2612.12931"
+  url: "https://arxiv.org/abs/2612.12931"
