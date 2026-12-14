@@ -1,0 +1,50 @@
+A-fmn: > E13 clean impossible_header_length 
+A-hplus: > E13 clean impossible_header_length 
+A-v3: > E13 clean impossible_header_length 
+A-zeek: same
+A-zfmfix: > E13 clean impossible_header_length 
+A-zfmstock: > E13 clean impossible_header_length 
+bccc-cic-ids2017: > E13 clean impossible_header_length 
+cicddos2019: > E13 fire impossible_header_length 
+cicids2017-orig: > E13 fire impossible_header_length < G2 fire split_gap > G2 n/a split_gap 
+ciciot2023: > E13 n/a impossible_header_length 
+cipmaids2023-1: > E13 clean impossible_header_length 
+cipmaids2023-2: > E13 clean impossible_header_length 
+crcddos2022: > E13 fire impossible_header_length 
+cse-cic-ids2018: > E13 clean impossible_header_length 
+D-hikari2021: > E13 clean impossible_header_length 
+engelen: > E13 clean impossible_header_length 
+insdn: > E13 clean impossible_header_length < G2 fire split_gap > G2 n/a split_gap 
+liu-cicids2017: > E13 fire impossible_header_length 
+liu-cseids2018: > E13 fire impossible_header_length 
+ls23pr: > E13 clean impossible_header_length 
+lspr24: > E13 clean impossible_header_length 
+lycos-monday: > E13 n/a impossible_header_length 
+m-argus: not run
+m-fmn: not run
+m-huang-ref: not run
+m-huang-v6c: not run
+m-nfm: not run
+m-nfstream: not run
+m-ntl: not run
+m-pycic: not run
+m-stock-fixed: not run
+m-stock-v6on: not run
+m-v3: not run
+m-zeek: not run
+m-zfm: > E13 clean impossible_header_length 
+s-argus: > E13 n/a impossible_header_length 
+s-fmn: not run
+s-huang-ref: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+s-huang-v6c: not run
+s-nfm: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+s-nfstream: > E13 n/a impossible_header_length 
+s-ntl: not run
+s-pycic: not run
+s-stock-fixed: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+s-stock-v6on: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+s-v3: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+s-zeek: not run
+s-zfm: < C4 n/a file_boundaries > C4 clean file_boundaries > E13 clean impossible_header_length 
+trustlab: > E13 clean impossible_header_length 
+DONE
